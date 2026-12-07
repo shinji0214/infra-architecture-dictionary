@@ -44,3 +44,7 @@
 | [Figma](services/figma/service.yaml) | デザインツール | 2016 / 2018 / 2020 / 2022 / 2023 |
 | [Instagram](services/instagram/service.yaml) | SNS | 2011 / 2014 / 2015 / 2016 |
 | [Shopify](services/shopify/service.yaml) | EC | 2015 / 2016 / 2018 |
+| [Pinterest](services/pinterest/service.yaml) | SNS | 2010 / 2011 / 2012 / 2019 |
+| [Dropbox](services/dropbox/service.yaml) | ストレージ | 2012 / 2016 / 2022 |
+| [Uber](services/uber/service.yaml) | 配車 | 2014 / 2016 / 2020 |
+| [Airbnb](services/airbnb/service.yaml) | 旅行・宿泊 | 2010 / 2017 / 2022 |

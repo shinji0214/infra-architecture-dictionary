@@ -1,0 +1,18 @@
+id: airbnb
+name: Airbnb
+category: travel
+website: https://www.airbnb.com
+engineering_blog: https://medium.com/airbnb-engineering
+summary: >
+  宿泊予約サービス。EC2 上の1台の MySQL を Amazon RDS へ移した初期から、Rails のモノリスを Java のサービス群へ分ける SOA 化、
+  EC2 から Kubernetes への移行へと進んだ例。
+timeline:
+  - year: 2010
+    event: EC2 上の1台の MySQL を Amazon RDS(Multi-AZ)へ移行。停止は15分
+    snapshot: "2010"
+  - year: 2017
+    event: モノリシックな Rails サービスから Java サービスへの SOA 化を加速。サービス間通信を Thrift-over-HTTP に
+    snapshot: "2017"
+  - year: 2022
+    event: ほぼすべてのオンラインサービスを EC2 から Kubernetes へ移行済み。約100クラスタ・数千ノード
+    snapshot: "2022"

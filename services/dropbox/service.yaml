@@ -1,0 +1,34 @@
+id: dropbox
+name: Dropbox
+category: storage
+website: https://www.dropbox.com
+engineering_blog: https://dropbox.tech
+summary: >
+  ファイル同期・共有サービス。メタデータは自社データセンターの MySQL、ファイル本体(ブロック)は Amazon S3 という分担から、
+  自社開発のブロックストレージ Magic Pocket へ移し、メタデータ層も Edgestore → Panda と作り替えてきた例。
+timeline:
+  - year: 2012
+    event: メタデータは自社データセンターの MySQL、ブロックは Amazon S3。ユーザーデータ約40PB
+    snapshot: "2012"
+  - year: 2012
+    event: 2012年末にメタデータストア Edgestore の開発を開始
+  - year: 2013
+    event: 2013年夏に Magic Pocket の開発が本格始動
+  - year: 2014
+    month: 8
+    event: Magic Pocket をダークローンチ(2拠点間でデータをミラー)
+  - year: 2015
+    month: 2
+    event: 2015年2月27日、ユーザーファイルを初めて自社インフラだけで保存・配信
+  - year: 2015
+    month: 10
+    event: 2015年10月7日、ユーザーデータの90%を自社インフラで配信
+  - year: 2016
+    event: ユーザーデータの90%超を Magic Pocket で保存・配信(2016年3月時点)。ユーザーデータ500PB
+    snapshot: "2016"
+  - year: 2019
+    event: 2019年ごろ、Edgestore の次のシャード分割のコストが問題に
+  - year: 2022
+    month: 11
+    event: メタデータ層の KV ストア Panda を記事で紹介
+    snapshot: "2022"
