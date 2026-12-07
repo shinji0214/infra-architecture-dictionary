@@ -28,7 +28,28 @@
 | medium | 一次情報はあるが、一部を複数記事から組み合わせている |
 | low | 二次情報のみ、または推測を含む |
 
-## 5. 書いてよいこと・いけないこと
+## 5. クラウドタグ(cloud_providers)
+
+大手クラウドを使っているかどうかで絞り込めるよう、スナップショットごとに基盤のタグを付けます。年によって変わるので(例: Netflix は 2008 年 `on-premises` → 2016 年 `aws`)、サービス単位ではなくスナップショット単位で持ちます。
+
+| 値 | 意味 |
+|---|---|
+| aws | Amazon Web Services |
+| gcp | Google Cloud |
+| azure | Microsoft Azure |
+| oci | Oracle Cloud Infrastructure |
+| alibaba-cloud | Alibaba Cloud |
+| ibm-cloud | IBM Cloud |
+| other-cloud | 上記以外のクラウド(本文に名前を書く) |
+| on-premises | 自社または親会社のデータセンター(例: Facebook のデータセンター) |
+| unknown | 出典に基盤が書かれていない |
+
+- **そのスナップショットの `sources` に挙げた出典に書かれていることだけで判定します。** 一般に知られている情報や記憶で埋めず、根拠にした記事は `sources` に入れます。分からなければ `[unknown]`(他の値と併用不可)。
+- 移行の途中や併用(ハイブリッド)なら複数並べます。例: `[aws, on-premises]`。
+- CDN や SaaS(監視ツールなど)は含めず、アプリとデータを主に動かしている場所を書きます。
+- 書式: `cloud_providers: [aws]`
+
+## 6. 書いてよいこと・いけないこと
 
 - 記事本文の長い引用はしません。要約し、数値など事実のみを書きます。
 - ロゴ・スクリーンショット・元図の画像はリポジトリに入れません。

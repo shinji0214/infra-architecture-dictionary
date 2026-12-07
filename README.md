@@ -36,11 +36,11 @@
 
 ## 収録サービス
 
-| サービス | カテゴリ | スナップショット |
-|---|---|---|
-| [Discord](services/discord/service.yaml) | チャット | 2015 / 2017 / 2023 |
-| [Netflix](services/netflix/service.yaml) | 動画配信 | 2008 / 2016 |
-| [Slack](services/slack/service.yaml) | チャット | 2016 / 2017 / 2020 / 2023 |
-| [Figma](services/figma/service.yaml) | デザインツール | 2016 / 2018 / 2020 / 2022 / 2023 |
-| [Instagram](services/instagram/service.yaml) | SNS | 2011 / 2014 / 2015 / 2016 |
-| [Shopify](services/shopify/service.yaml) | EC | 2015 / 2016 / 2018 |
+| サービス | カテゴリ | スナップショット | クラウド(推移) |
+|---|---|---|---|
+| [Discord](services/discord/service.yaml) | チャット | 2015 / 2017 / 2023 | 不明 |
+| [Netflix](services/netflix/service.yaml) | 動画配信 | 2008 / 2016 | 自社DC → AWS |
+| [Slack](services/slack/service.yaml) | チャット | 2016 / 2017 / 2020 / 2023 | 不明 → AWS |
+| [Figma](services/figma/service.yaml) | デザインツール | 2016 / 2018 / 2020 / 2022 / 2023 | 不明 → AWS |
+| [Instagram](services/instagram/service.yaml) | SNS | 2011 / 2014 / 2015 / 2016 | AWS → 自社DC(Facebook) |
+| [Shopify](services/shopify/service.yaml) | EC | 2015 / 2016 / 2018 | 自社DC → Google Cloud |
