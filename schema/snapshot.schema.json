@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "snapshot frontmatter",
+  "type": "object",
+  "required": ["service", "as_of", "title", "summary", "sources", "technologies", "confidence"],
+  "properties": {
+    "service": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "as_of": { "type": "string", "pattern": "^[0-9]{4}(-[0-9]{2})?$", "description": "構成がその状態だった年(または年-月)" },
+    "title": { "type": "string" },
+    "summary": { "type": "string" },
+    "scale": {
+      "type": "object",
+      "description": "記事に書かれた規模の数値。キーは自由(例: messages_per_day, nodes)",
+      "additionalProperties": { "type": ["string", "number"] }
+    },
+    "technologies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "category"],
+        "properties": {
+          "name": { "type": "string" },
+          "category": {
+            "type": "string",
+            "enum": ["cloud", "compute", "network", "cdn", "database", "cache", "queue", "storage", "language", "monitoring", "other"]
+          },
+          "role": { "type": "string" }
+        }
+      }
+    },
+    "changes": {
+      "type": "array",
+      "description": "前のスナップショットからの変更点",
+      "items": { "type": "string" }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["title", "url", "publisher", "published", "accessed", "kind"],
+        "properties": {
+          "title": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "publisher": { "type": "string" },
+          "author": { "type": "string" },
+          "published": { "type": "string", "format": "date" },
+          "accessed": { "type": "string", "format": "date" },
+          "kind": { "enum": ["official", "third-party"] },
+          "archive": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "confidence": { "enum": ["high", "medium", "low"] }
+  }
+}
