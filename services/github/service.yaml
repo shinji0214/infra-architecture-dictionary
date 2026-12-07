@@ -1,0 +1,23 @@
+id: github
+name: GitHub
+category: developer-tools
+website: https://github.com
+engineering_blog: https://github.blog/engineering/
+summary: >
+  Git ホスティング。自社データセンターの物理サーバー(GitHub の「メタルクラウド」)上で、Git リポジトリの複製方式、
+  Rails アプリの Kubernetes 化、MySQL の高可用化と分割を段階的に進めてきた例。
+timeline:
+  - year: 2016
+    event: Git リポジトリの保存を、独立した3台に複製する DGit へ移行
+    snapshot: "2016"
+  - year: 2017
+    event: github.com と api.github.com の Web・API リクエストをすべて Kubernetes 上のコンテナで処理
+    snapshot: "2017"
+  - year: 2018
+    event: MySQL のフェイルオーバーを orchestrator+Consul+GLB の方式に
+    snapshot: "2018"
+  - year: 2019
+    event: メインクラスタ mysql1 の分割を計画
+  - year: 2021
+    event: mysql1 のテーブル群をスキーマドメインごとに複数クラスタへ分割
+    snapshot: "2021"

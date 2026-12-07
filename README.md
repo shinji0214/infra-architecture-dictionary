@@ -48,3 +48,5 @@
 | [Dropbox](services/dropbox/service.yaml) | ストレージ | 2012 / 2016 / 2022 |
 | [Uber](services/uber/service.yaml) | 配車 | 2014 / 2016 / 2020 |
 | [Airbnb](services/airbnb/service.yaml) | 旅行・宿泊 | 2010 / 2017 / 2022 |
+| [Stack Overflow](services/stack-overflow/service.yaml) | Q&A | 2013 / 2016 / 2025 |
+| [GitHub](services/github/service.yaml) | 開発ツール | 2016 / 2017 / 2018 / 2021 |
