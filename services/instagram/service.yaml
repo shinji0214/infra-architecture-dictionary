@@ -1,0 +1,26 @@
+id: instagram
+name: Instagram
+category: sns
+website: https://www.instagram.com
+engineering_blog: https://instagram-engineering.com
+summary: >
+  写真・動画共有 SNS。少人数で AWS 上に Django とシャーディングした PostgreSQL で組んだ構成から、
+  Facebook のデータセンターへの移設、複数データセンター化へと進んだ例。
+timeline:
+  - year: 2011
+    event: AWS 上で Django+シャーディングした PostgreSQL。エンジニア3人、ユーザー1,400万超
+    snapshot: "2011"
+  - year: 2012
+    event: Facebook に参加。バージニアの嵐で約半数のインスタンスが停止し、復旧に約36時間
+  - year: 2013
+    month: 4
+    event: AWS から Facebook のデータセンターへバックエンドを移す移行を開始(全体で約1年)
+  - year: 2014
+    event: Facebook のデータセンターへの移設が完了
+    snapshot: "2014"
+  - year: 2015
+    event: 米国内の1か所から3か所のデータセンターへ拡張
+    snapshot: "2015"
+  - year: 2016
+    event: Django+PostgreSQL / Cassandra / memcache のマルチリージョン構成。1日40〜50回のデプロイ
+    snapshot: "2016"
