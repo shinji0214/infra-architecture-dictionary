@@ -44,3 +44,9 @@
 | [Figma](services/figma/service.yaml) | デザインツール | 2016 / 2018 / 2020 / 2022 / 2023 | 不明 → AWS |
 | [Instagram](services/instagram/service.yaml) | SNS | 2011 / 2014 / 2015 / 2016 | AWS → 自社DC(Facebook) |
 | [Shopify](services/shopify/service.yaml) | EC | 2015 / 2016 / 2018 | 自社DC → Google Cloud |
+| [Pinterest](services/pinterest/service.yaml) | SNS | 2010 / 2011 / 2012 / 2019 | Rackspace → AWS |
+| [Dropbox](services/dropbox/service.yaml) | ストレージ | 2012 / 2016 / 2022 | AWS+自社DC |
+| [Uber](services/uber/service.yaml) | 配車 | 2014 / 2016 / 2020 | 不明 |
+| [Airbnb](services/airbnb/service.yaml) | 旅行・宿泊 | 2010 / 2017 / 2022 | AWS |
+| [Stack Overflow](services/stack-overflow/service.yaml) | Q&A | 2013 / 2016 / 2025 | 自社DC → Google Cloud |
+| [GitHub](services/github/service.yaml) | 開発ツール | 2016 / 2017 / 2018 / 2021 | 自社DC |

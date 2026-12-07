@@ -1,0 +1,24 @@
+id: uber
+name: Uber
+category: mobility
+website: https://www.uber.com
+engineering_blog: https://www.uber.com/blog/engineering/
+summary: >
+  配車サービス。Python のモノリスと1台の Postgres から始まり、数百〜数千のマイクロサービスと MySQL 上の自社データストア Schemaless へ、
+  さらにドメイン単位でサービスを束ねる構成(DOMA)へ進んだ例。
+timeline:
+  - year: 2012
+    event: 2012〜2013年ごろ、主に2つのモノリシックなサービスからマイクロサービス化を始める
+  - year: 2014
+    event: 2014年初め、中核の乗車データを持つ1台の Postgres が年末までに容量不足になると判断
+    snapshot: "2014"
+  - year: 2015
+    month: 9
+    event: 500超のサービス。年内にモノリスのリポジトリを廃止する目標
+  - year: 2016
+    event: 乗車データなどを MySQL 上の Schemaless へ移し、Postgres から MySQL へ切り替え
+    snapshot: "2016"
+  - year: 2020
+    month: 7
+    event: 約2,200の重要なマイクロサービスを70のドメインにまとめる DOMA を紹介
+    snapshot: "2020"

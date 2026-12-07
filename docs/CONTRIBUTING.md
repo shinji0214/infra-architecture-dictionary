@@ -41,7 +41,7 @@
 | alibaba-cloud | Alibaba Cloud |
 | ibm-cloud | IBM Cloud |
 | other-cloud | 上記以外のクラウド(本文に名前を書く) |
-| on-premises | 自社または親会社のデータセンター(例: Facebook のデータセンター) |
+| on-premises | 自社または親会社のデータセンター、自社で運用する物理サーバー(コロケーション含む。例: Facebook のデータセンター) |
 | unknown | 出典に基盤が書かれていない |
 
 - **そのスナップショットの `sources` に挙げた出典に書かれていることだけで判定します。** 一般に知られている情報や記憶で埋めず、根拠にした記事は `sources` に入れます。分からなければ `[unknown]`(他の値と併用不可)。
