@@ -11,7 +11,7 @@ timeline:
     event: PHP モノリス(HHVM)+チーム単位でシャーディングした MySQL(数千台)。DAU 約400万
     snapshot: "2016"
   - year: 2016
-    event: 年末に Vitess の評価を開始
+    event: 秋に Vitess の評価を開始
   - year: 2017
     month: 1
     event: エッジキャッシュ Flannel が稼働開始
