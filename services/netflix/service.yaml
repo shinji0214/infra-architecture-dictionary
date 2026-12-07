@@ -1,0 +1,19 @@
+id: netflix
+name: Netflix
+category: video-streaming
+website: https://www.netflix.com
+engineering_blog: https://netflixtechblog.com
+summary: >
+  DVDレンタルから動画配信に移ったサービス。2008年のDB障害をきっかけに、
+  7年かけて自社データセンターから AWS へ全面移行した、クラウド移行の代表例。
+timeline:
+  - year: 2008
+    month: 8
+    event: 大規模なDB破損でDVD発送が3日間停止。データセンターの単一障害点から離れる決断
+    snapshot: "2008"
+  - year: 2015
+    event: 顧客向けサービスはすべてクラウド移行済み。残りは課金と顧客・従業員データ
+  - year: 2016
+    month: 1
+    event: 配信サービスの最後のデータセンター機能を停止し、AWS 移行が完了
+    snapshot: "2016"

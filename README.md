@@ -1,1 +1,42 @@
-# infra-architecture-dictionary
+# インフラ構成図辞書 (infra-architecture-dictionary)
+
+有名Webサービスのインフラ構成を、**公開されている技術記事をもとに** サービス別・年度別に整理した辞書です。
+インフラ初学者が「実際のサービスはどう組まれているのか」「規模が大きくなるとどう変わるのか」を学べることを目的にしています。
+
+## 方針
+
+- **出典必須**: すべての構成は公式ブログ・登壇資料など公開情報にもとづき、URLを明記します。
+- **図は自前で描く**: 元記事の図は転載せず、Mermaid でテキストから描き直します(著作権への配慮と、差分レビューしやすくするため)。
+- **年度ごとのスナップショット**: 「その時点の構成」を1ファイルにし、並べると推移が見えるようにします。
+- **書かれていないことは書かない**: 記事にない部分は推測で埋めず、図では点線・「不明」と表記します。
+
+## ディレクトリ構成
+
+```
+.
+├── README.md
+├── docs/
+│   └── CONTRIBUTING.md        # 書き方のルール(出典・図・確度)
+├── schema/
+│   ├── service.schema.json    # service.yaml の形式
+│   └── snapshot.schema.json   # スナップショットのフロントマター形式
+└── services/
+    └── <service-id>/          # 例: discord, netflix(小文字・ハイフン区切り)
+        ├── service.yaml       # サービスの基本情報と年表
+        └── snapshots/
+            ├── 2015.md        # その年の構成(フロントマター + 解説 + Mermaid図)
+            └── 2017.md
+```
+
+## サイト化を見据えた設計
+
+- スナップショットは「YAMLフロントマター付きMarkdown」なので、Astro の Content Collections / Next.js / Hugo などでそのまま読み込めます。
+- `service.yaml` の `timeline` から年表ページを、スナップショットの `technologies` から「この技術を使っているサービス一覧」ページを生成できます。
+- Mermaid は GitHub 上でもそのまま図として表示されるので、サイト公開前からリポジトリ単体で読めます。
+
+## 収録サービス
+
+| サービス | カテゴリ | スナップショット |
+|---|---|---|
+| [Discord](services/discord/service.yaml) | チャット | 2015 / 2017 / 2023 |
+| [Netflix](services/netflix/service.yaml) | 動画配信 | 2008 / 2016 |

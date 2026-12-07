@@ -1,0 +1,24 @@
+id: discord
+name: Discord
+category: chat
+website: https://discord.com
+engineering_blog: https://discord.com/category/engineering
+summary: >
+  ゲーマー向けに始まったボイス・テキストチャットサービス。
+  メッセージ保存基盤が MongoDB → Cassandra → ScyllaDB と、規模に合わせて2度入れ替わった例として有名。
+timeline:
+  - year: 2015
+    event: 2か月足らずで初期版を構築。メッセージは MongoDB の単一レプリカセットに保存
+    snapshot: "2015"
+  - year: 2015
+    month: 11
+    event: 保存メッセージ約1億件でデータとインデックスがRAMに収まらなくなり、レイテンシが不安定に
+  - year: 2017
+    event: メッセージ保存を Cassandra(12ノード)に移行済み。1日1億件超のメッセージ
+    snapshot: "2017"
+  - year: 2020
+    event: メッセージ用クラスタ以外のDBはすべて ScyllaDB に移行済み
+  - year: 2022
+    month: 5
+    event: メッセージ用 Cassandra(177ノード)を ScyllaDB(72ノード)へ移行。間に Rust 製データサービスを追加
+    snapshot: "2023"
