@@ -1,0 +1,28 @@
+id: pinterest
+name: Pinterest
+category: sns
+website: https://www.pinterest.com
+engineering_blog: https://medium.com/pinterest-engineering
+summary: >
+  画像ブックマーク型 SNS。Rackspace の1台構成から AWS へ移り、NoSQL を多数試したのちに
+  MySQL の ID ベースのシャーディングへ単純化し、その後 Kubernetes 基盤へ移った例。
+timeline:
+  - year: 2010
+    month: 3
+    event: Rackspace 上で Web エンジン1台・MySQL 1台、エンジニア1人
+    snapshot: "2010"
+  - year: 2011
+    month: 1
+    event: AWS(EC2・S3・CloudFront)へ。MySQL に加えて MongoDB も使用
+    snapshot: "2011"
+  - year: 2011
+    month: 9
+    event: 2011年9月ごろ、インフラが容量を超えて NoSQL 系が壊れる。MySQL を選び MongoDB・Cassandra・Membase をやめると判断
+  - year: 2012
+    event: 2012年初めに MySQL の ID シャーディングを本番投入。10月には Web エンジン180台・MySQL 80台
+    snapshot: "2012"
+  - year: 2017
+    event: 2017年前半までに本番の大半を Docker 化し、年末に Kubernetes を選定
+  - year: 2019
+    event: 独自 CRD を持つ Kubernetes 基盤で数千のサービスを運用
+    snapshot: "2019"
