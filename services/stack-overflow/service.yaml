@@ -1,0 +1,27 @@
+id: stack-overflow
+name: Stack Overflow
+category: q-and-a
+website: https://stackoverflow.com
+engineering_blog: https://stackoverflow.blog/engineering/
+summary: >
+  プログラミングの Q&A サイト。少数の物理サーバー(Windows・IIS・SQL Server)でスケールアップ中心に運用してきた代表例。
+  2025年に自社データセンターを閉じ、公開サイトを Google Cloud の Kubernetes へ移した。
+timeline:
+  - year: 2010
+    month: 10
+    event: ニュージャージーの「ニューヨーク」データセンターで運用開始
+  - year: 2013
+    event: IIS Web サーバー11台・SQL Server 4台などの物理サーバー構成
+    snapshot: "2013"
+  - year: 2016
+    event: ニューヨーク(本番)とコロラド(DR)の2拠点。SQL Server は AlwaysOn クラスタ2つ
+    snapshot: "2016"
+  - year: 2024
+    event: 2024年初め、データセンター事業者が閉鎖を発表
+  - year: 2025
+    month: 6
+    event: コロラドの DR 用データセンターを廃止
+  - year: 2025
+    month: 7
+    event: 公開サイトを Google Cloud(us-central1)の Kubernetes へ移し、7月2日にニューヨークのサーバー約50台を撤去
+    snapshot: "2025"
