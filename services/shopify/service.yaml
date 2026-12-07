@@ -1,0 +1,28 @@
+id: shopify
+name: Shopify
+category: ec
+website: https://www.shopify.com
+engineering_blog: https://shopify.engineering
+summary: >
+  EC プラットフォーム。Rails のモノリスを保ったまま、DB のシャーディング、ショップ群ごとに隔離した「Pod」、
+  複数データセンター化、Google Cloud と Kubernetes への移行と段階的に拡張してきた例。
+timeline:
+  - year: 2004
+    event: シングルテナントの Snowdevil として始まる(約2004年)
+  - year: 2005
+    event: マルチテナント化(約2005年)
+  - year: 2013
+    event: テナント群ごとに DB を分離(SREcon16 の講演では 2013/2014年)
+  - year: 2014
+    event: Docker への投資を始める
+  - year: 2015
+    event: これ以上大きな DB サーバーを買えなくなり DB をシャーディング。災害対策用のバックアップデータセンターを用意
+    snapshot: "2015"
+  - year: 2016
+    event: ショップ群ごとに隔離した Pod を導入し、2つのデータセンターで運用。Kubernetes を選定
+    snapshot: "2016"
+  - year: 2017
+    event: 年初に Componentization チームが発足し、モジュラーモノリス化を開始
+  - year: 2018
+    event: Google Cloud への移行が進み、2018年3月時点でデータセンターのワークロードの50%超を移行済み
+    snapshot: "2018"

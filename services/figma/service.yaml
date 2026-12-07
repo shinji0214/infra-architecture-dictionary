@@ -1,0 +1,29 @@
+id: figma
+name: Figma
+category: design-tool
+website: https://www.figma.com
+engineering_blog: https://www.figma.com/blog/engineering/
+summary: >
+  ブラウザで動く共同編集のデザインツール。ドキュメントごとのマルチプレイヤーサーバー(TypeScript → Rust)と、
+  1台の RDS Postgres から垂直分割・水平シャーディングへ進んだメタデータ DB の2本立てで成長してきた例。
+timeline:
+  - year: 2016
+    event: TypeScript 製のマルチプレイヤーサーバーでローンチ。フロントは React
+    snapshot: "2016"
+  - year: 2018
+    event: マルチプレイヤーサーバーの性能が必要な部分を Rust の子プロセスに置き換え
+    snapshot: "2018"
+  - year: 2020
+    event: メタデータの大半が1台の大きな RDS Postgres に。インスタンス拡大・リードレプリカ・PgBouncer で時間を稼ぐ
+    snapshot: "2020"
+  - year: 2021
+    month: 10
+    event: リアルタイムのデータ取得層 LiveGraph を記事で紹介
+  - year: 2022
+    month: 10
+    event: 最後の垂直分割(50テーブル)。2022年末には約12の垂直分割 DB からなる構成
+    snapshot: "2022"
+  - year: 2023
+    month: 9
+    event: DBProxy による水平シャーディングで最初のテーブルを本番切り替え
+    snapshot: "2023"

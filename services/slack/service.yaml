@@ -1,0 +1,30 @@
+id: slack
+name: Slack
+category: chat
+website: https://slack.com
+engineering_blog: https://slack.engineering
+summary: >
+  ビジネスチャット。PHP モノリスとチーム単位でシャーディングした MySQL から始まり、
+  エッジキャッシュ(Flannel)、Kafka を前段に置いたジョブキュー、Vitess、AZ 単位のセル構成へと段階的に作り替えてきた例。
+timeline:
+  - year: 2016
+    event: PHP モノリス(HHVM)+チーム単位でシャーディングした MySQL(数千台)。DAU 約400万
+    snapshot: "2016"
+  - year: 2016
+    event: 秋に Vitess の評価を開始
+  - year: 2017
+    month: 1
+    event: エッジキャッシュ Flannel が稼働開始
+  - year: 2017
+    event: ジョブキューの Redis の前段に Kafka を追加。繁忙日に1日14億ジョブ超
+    snapshot: "2017"
+  - year: 2020
+    month: 12
+    event: MySQL トラフィックの99%が Vitess 経由に。ピーク230万QPS
+    snapshot: "2020"
+  - year: 2021
+    month: 6
+    event: AZ 間ネットワークリンクの断続的な障害。これをきっかけにセル構成への移行を始める
+  - year: 2023
+    event: リアルタイム層は Channel Server などの Java 製サービス群。us-east-1 の各 AZ をセルとして扱う構成へ移行
+    snapshot: "2023"
