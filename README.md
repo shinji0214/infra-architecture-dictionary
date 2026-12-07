@@ -43,3 +43,4 @@
 | [Slack](services/slack/service.yaml) | チャット | 2016 / 2017 / 2020 / 2023 |
 | [Figma](services/figma/service.yaml) | デザインツール | 2016 / 2018 / 2020 / 2022 / 2023 |
 | [Instagram](services/instagram/service.yaml) | SNS | 2011 / 2014 / 2015 / 2016 |
+| [Shopify](services/shopify/service.yaml) | EC | 2015 / 2016 / 2018 |
