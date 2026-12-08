@@ -1,0 +1,14 @@
+id: nintendo-npln
+name: NPLN(任天堂 Nintendo Switch 向け汎用ゲームサーバー)
+category: game
+summary: >
+  Nintendo Switch のゲームのオンラインプレイを支える任天堂の共通サーバー基盤。2018年に再設計を始め、2021年から Google Cloud 上で、
+  GKE のマイクロサービスと Cloud Spanner を使って複数のタイトルを1つの基盤で動かしている例。
+timeline:
+  - year: 2011
+    event: ニンテンドー3DS の時代に、ユーザー認証やマッチメイクを提供する汎用ゲームサーバーを構築(構成は記事に記載なし)
+  - year: 2018
+    event: オンラインユーザーの増加などを受けて、新しい汎用ゲームサーバー NPLN の開発を決定
+  - year: 2021
+    event: NPLN の運用を開始
+    snapshot: "2021"
