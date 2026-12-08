@@ -1,0 +1,13 @@
+id: pokemon-go
+name: Pokémon GO
+category: game
+summary: >
+  Niantic の位置情報ゲーム(2016年配信)。配信直後に想定の50倍のアクセスを GKE と Cloud Datastore で受け止め、
+  その後 DB を Cloud Spanner に移して、世界中のプレイヤーが1つの世界を共有する構成にした例。
+timeline:
+  - year: 2016
+    event: オーストラリア・ニュージーランドで配信開始、翌日に米国、その2週間後に日本。アクセスは想定の50倍
+    snapshot: "2016"
+  - year: 2021
+    event: DB は Cloud Spanner(常時約5,000ノード)、ログは Bigtable、分析は Dataflow と BigQuery(2021年10月の記事時点。Spanner への移行時期は記事に記載なし)
+    snapshot: "2021"
