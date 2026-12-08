@@ -1,0 +1,13 @@
+id: dragon-ball-legends
+name: ドラゴンボール レジェンズ
+category: game
+summary: >
+  バンダイナムコエンターテインメントのスマートフォン向け対戦ゲーム(2018年配信)。データベースに Cloud Spanner、
+  対戦は P2P と中継サーバー(coturn)の併用、ログは Pub/Sub → Dataflow → BigQuery と、Google Cloud 上に世界向けのバックエンドを作った例。
+timeline:
+  - year: 2017
+    month: 2
+    event: クラウド基盤の計画を開始
+  - year: 2018
+    event: 配信開始(2018年6月の記事時点で世界で順次配信中)。Google Cloud 上のバックエンドで運用
+    snapshot: "2018"

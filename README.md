@@ -51,3 +51,4 @@
 | [Stack Overflow](services/stack-overflow/service.yaml) | Q&A | 2013 / 2016 / 2025 | 自社DC → Google Cloud |
 | [GitHub](services/github/service.yaml) | 開発ツール | 2016 / 2017 / 2018 / 2021 | 自社DC |
 | [ストリートファイター6](services/street-fighter-6/service.yaml) | ゲーム(カプコン) | 2023 | Google Cloud |
+| [ドラゴンボール レジェンズ](services/dragon-ball-legends/service.yaml) | ゲーム(バンダイナムコ) | 2018 | Google Cloud |
