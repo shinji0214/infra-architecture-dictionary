@@ -54,3 +54,4 @@
 | [ドラゴンボール レジェンズ](services/dragon-ball-legends/service.yaml) | ゲーム(バンダイナムコ) | 2018 | Google Cloud |
 | [NPLN(任天堂)](services/nintendo-npln/service.yaml) | ゲーム基盤(任天堂 Switch) | 2021 | Google Cloud |
 | [Pokémon GO](services/pokemon-go/service.yaml) | ゲーム(スマホ・Niantic) | 2016 / 2021 | Google Cloud |
+| [PlayStation Network](services/playstation-network/service.yaml) | ゲーム基盤(PlayStation) | 2021 | AWS |

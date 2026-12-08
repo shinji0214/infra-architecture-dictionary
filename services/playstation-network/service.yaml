@@ -1,0 +1,13 @@
+id: playstation-network
+name: PlayStation Network
+category: game
+summary: >
+  PlayStation のゲームのオンライン機能(マッチメイキング、フレンド、ボイスチャット、ランキング、ストアなど)を提供する
+  ソニー・インタラクティブエンタテインメントのネットワークサービス。PS5 の発売(2020年)に向けて、AWS 上で約40のサービスをイベント駆動でつなぐ構成にした例。
+timeline:
+  - year: 2020
+    month: 11
+    event: PS5 発売。アクティビティ機能などを PSN 側で提供
+  - year: 2021
+    event: 約40サービス・数十万イベント/秒のイベント駆動構成で運用。11月12日〜22日は重大障害ゼロ
+    snapshot: "2021"
