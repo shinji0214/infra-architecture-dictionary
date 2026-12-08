@@ -1,0 +1,16 @@
+id: street-fighter-6
+name: ストリートファイター6
+category: game
+summary: >
+  カプコンの対戦格闘ゲーム(2023年6月発売)。PC・PlayStation・Xbox のクロスプレイを、Google Cloud 上で4リージョンの GKE クラスタを
+  サービスメッシュでつなぎ、データベースは Cloud Spanner 1か所に集約して支えている例。
+timeline:
+  - year: 2016
+    event: 前作『ストリートファイターV』発売。他社クラウドでクロスプレイに対応(社名・構成は記事に記載なし)
+  - year: 2023
+    month: 6
+    event: 『ストリートファイター6』発売。Google Cloud 上のクロスプレイ基盤で運用開始
+    snapshot: "2023"
+  - year: 2023
+    month: 8
+    event: カプコンと Google Cloud が提携を発表
