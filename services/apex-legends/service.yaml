@@ -1,0 +1,10 @@
+id: apex-legends
+name: Apex Legends
+category: game
+summary: >
+  Respawn Entertainment のバトルロイヤルゲーム。ベアメタルを含むハイブリッドの基盤から、ゲームサーバーを Amazon GameLift Servers に移し、
+  地域ごとに段階的に10日でトラフィックを切り替えた例。
+timeline:
+  - year: 2025
+    event: ゲームサーバーを Amazon GameLift Servers へ移行。地域ごとの切り替えを10日で完了し、プレイヤーから見た停止なし
+    snapshot: "2025"
