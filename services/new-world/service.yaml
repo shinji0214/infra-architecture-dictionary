@@ -1,0 +1,10 @@
+id: new-world
+name: New World
+category: game
+summary: >
+  Amazon Games の MMO(2021年発売)。ゲームの世界を格子に分けて EC2 の「ハブ」で1秒30回シミュレーションし、状態は DynamoDB、
+  ゲーム周りのサービスは API Gateway と Lambda、ログ分析は Kinesis と S3・Athena と、AWS で作った例。
+timeline:
+  - year: 2021
+    event: 発売。最初の週末に同時接続90万超
+    snapshot: "2021"
