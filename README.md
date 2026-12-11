@@ -57,3 +57,4 @@
 | [PlayStation Network](services/playstation-network/service.yaml) | ゲーム基盤(PlayStation) | 2021 | AWS |
 | [Fortnite](services/fortnite/service.yaml) | ゲーム(Epic Games) | 2018 | AWS |
 | [Roblox](services/roblox/service.yaml) | ゲーム(Roblox) | 2023 | 自社DC |
+| [League of Legends](services/league-of-legends/service.yaml) | ゲーム(Riot Games) | 2016 | 自社DC+AWS |
