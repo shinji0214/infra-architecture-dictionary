@@ -1,0 +1,11 @@
+id: fortnite
+name: Fortnite
+category: game
+summary: >
+  Epic Games のバトルロイヤルゲーム。2018年2月に同時接続340万人に達した週末の障害の振り返りから、AWS 上のゲームサーバー、
+  MongoDB の9シャード、認証、XMPP のチャットなどのバックエンド構成がわかる例。
+timeline:
+  - year: 2018
+    month: 2
+    event: 同時接続340万人(それまでのピークは6万)に達し、週末に障害が発生
+    snapshot: "2018"
