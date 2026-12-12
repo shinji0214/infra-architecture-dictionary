@@ -13,6 +13,7 @@ import datetime as dt
 import html
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -58,6 +59,27 @@ def render_markdown(body: str) -> str:
     )
 
 
+def compile_d2(src: Path, out: Path) -> bool:
+    """snapshots/<as_of>.d2 を SVG にする。d2 が入っていなければ Mermaid の図のまま表示する。"""
+    if not shutil.which("d2"):
+        print(f"注意: d2 が見つからないため Mermaid 図で表示します: {src.relative_to(ROOT)}", file=sys.stderr)
+        return False
+    out.parent.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run(["d2", "--pad", "16", str(src), str(out)], capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.exit(f"d2 の変換に失敗しました: {src.relative_to(ROOT)}\n{r.stderr}")
+    return True
+
+
+def with_diagram(body_html: str, svg_name: str, alt: str) -> str:
+    """最初の Mermaid 図を D2 の SVG に差し替え、Mermaid 版は折りたたんで残す。"""
+    figure = (
+        f'<figure class="diagram"><img src="{e(svg_name)}" alt="{e(alt)}" loading="lazy"></figure>'
+        r'<details class="mermaid-alt"><summary>Mermaid 版の図(GitHub と同じ表示)</summary>\g<0></details>'
+    )
+    return re.sub(r'<pre class="mermaid">.*?</pre>', figure, body_html, count=1, flags=re.S)
+
+
 def clouds(snap: dict) -> str:
     return " + ".join(CLOUD_LABELS.get(c, c) for c in snap.get("cloud_providers", []))
 
@@ -69,7 +91,8 @@ def load_services() -> list[dict]:
         snaps = []
         for p in svc_file.parent.glob("snapshots/*.md"):
             fm, body = load_snapshot(p)
-            snaps.append({"id": p.stem, "fm": fm, "body": body})
+            d2 = p.with_suffix(".d2")
+            snaps.append({"id": p.stem, "fm": fm, "body": body, "d2": d2 if d2.exists() else None})
         snaps.sort(key=lambda s: s["id"])
         svc["snapshots"] = snaps
         services.append(svc)
@@ -147,7 +170,10 @@ def snapshot_section(snap: dict) -> str:
     if fm.get("changes"):
         items = "".join(f"<li>{e(c)}</li>" for c in fm["changes"])
         parts.append(f"<details open><summary>前のスナップショットからの変更</summary><ul>{items}</ul></details>")
-    parts.append(f'<div class="body">{render_markdown(snap["body"])}</div>')
+    body_html = render_markdown(snap["body"])
+    if snap.get("svg"):
+        body_html = with_diagram(body_html, snap["svg"], f'{fm["as_of"]}年の構成図: {fm["title"]}')
+    parts.append(f'<div class="body">{body_html}</div>')
     items = []
     for src in fm["sources"]:
         kind = "公式" if src["kind"] == "official" else "第三者"
@@ -198,6 +224,9 @@ def main() -> None:
     for svc in services:
         d = OUT / "services" / svc["id"]
         d.mkdir(parents=True)
+        for snap in svc["snapshots"]:
+            if snap["d2"] and compile_d2(snap["d2"], d / f'{snap["id"]}.svg'):
+                snap["svg"] = f'{snap["id"]}.svg'
         (d / "index.html").write_text(service_page(svc), encoding="utf-8")
     (OUT / "404.html").write_text(
         page("ページが見つかりません", '<h1>ページが見つかりません</h1><p><a href="/">トップへ</a></p>', depth=0)

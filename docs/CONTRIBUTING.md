@@ -14,6 +14,13 @@
 - その年に変わった部分には `:::changed` クラスを付けて色を変えます。
 - ラベルに `()` `[]` `{}` などの記号を含むときは、`node["ラベル(補足)"]` のようにダブルクォートで囲みます(囲まないと構文エラーになり GitHub で表示されません)。
 
+### サイト表示用の図(D2・試行中)
+
+- `snapshots/<as_of>.md` と同じフォルダに `<as_of>.d2` を置くと、サイトではその図(ビルド時に SVG 化)を表示し、md の Mermaid 図は「Mermaid 版」として折りたたみます。`.d2` がなければ従来どおり Mermaid を表示します。
+- md の Mermaid 図は消さずに残します(GitHub 上で読む人向け)。中身は2つで食い違わないようにします。
+- 色の決まりは Mermaid と同じ(変わった部分=黄色、記事に記載なし=点線)。見本は `services/discord/snapshots/2023.d2`。
+- 手元で確認するには D2 CLI(`.github/scripts/install-d2.sh` と同じ版)を入れて `d2 --watch services/<id>/snapshots/<as_of>.d2` か `python3 site/build.py`。
+
 ## 3. 年度(as_of)の決め方
 
 - 記事の公開日ではなく、**記事が説明している構成がその状態だった年**を `as_of` にします。

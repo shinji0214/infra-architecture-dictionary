@@ -44,6 +44,9 @@ jobs:
           print("ok")
           PY
 
+      - name: D2(構成図の SVG 化)
+        run: .github/scripts/install-d2.sh
+
       - name: サイト生成
         run: .venv/bin/python site/build.py
 
@@ -61,6 +64,9 @@ jobs:
     steps:
       # 検証済みの build と同じコミットからもう一度生成する(Artifact の受け渡しを省くため)
       - uses: actions/checkout@v7.0.1
+
+      - name: D2(構成図の SVG 化)
+        run: .github/scripts/install-d2.sh
 
       - name: サイト生成
         run: |
