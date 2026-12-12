@@ -65,3 +65,8 @@
 | [League of Legends](services/league-of-legends/service.yaml) | ゲーム(Riot Games) | 2016 | 自社DC+AWS |
 | [New World](services/new-world/service.yaml) | ゲーム(Amazon Games) | 2021 | AWS |
 | [Apex Legends](services/apex-legends/service.yaml) | ゲーム(Respawn / EA) | 2025 | AWS |
+| [VALORANT](services/valorant/service.yaml) | ゲーム(Riot Games) | 2020 | AWS |
+| [Halo 4](services/halo-4/service.yaml) | ゲーム(343 Industries) | 2012 | Azure |
+| [EVE Online](services/eve-online/service.yaml) | ゲーム(CCP Games) | 2005 / 2011 / 2015 / 2020 | 自社DC |
+| [ヘブンバーンズレッド](services/heaven-burns-red/service.yaml) | ゲーム(WFS) | 2022 | Google Cloud |
+| [初音ミク -TAP WONDER-](services/miku-tap-wonder/service.yaml) | ゲーム(エイチーム) | 2020 | Google Cloud |

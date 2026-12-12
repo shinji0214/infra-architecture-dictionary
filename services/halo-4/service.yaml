@@ -1,0 +1,14 @@
+id: halo-4
+name: Halo 4
+category: game
+summary: >
+  Xbox 360 の FPS(2012年発売)。プレイヤーの統計、プレゼンス、チート検出などのバックエンドを Windows Azure 上で、
+  Microsoft Research の Orleans(仮想アクターのフレームワーク)を使って作った例。
+timeline:
+  - year: 2011
+    event: "Halo: Combat Evolved Anniversary で初めて Orleans を使う(H2)"
+  - year: 2012
+    event: Halo 4 発売。バックエンドのサービスを Windows Azure の Worker Role 上の Orleans で動かす
+    snapshot: "2012"
+  - year: 2015
+    event: 1月23日、Microsoft が Orleans をオープンソースとして公開(H2)

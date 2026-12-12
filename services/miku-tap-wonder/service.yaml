@@ -1,0 +1,12 @@
+id: miku-tap-wonder
+name: 初音ミク -TAP WONDER-
+category: game
+summary: >
+  エイチームのスマートフォン向けリズムゲーム(2020年6月配信)。11か国語・全世界同一ビルドで更新も全世界同時にするため、
+  ゲームサーバーを GKE、DB を Cloud Spanner で作り、物理サーバーでシャーディングした DB の運用の手間をなくした例。
+timeline:
+  - year: 2019
+    event: 6月初旬に検討を始め、中旬に Google Cloud の採用を決定
+  - year: 2020
+    event: 1月中旬に構築を開始し、6月に配信(本番稼働は6月末)。GKE と Cloud Spanner の構成
+    snapshot: "2020"

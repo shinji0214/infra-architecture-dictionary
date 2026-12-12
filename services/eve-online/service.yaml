@@ -1,0 +1,25 @@
+id: eve-online
+name: EVE Online
+category: game
+summary: >
+  CCP Games の宇宙MMO(2003年開始)。全プレイヤーが1つのサーバー群(Tranquility)を共有し、その中心のデータベースサーバーを、
+  RAM のストレージ、SSD、フレックスノード、NVMe と、年ごとに入れ替えてきた例。
+timeline:
+  - year: 2005
+    event: DB 呼び出しが1秒に約1,250回に。RAM にデータを持つ Texas Memory Systems の装置を導入し、100対100の艦隊戦をこなせるように
+    snapshot: "2005"
+  - year: 2009
+    event: ワームホールの追加でストレージの需要が増え、RamSan 500(2TB)で DB 全体を SSD に
+  - year: 2011
+    event: DB サーバーが主なボトルネックに。Time Dilation などの最適化と、RAM 4倍(512GB)・ストレージ 11.5TB への大きな更新
+    snapshot: "2011"
+  - year: 2015
+    event: TQ Tech III。データセンターを移転し、DB サーバーを Lenovo x880 のフレックスノードに、ストレージを SVC と v5000 に集約
+    snapshot: "2015"
+  - year: 2016
+    event: x880 のフレックスノード2つを1台に統合(32コア、1.5TB RAM)
+  - year: 2019
+    event: AMD EPYC 7742(128コア、2TB)のサーバーを本番で試験。NUMA の問題は解決したが高コスト
+  - year: 2020
+    event: 2U サーバー2台(各 4TB RAM、Intel Gold 6346 ×2、64コア)に
+    snapshot: "2020"

@@ -1,0 +1,10 @@
+id: heaven-burns-red
+name: ヘブンバーンズレッド
+category: game
+summary: >
+  WFS のスマートフォン向け RPG(2022年配信)。WFS は3タイトルで Google Cloud を採用し、ゲーム API を GKE、メインの DB を Cloud Spanner にして、
+  東京リージョンだけで無停止でスケールできる構成にした例(記事は WFS の3タイトルに共通する説明)。
+timeline:
+  - year: 2022
+    event: 配信(3日で100万ダウンロード)。WFS の3タイトルに共通する GKE と Cloud Spanner の構成
+    snapshot: "2022"
