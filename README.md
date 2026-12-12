@@ -60,3 +60,4 @@
 | [League of Legends](services/league-of-legends/service.yaml) | ゲーム(Riot Games) | 2016 | 自社DC+AWS |
 | [New World](services/new-world/service.yaml) | ゲーム(Amazon Games) | 2021 | AWS |
 | [Apex Legends](services/apex-legends/service.yaml) | ゲーム(Respawn / EA) | 2025 | AWS |
+| [VALORANT](services/valorant/service.yaml) | ゲーム(Riot Games) | 2020 | AWS |
