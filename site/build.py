@@ -65,7 +65,7 @@ def compile_d2(src: Path, out: Path) -> bool:
         print(f"注意: d2 が見つからないため Mermaid 図で表示します: {src.relative_to(ROOT)}", file=sys.stderr)
         return False
     out.parent.mkdir(parents=True, exist_ok=True)
-    r = subprocess.run(["d2", "--pad", "16", str(src), str(out)], capture_output=True, text=True)
+    r = subprocess.run(["d2", "--pad", "16", "--elk-nodeNodeBetweenLayers", "40", "--elk-edgeNodeBetweenLayers", "15", str(src), str(out)], capture_output=True, text=True)
     if r.returncode != 0:
         sys.exit(f"d2 の変換に失敗しました: {src.relative_to(ROOT)}\n{r.stderr}")
     return True
@@ -74,7 +74,9 @@ def compile_d2(src: Path, out: Path) -> bool:
 def with_diagram(body_html: str, svg_name: str, alt: str) -> str:
     """最初の Mermaid 図を D2 の SVG に差し替え、Mermaid 版は折りたたんで残す。"""
     figure = (
-        f'<figure class="diagram"><img src="{e(svg_name)}" alt="{e(alt)}" loading="lazy"></figure>'
+        f'<figure class="diagram"><img src="{e(svg_name)}" alt="{e(alt)}" loading="lazy">'
+        '<figcaption><span class="lg changed"></span>この年に変わった部分'
+        '<span class="lg unknown"></span>記事に記載なし(点線)</figcaption></figure>'
         r'<details class="mermaid-alt"><summary>Mermaid 版の図(GitHub と同じ表示)</summary>\g<0></details>'
     )
     return re.sub(r'<pre class="mermaid">.*?</pre>', figure, body_html, count=1, flags=re.S)

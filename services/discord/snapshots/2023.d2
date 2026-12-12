@@ -1,45 +1,21 @@
 # Discord 2023 の構成図(サイト表示用)。中身は同じフォルダの 2023.md の「構成図」と同じにする。
-# 記事: How Discord Stores Trillions of Messages(Discord Blog, 2023-03-06)
-vars: {
-  d2-config: {
-    layout-engine: elk
-  }
-}
+# 記事: How Discord Stores Trillions of Messages(Discord Blog, 2023-03-06)。基盤のクラウドは記事に書かれていないのでクラウドの枠・アイコンは使わない
+...@../../../site/diagram/style
 direction: right
 
-# 色の決まり(全サービス共通。site/diagram-style.d2 に切り出す予定)
-classes: {
-  layer: {style: {fill: "#f6f8fa"; stroke: "#d1d9e0"; border-radius: 8; font-size: 16; bold: true}}
-  node: {style: {fill: "#ffffff"; stroke: "#57606a"; border-radius: 6; font-size: 18}}
-  changed: {style: {fill: "#fff3c4"; stroke: "#d4a000"; stroke-width: 2; border-radius: 6; font-size: 18}}
-  unknown: {style: {fill: "#ffffff"; stroke: "#8c959f"; stroke-dash: 4; font-color: "#59636e"; font-size: 16}}
-}
-
-user: ユーザー {shape: person; class: node}
-
+user: ユーザー {class: ext}
 app: アプリ {
-  class: layer
+  class: group
   api: API モノリス {class: node}
   ds: "データサービス (Rust)\n複数インスタンス" {class: changed; style.multiple: true}
-  api -> ds: "gRPC\nchannel_id で一貫性ハッシュ" {style.font-size: 15}
+  api -> ds: "gRPC\nchannel_id で一貫性ハッシュ" {class: flow}
 }
-
 data: データ {
-  class: layer
+  class: group
   scylla: "ScyllaDB\n72ノード" {class: changed; shape: cylinder; style.multiple: true}
 }
-
 other: "その他の構成\n(記事に記載なし)" {class: unknown}
 
-user -> app.api
-app.ds -> data.scylla: "同じ行への\nリクエストを集約" {style.font-size: 15}
-app.api -> other: {style.stroke-dash: 4}
-
-legend: 凡例 {
-  near: bottom-center
-  class: layer
-  grid-columns: 3
-  c: 2023年に変わった部分 {class: changed; style.font-size: 15}
-  n: 変わっていない部分 {class: node; style.font-size: 15}
-  u: 記事に記載なし {class: unknown; style.font-size: 15}
-}
+user -> app.api: {class: flow}
+app.ds -> data.scylla: "同じ行への\nリクエストを集約" {class: flow}
+app.api -> other: {class: unknown-edge}
