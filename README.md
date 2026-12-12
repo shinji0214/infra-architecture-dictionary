@@ -55,3 +55,8 @@
 | [NPLN(任天堂)](services/nintendo-npln/service.yaml) | ゲーム基盤(任天堂 Switch) | 2021 | Google Cloud |
 | [Pokémon GO](services/pokemon-go/service.yaml) | ゲーム(スマホ・Niantic) | 2016 / 2021 | Google Cloud |
 | [PlayStation Network](services/playstation-network/service.yaml) | ゲーム基盤(PlayStation) | 2021 | AWS |
+| [Fortnite](services/fortnite/service.yaml) | ゲーム(Epic Games) | 2018 | AWS |
+| [Roblox](services/roblox/service.yaml) | ゲーム(Roblox) | 2023 | 自社DC |
+| [League of Legends](services/league-of-legends/service.yaml) | ゲーム(Riot Games) | 2016 | 自社DC+AWS |
+| [New World](services/new-world/service.yaml) | ゲーム(Amazon Games) | 2021 | AWS |
+| [Apex Legends](services/apex-legends/service.yaml) | ゲーム(Respawn / EA) | 2025 | AWS |

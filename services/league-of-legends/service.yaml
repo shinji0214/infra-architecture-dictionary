@@ -1,0 +1,13 @@
+id: league-of-legends
+name: League of Legends
+category: game
+engineering_blog: https://technology.riotgames.com
+summary: >
+  Riot Games のオンライン対戦ゲーム。手作業で VLAN を切っていた数千台のサーバーから、Docker と SDN を使う社内のコンテナ基盤 rCluster に移り、
+  Hextech Crafting(ルート機能)などをマイクロサービスとして出せるようにした例。
+timeline:
+  - year: 2015
+    event: 年末までに、手動のデプロイから社内コンテナ基盤 rCluster でのデプロイへの移行が進む
+  - year: 2016
+    event: Season 2016 に向けて rCluster で Hextech Crafting などのマイクロサービスを運用
+    snapshot: "2016"
