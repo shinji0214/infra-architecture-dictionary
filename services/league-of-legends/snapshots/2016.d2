@@ -1,0 +1,28 @@
+# league-of-legends 2016 の構成図(サイト表示用)。中身は同じフォルダの 2016.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+rc: "rCluster Docker + SDN" {
+  class: changed-group
+  feapp: "フロントエンドアプリ feapp" {class: node}
+  loot: "Loot Service\nJava HTTP/JSON" {class: node}
+  cache: "Loot Cache\nMemcached + Go サイドカー" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 182}
+  db: "Loot DB MySQL\nマスター1+スレーブ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 130}
+}
+client: "クライアント" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 90}
+admiral: "Admiral\n社内製スケジューラ" {class: changed}
+docker: "各物理マシンの\nDocker デーモン" {class: node}
+contrail: "OpenContrail\nアプリごとのオーバーレイ GRE" {class: changed}
+policy: "ネットワークポリシー\nGitHub の JSON" {class: node}
+places: "自社データセンター / AWS /\nパートナー環境 Tencent・Garena" {class: node}
+
+client -> rc.feapp: {class: flow}
+rc.feapp -> rc.loot: "サービスディスカバリで探す" {class: flow}
+rc.loot -> rc.cache: {class: flow}
+rc.loot -> rc.db: "キャッシュにないとき" {class: flow}
+admiral -> docker: "望む状態に合わせて起動・停止" {class: flow}
+docker -> rc: {class: flow}
+contrail -- rc: {class: flow}
+policy -> contrail: {class: flow}
+rc -> places: "どこで動くかは記事に記載なし" {class: unknown-edge}

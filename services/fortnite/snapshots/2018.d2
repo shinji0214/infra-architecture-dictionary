@@ -1,0 +1,59 @@
+# fortnite 2018 の構成図(サイト表示用)。中身は同じフォルダの 2018.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS" {
+  class: group
+  acct: "アカウントサービス 4万〜10万 req/s" {
+    class: group
+    asg: "ASG 内の Account Service Pod ※図のみ" {
+      class: group
+      nginx: "Nginx\nトークン検証" {class: node}
+      java: "Java JAX-RS" {class: node}
+    }
+    lb1: "ELB Public ※図のみ" {class: svc; icon: ../../../site/diagram/icons/aws/elb.svg; width: 135}
+    mc: "Memcached\n専用クラスタ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 90}
+    adb: "Primary DB MongoDB\nアカウント・OAuth ※図のみ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 178}
+    redis: "Redis クラスタ\n認証セッション・ホットデータ ※図のみ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 220}
+    events: "Account Events\nACCOUNT_CREATED など ※図のみ" {class: node}
+    ext: "External Auth API\nPSN・Xbox Live・Facebook・Google ※図のみ" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 220}
+    internal: "内部クライアント\nほかのサービス" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 116}
+    lb3: "ELB Internal ※図のみ" {class: svc; icon: ../../../site/diagram/icons/aws/elb.svg; width: 149}
+  }
+  mcpg: "MCP プロフィール・マッチメイキング" {
+    class: group
+    mcp: "MCP" {class: node}
+    side: "サイドカー\n接続プール" {class: node}
+    users: "MongoDB 8シャード\nユーザーデータ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 127}
+    mm: "MongoDB 1シャード\nマッチメイキング・共有キャッシュ・設定" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 220}
+  }
+  chat: "XMPP 300万超の接続" {
+    class: group
+    xmpp: "XMPP クラスタ\nフルメッシュ" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 99}
+    lb2: "Friends Service の\nロードバランサ" {class: node}
+    friends: "Friends Service" {class: node}
+  }
+  gs: "ゲームサーバー\nc4.8xlarge 数千台 / 毎日増減" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 201}
+}
+client: "クライアント" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 90}
+
+aws.acct.lb1 -> aws.acct.asg.nginx: {class: flow}
+aws.acct.asg.nginx -> aws.acct.asg.java: {class: flow}
+aws.acct.asg.nginx -> aws.acct.mc: "/api/oauth/verify の応答" {class: flow}
+aws.acct.asg.java -> aws.acct.adb: {class: flow}
+aws.acct.asg.java -> aws.acct.redis: {class: flow}
+aws.acct.asg.java -> aws.acct.events: {class: flow}
+aws.acct.asg.java -> aws.acct.ext: {class: flow}
+aws.acct.internal -> aws.acct.lb3: {class: flow}
+aws.acct.lb3 -> aws.acct.asg.java: {class: flow}
+aws.acct.events -> aws.acct.internal: "配信" {class: flow}
+aws.mcpg.mcp -> aws.mcpg.side: {class: flow}
+aws.mcpg.side -> aws.mcpg.users: {class: flow}
+aws.mcpg.side -> aws.mcpg.mm: {class: flow}
+aws.chat.lb2 -> aws.chat.friends: {class: flow}
+aws.chat.xmpp -> aws.chat.lb2: "プレゼンス" {class: flow}
+client -> aws.acct.lb1: {class: flow}
+client -> aws.chat.xmpp: "TCP / WebSocket" {class: flow}
+client -> aws.mcpg.mcp: "経路は記事に記載なし" {class: unknown-edge}
+client -> aws.gs: "経路は記事に記載なし" {class: unknown-edge}

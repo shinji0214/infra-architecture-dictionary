@@ -1,0 +1,28 @@
+# github 2017 の構成図(サイト表示用)。中身は同じフォルダの 2017.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+metal: "GitHub のメタルクラウド" {
+  class: group
+  k8s: "Kubernetes クラスタ Calico ipip" {
+    class: changed-group
+    pod: "Unicorn の Pod\nRails github/github" {class: node}
+  }
+  hap: "HAProxy + consul-template" {class: changed}
+  svcs: "既存のサービス" {class: node}
+}
+aws: "AWS" {
+  class: group
+  lab: "review lab\nTerraform / kops" {class: node}
+}
+user: "github.com / api.github.com" {class: node}
+glb: "GLB\n社内ロードバランサー" {class: node}
+count: "データセンター数・ノード台数\n(記事に記載なし)" {class: unknown}
+
+user -> glb: {class: flow}
+glb -> metal.k8s: "NodePort Service" {class: flow}
+metal.k8s.pod -> metal.hap: {class: flow}
+metal.hap -> metal.svcs: {class: flow}
+aws.lab -> metal.k8s: "まず AWS で作り、データセンターへ移設" {class: unknown-edge}
+metal -> count: {class: unknown-edge}

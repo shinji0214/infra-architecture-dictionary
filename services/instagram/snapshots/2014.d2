@@ -1,0 +1,24 @@
+# instagram 2014 の構成図(サイト表示用)。中身は同じフォルダの 2014.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS" {
+  class: group
+  ec2: "EC2\n数千台規模" {class: svc; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 77}
+  vpc: "VPC" {class: changed}
+  neti: "Neti\niptables 管理 / ZooKeeper" {class: changed}
+}
+fb: "Facebook のデータセンター" {
+  class: changed-group
+  lxc: "Linux コンテナ LXC\nプロビジョニングツール+Chef" {class: node}
+}
+user: "ユーザー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 64}
+s3: "写真ストレージ S3" {class: svc; icon: ../../../site/diagram/icons/aws/s3.svg; width: 124}
+s3q: "移設の有無\n(記事に記載なし)" {class: unknown}
+
+aws.ec2 -> aws.vpc: "① 3週間未満" {class: flow}
+aws.neti -- aws.vpc: {class: unknown-edge}
+aws.vpc -> fb.lxc: "② バックエンドを移設\n全体で約1年" {class: flow}
+user -> fb.lxc: {class: flow}
+s3 -> s3q: {class: unknown-edge}

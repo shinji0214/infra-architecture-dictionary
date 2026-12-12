@@ -1,0 +1,53 @@
+# New World 2021 の構成図(サイト表示用)。中身は同じフォルダの 2021.md の「構成図」と同じにする。
+# アイコン: AWS Architecture Icons(site/diagram/icons/README.md)
+...@../../../site/diagram/style
+direction: down
+
+client: クライアント {class: svc; icon: ../../../site/diagram/icons/generic/client.svg}
+extapp: 外部アプリ {class: ext}
+
+aws: AWS クラウド {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  rep: "REP ×4\nEC2 c5.2xlarge\n公開 IP を持つのは REP だけ" {class: svc; icon: ../../../site/diagram/icons/aws/ec2.svg}
+  world: "ワールド(ハブは複数リージョンに分散)" {
+    class: group
+    hubA: "ハブ A\nEC2 c5.9xlarge ×7" {class: svc; icon: ../../../site/diagram/icons/aws/ec2.svg}
+    hubB: "ハブ B\nEC2 c5.9xlarge ×7" {class: svc; icon: ../../../site/diagram/icons/aws/ec2.svg}
+    hubA <-> hubB: "プレイヤーの移動で\n状態を受け渡し" {class: flow}
+  }
+  pool: "セッション型モード用の\n共有ハブのプール" {class: node}
+  ddb: "DynamoDB\n30秒ごとに約80万件" {class: svc; icon: ../../../site/diagram/icons/aws/dynamodb.svg}
+  telemetry: テレメトリと分析 {
+    class: group
+    kds: Kinesis Data Streams {class: svc; icon: ../../../site/diagram/icons/aws/kinesis-data-streams.svg}
+    kdf: Kinesis Data Firehose {class: svc; icon: ../../../site/diagram/icons/aws/data-firehose.svg}
+    s3: "S3\n毎分2,300万イベント" {class: svc; icon: ../../../site/diagram/icons/aws/s3.svg}
+    athena: "Athena\nSQL で分析(本文のみ)" {class: svc; icon: ../../../site/diagram/icons/aws/athena.svg}
+    redshift: Amazon Redshift {class: svc; icon: ../../../site/diagram/icons/aws/redshift.svg}
+    os: Amazon OpenSearch {class: svc; icon: ../../../site/diagram/icons/aws/opensearch.svg}
+    kds -> kdf -> s3: {class: flow}
+    s3 -> athena: {class: flow}
+    s3 -> redshift: ※図のみ {class: flow}
+    s3 -> os: ※図のみ {class: flow}
+  }
+  api: API {
+    class: group
+    apigw: "API Gateway\n毎分約2億回" {class: svc; icon: ../../../site/diagram/icons/aws/api-gateway.svg}
+    lambda: "Lambda マイクロサービス\n毎分1.5億回超" {class: svc; icon: ../../../site/diagram/icons/aws/lambda.svg}
+    apigw -> lambda: {class: flow}
+  }
+  rep -> world.hubA: {class: flow}
+  rep -> world.hubB: {class: flow}
+  world <-> ddb: ※双方向は図のみ {class: flow}
+  world -> pool: ※図のみ {class: flow}
+  world <-> telemetry.kds: 各ワールドのテレメトリ {class: flow}
+}
+store: "データの保存先\n(記事に記載なし)" {class: unknown}
+
+client -> aws.rep: {class: flow}
+client -> aws.api.apigw: ※図のみ {class: flow}
+extapp -> aws.api.apigw: {class: flow}
+client -> aws.telemetry.kds: 送り元は記事に記載なし {class: unknown-edge}
+aws.api.lambda -> store: {class: unknown-edge}

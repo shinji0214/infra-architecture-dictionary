@@ -1,0 +1,32 @@
+# slack 2017 の構成図(サイト表示用)。中身は同じフォルダの 2017.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+edge: "エッジ PoP" {
+  class: changed-group
+  flannel: "Flannel\nチーム単位でコンシステントハッシュ" {class: node}
+}
+aws: "メインの AWS リージョン" {
+  class: group
+  webapp: "Webapp\nPHP / Hack" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 82}
+  rt: "Slack のサーバー\nリアルタイムイベント" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 142}
+  mysql: "MySQL シャード\nVitess へ移行開始" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 126}
+  kg: "Kafkagate\nGo" {class: changed}
+  kafka: "Kafka 16ブローカー\nAZ = ラック" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 133}
+  jqr: "JQRelay\nGo / Consul ロック" {class: changed}
+  redis: "Redis 50クラスタ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 120}
+  worker: "ワーカー\nPHP / Hack" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 82}
+}
+client: "クライアント" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 90}
+msdetail: "メッセージサーバー側の変更\n(記事に記載なし)" {class: unknown}
+
+client -> edge.flannel: {class: flow}
+aws.webapp -> aws.mysql: {class: flow}
+aws.webapp -> aws.kg: {class: flow}
+aws.kg -> aws.kafka: {class: flow}
+aws.kafka -> aws.jqr: {class: flow}
+aws.jqr -> aws.redis: {class: flow}
+aws.redis -> aws.worker: {class: flow}
+edge.flannel -> aws.rt: "WebSocket でイベント購読" {class: flow}
+aws.rt -> msdetail: {class: unknown-edge}

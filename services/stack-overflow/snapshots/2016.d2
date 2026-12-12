@@ -1,0 +1,35 @@
+# stack-overflow 2016 の構成図(サイト表示用)。中身は同じフォルダの 2016.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+ny: "ニューヨーク 本番" {
+  class: group
+  edge: "ISP ×4 / Cisco ASR ×4\nFortinet 800C ×2" {class: node}
+  haproxy: "HAProxy ×4\nTLS 終端" {class: changed}
+  web: "Web 層 ×11\nIIS 8.5 / ASP.NET MVC\nWebSocket ピーク約50万" {class: node}
+  svc: "サービス層\nTag Engine ×3 / Providence API" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 220}
+  redis: "Redis ×2\nマスター/スレーブ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 123}
+  es: "Elasticsearch ×3" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 124}
+  sql1: "SQL Server クラスタ1\nマスター+NY レプリカ" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 148}
+  sql2: "SQL Server クラスタ2\nマスター+NY レプリカ" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 148}
+}
+co: "コロラド DR" {
+  class: changed-group
+  sqlr: "SQL Server\n非同期レプリカ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 103}
+  esr: "Elasticsearch ×3" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 124}
+}
+user: "ユーザー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 64}
+cf: "CloudFlare DNS\n自前 DNS をフォールバック" {class: changed}
+
+user -> cf: {class: flow}
+user -> ny.edge: {class: flow}
+ny.edge -> ny.haproxy: {class: flow}
+ny.haproxy -> ny.web: {class: flow}
+ny.web -> ny.svc: {class: flow}
+ny.web -> ny.redis: {class: flow}
+ny.web -> ny.es: {class: flow}
+ny.web -> ny.sql1: {class: flow}
+ny.web -> ny.sql2: {class: flow}
+ny.sql1 -> co.sqlr: "10Gbps MPLS\n非同期レプリケーション" {class: flow}
+ny.sql2 -> co.sqlr: {class: flow}

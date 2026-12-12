@@ -1,0 +1,27 @@
+# figma 2020 の構成図(サイト表示用)。中身は同じフォルダの 2020.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+rds: "Amazon RDS Postgres" {
+  class: group
+  icon: ../../../site/diagram/icons/aws/rds.svg
+  primary: "プライマリ\nr5.24xlarge" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 89}
+  rr1: "リードレプリカ" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 103}
+  rr2: "リードレプリカ" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 103}
+}
+client: "クライアント" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 90}
+app: "アプリのバックエンド\nRuby / ActiveRecord" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 145}
+pgb: "PgBouncer\nコネクションプーラー" {class: changed}
+newdb: "新しい用途用の DB" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 124}
+mp: "マルチプレイヤーサーバー\n(記事に記載なし)" {class: unknown}
+
+client -> app: {class: flow}
+app -> pgb: {class: flow}
+rds.primary -> rds.rr1: {class: flow}
+rds.primary -> rds.rr2: {class: flow}
+pgb -> rds.primary: {class: flow}
+pgb -> rds.rr1: {class: flow}
+pgb -> rds.rr2: {class: flow}
+app -> newdb: {class: flow}
+client -> mp: {class: unknown-edge}

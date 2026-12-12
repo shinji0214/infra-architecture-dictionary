@@ -1,0 +1,22 @@
+# figma 2016 の構成図(サイト表示用)。中身は同じフォルダの 2016.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+mp: "マルチプレイヤーサーバー TypeScript" {
+  class: group
+  w1: "ワーカー\n担当ドキュメント" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 116}
+  w2: "ワーカー\n担当ドキュメント" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 116}
+  heavy: "heavy ワーカープール\n巨大ドキュメントを隔離" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 155}
+}
+client: "クライアント\nReact / Redux" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 103}
+ruby: "Ruby の HTTP エンドポイント" {class: node}
+pg: "Postgres\nコメント・ユーザー・チームなど" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 207}
+ev: "イベントの送信元\n(記事に記載なし)" {class: unknown}
+storage: "ファイル本体の保存先\n(記事に記載なし)" {class: unknown}
+
+client <-> mp: "WebSocket\nドキュメントの同期" {class: flow}
+client -> ruby: "HTTP" {class: flow}
+ruby -> pg: {class: flow}
+ev -> client: "WebSocket\n手作りのイベントメッセージ" {class: unknown-edge}
+mp -> storage: {class: unknown-edge}

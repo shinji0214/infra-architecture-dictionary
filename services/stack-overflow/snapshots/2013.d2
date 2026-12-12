@@ -1,0 +1,23 @@
+# stack-overflow 2013 の構成図(サイト表示用)。中身は同じフォルダの 2013.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+user: "ユーザー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 64}
+router: "ルーター Cisco 3945 ×2\nファイアウォール ASA 5525-X ×2" {class: node}
+dcloc: "データセンターの場所\n(記事に記載なし)" {class: unknown}
+haproxy: "HAProxy ×2" {class: node}
+web: "IIS Web サーバー ×11\nうち2台は dev・meta" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 148}
+sql: "SQL Server ×4\n2台は読み取り専用の負荷に転用" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 201}
+redis: "Redis ×2" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 68}
+tag: "Tag Engine ×3" {class: node}
+es: "Elasticsearch ×3" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 124}
+
+user -> router: {class: flow}
+dcloc -- router: {class: unknown-edge}
+router -> haproxy: {class: flow}
+haproxy -> web: {class: flow}
+web -> sql: {class: flow}
+web -> redis: {class: flow}
+web -> tag: {class: flow}
+web -> es: {class: flow}

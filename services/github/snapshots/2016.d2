@@ -1,0 +1,26 @@
+# github 2016 の構成図(サイト表示用)。中身は同じフォルダの 2016.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+dgit: "DGit リポジトリごとに独立に選んだ3台" {
+  class: changed-group
+  r1: "ファイルサーバー A" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 130}
+  r2: "ファイルサーバー B" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 130}
+  r3: "ファイルサーバー C" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 130}
+}
+old: "以前 アクティブ/スペアのペア" {
+  class: group
+  act: "アクティブ\nRAID で2コピー" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 106}
+  spare: "ホットスペア\n2コピー" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 90}
+}
+user: "git push / clone" {class: node}
+front: "Web アプリ・フロント\n(記事に記載なし)" {class: unknown}
+r4: "ファイルサーバー D" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 130}
+
+user -> front: {class: unknown-edge}
+front -> dgit.r1: "書き込みは3台へ\n2台以上の確認でコミット" {class: flow}
+front -> dgit.r2: {class: flow}
+front -> dgit.r3: {class: flow}
+dgit.r3 -> r4: "障害時は自動で作り直し" {class: unknown-edge}
+old.act -> old.spare: "DRBD" {class: flow}

@@ -1,0 +1,15 @@
+# pokemon-go 2016 の構成図(サイト表示用)。中身は同じフォルダの 2016.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+phone: "スマートフォン" {class: svc; icon: ../../../site/diagram/icons/generic/mobile-client.svg; width: 103}
+lb: "HTTP/S Load Balancer\nグローバル HTTPS 負荷分散\nNetwork LB から置き換え" {class: changed}
+gke: "GKE コンテナクラスタ\nゲームロジック\n1,000台以上を追加できるように" {class: svc; icon: ../../../site/diagram/icons/gcp/gke.svg; width: 203}
+ds: "Cloud Datastore\nゲームの世界" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 117}
+other: "その他の十数個のサービス\n(記事に名前の記載なし)" {class: node}
+
+phone -> lb: {class: flow}
+lb -> gke: {class: flow}
+gke -> ds: {class: flow}
+gke -> other: {class: unknown-edge}

@@ -1,0 +1,13 @@
+# discord 2015 の構成図(サイト表示用)。中身は同じフォルダの 2015.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+user: "ユーザー\nアプリ/ブラウザ" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 110}
+api: "API サーバー" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 92}
+mongo: "MongoDB\n単一レプリカセット" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 129}
+other: "その他の構成\n(記事に記載なし)" {class: unknown}
+
+user -> api: {class: flow}
+api -> mongo: {class: flow}
+api -> other: {class: unknown-edge}

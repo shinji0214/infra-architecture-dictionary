@@ -1,0 +1,42 @@
+# Pokémon GO 2021 の構成図(サイト表示用)。中身は同じフォルダの 2021.md の「構成図」と同じにする。
+# アイコン: Google Cloud 公式アイコン(site/diagram/icons/README.md)。公式アイコンのないサービスは名前だけの箱で描く
+...@../../../site/diagram/style
+direction: down
+
+phone: スマートフォン {class: svc; icon: ../../../site/diagram/icons/generic/mobile-client.svg}
+
+gcp: Google Cloud {
+  class: cloud
+  label.near: top-center
+  glb: "Cloud Load Balancing\nGlobal Load Balancer" {class: node}
+  gcs: "Cloud Storage\n静的メディア" {class: svc-changed; icon: ../../../site/diagram/icons/gcp/cloud-storage.svg}
+  cdn: Cloud CDN {class: changed}
+  gke: "GKE クラスタ(専用ノード数千台)" {
+    class: group
+    icon: ../../../site/diagram/icons/gcp/gke.svg
+    nginx: "NGINX\nリバースプロキシ" {class: changed}
+    fe: "フロントエンド\nゲームサービス" {class: node}
+    sqb: "Spatial Query Backend\n場所ごとに分けたキャッシュ" {class: changed}
+    nginx -> fe: {class: flow}
+    fe -> sqb: 地図データを取得 {class: flow}
+  }
+  spanner: "Cloud Spanner\n常時約5,000ノード" {class: svc-changed; icon: ../../../site/diagram/icons/gcp/spanner.svg}
+  bt: "Cloud Bigtable\nログ" {class: changed}
+  pubsub: Cloud Pub/Sub {class: changed}
+  df: Dataflow バッチ {class: changed}
+  bq: BigQuery {class: svc-changed; icon: ../../../site/diagram/icons/gcp/bigquery.svg}
+  mon: Cloud Monitoring {class: node}
+
+  gcs -> cdn -> glb: {class: flow}
+  glb -> gke.nginx: {class: flow}
+  gke.fe -> spanner: 書き込み API {class: flow}
+  spanner -> gke.sqb: キャッシュ更新 {class: flow}
+  gke.fe -> bt: 行動ごとの protobuf {class: flow}
+  gke.fe -> pubsub: メッセージ {class: flow}
+  bt -> df -> bq: {class: flow}
+  gke -> mon: {class: flow}
+}
+pipe: "分析パイプライン\n(受け取る先は記事に記載なし)" {class: unknown}
+
+phone -> gcp.glb: {class: flow}
+gcp.pubsub -> pipe: {class: unknown-edge}

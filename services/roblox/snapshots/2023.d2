@@ -1,0 +1,32 @@
+# roblox 2023 の構成図(サイト表示用)。中身は同じフォルダの 2023.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+active: "データセンター アクティブ" {
+  class: group
+  c1: "セル 約1,400台" {
+    class: changed-group
+    s1: "コンテナ化したサービス\n計算サービスのコピー" {class: node}
+  }
+  c2: "セル 約1,400台" {
+    class: changed-group
+    s2: "コンテナ化したサービス\n計算サービスのコピー" {class: node}
+  }
+  lbc: "セル間の負荷分散" {class: changed}
+  pre: "セル化前の環境\n移行中" {class: node}
+}
+passive: "データセンター パッシブ 別の地域" {
+  class: changed-group
+  pc: "セル" {class: node}
+}
+user: "ユーザー\nDAU 7,000万超" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 101}
+iac: "Infrastructure as Code\nセルの定義をリポジトリに" {class: node}
+
+user -> active: "入口の経路は記事に記載なし" {class: unknown-edge}
+active.lbc -> active.c1: {class: flow}
+active.lbc -> active.c2: {class: flow}
+active.c1.s1 <-> active.c2.s2: "サービスを複製" {class: flow}
+active -- passive: "待機 手動で切り替え" {class: unknown-edge}
+iac -> active.c1: {class: flow}
+iac -> active.c2: {class: flow}

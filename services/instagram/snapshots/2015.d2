@@ -1,0 +1,43 @@
+# instagram 2015 の構成図(サイト表示用)。中身は同じフォルダの 2015.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+dc1: "データセンター A" {
+  class: group
+  web1: "Django Web サーバー" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 141}
+  mc1: "Memcache" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 68}
+  pgp: "PostgreSQL\nプライマリ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 82}
+  cas1: "Cassandra" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 75}
+  mq1: "メッセージブローカー\n(製品名は記事に記載なし)" {class: unknown}
+  async1: "非同期サーバー" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 103}
+}
+dc2: "データセンター B・C" {
+  class: changed-group
+  web2: "Django Web サーバー" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 141}
+  mc2: "Memcache" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 68}
+  pgr: "PostgreSQL\nリードレプリカ" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 103}
+  cas2: "Cassandra" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 75}
+  mq2: "メッセージブローカー" {class: node}
+  async2: "非同期サーバー" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 103}
+}
+user: "ユーザー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 64}
+lb: "データセンターへの振り分け\n(記事に記載なし)" {class: unknown}
+
+user -> lb: {class: unknown-edge}
+lb -> dc1.web1: {class: unknown-edge}
+lb -> dc2.web2: {class: unknown-edge}
+dc1.web1 -> dc1.mc1: {class: flow}
+dc1.web1 -> dc1.pgp: {class: flow}
+dc1.web1 -> dc1.cas1: {class: flow}
+dc1.web1 -> dc1.mq1: {class: flow}
+dc1.mq1 -> dc1.async1: {class: flow}
+dc2.web2 -> dc2.mc2: {class: flow}
+dc2.web2 -> dc2.pgr: {class: flow}
+dc2.web2 -> dc2.cas2: {class: flow}
+dc2.web2 -> dc2.mq2: {class: flow}
+dc2.mq2 -> dc2.async2: {class: flow}
+dc2.web2 -> dc1.pgp: "書き込みはプライマリへ" {class: flow}
+dc1.pgp -> dc2.pgr: "複製" {class: flow}
+dc1.cas1 <-> dc2.cas2: "複製" {class: flow}
+dc2.pgr -> dc2.mc2: "PgQ でキャッシュ無効化" {class: flow}

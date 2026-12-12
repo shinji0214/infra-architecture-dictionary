@@ -1,0 +1,39 @@
+# pinterest 2012 の構成図(サイト表示用)。中身は同じフォルダの 2012.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+mysql: "MySQL 80台 cc2.8xlarge / 論理シャード 4,096" {
+  class: changed-group
+  m1: "マスター" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 64}
+  s1: "スレーブ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 64}
+  m2: "マスター …" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 78}
+  s2: "スレーブ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 64}
+}
+user: "ユーザー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 64}
+cdn: "CDN\nEdgeCast / Akamai / Level 3" {class: changed}
+web: "Web エンジン 180" {class: node}
+api: "API エンジン 240" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 120}
+zk: "ZooKeeper\nシャード→ホスト" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 110}
+mc: "Memcache 200\nピン" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 96}
+redis: "Redis 110\nボード→ピン ID" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 105}
+tm: "Redis タスクマネージャ 4" {class: node}
+tp: "タスクプロセッサ 80" {class: node}
+solr: "Solr\nシャーディング" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 103}
+
+user -> cdn: {class: flow}
+user -> web: {class: flow}
+user -> api: {class: flow}
+zk -> web: {class: flow}
+zk -> api: {class: flow}
+web -> mc: {class: flow}
+web -> redis: {class: flow}
+api -> mc: {class: flow}
+api -> redis: {class: flow}
+mysql.m1 -> mysql.s1: {class: flow}
+mysql.m2 -> mysql.s2: {class: flow}
+web -> mysql: "ID に含まれるシャード ID 16ビットで決定" {class: flow}
+api -> mysql: {class: flow}
+web -> tm: {class: flow}
+tm -> tp: {class: flow}
+web -> solr: {class: flow}

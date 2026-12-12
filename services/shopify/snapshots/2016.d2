@@ -1,0 +1,30 @@
+# shopify 2016 の構成図(サイト表示用)。中身は同じフォルダの 2016.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+dcA: "データセンター A" {
+  class: changed-group
+  podA: "Pod 1 データストア\nアクティブ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 132}
+  podBr: "Pod 2 データストア\nリカバリ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 132}
+}
+dcB: "データセンター B" {
+  class: changed-group
+  podB: "Pod 2 データストア\nアクティブ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 132}
+  podAr: "Pod 1 データストア\nリカバリ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 132}
+}
+user: "ユーザー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 64}
+lb: "nginx ロードバランサー\nSorting Hat Lua / OpenResty\nECMP で分散" {class: changed}
+map: "MySQL\nドメイン→pod_id" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 113}
+kafka: "Kafka" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg}
+app: "アプリサーバー・ジョブワーカー\n共有 / 一度に1つの Pod とだけ話す" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 220}
+detail: "Pod 内のデータストアの内訳\n(記事に記載なし)" {class: unknown}
+
+user -> lb: "BGP エニーキャスト\n同じ IP を両 DC が広告" {class: flow}
+lb -> map: {class: flow}
+lb -> kafka: "ログ" {class: flow}
+lb -> app: "Pod を示すヘッダー" {class: flow}
+app -> dcA.podA: {class: flow}
+app -> dcB.podB: {class: flow}
+dcA.podA -> dcB.podAr: "Pod Mover\n1分で移動 ※2018年の記事" {class: flow}
+dcA.podA -> detail: {class: unknown-edge}

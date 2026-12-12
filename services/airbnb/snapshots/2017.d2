@@ -1,0 +1,21 @@
+# airbnb 2017 の構成図(サイト表示用)。中身は同じフォルダの 2017.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+svcs: "Java サービス群 Dropwizard" {
+  class: changed-group
+  s1: "サービス" {class: node}
+  s2: "サービス …" {class: node}
+}
+user: "ユーザー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 64}
+mono: "Rails モノリス" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 106}
+idl: "Thrift IDL" {class: changed}
+data: "データストア・インフラ\n(記事に記載なし)" {class: unknown}
+
+user -> mono: {class: unknown-edge}
+mono -> svcs.s1: "Thrift-over-HTTP\n自動生成した Ruby クライアント" {class: flow}
+svcs.s1 -> svcs.s2: "Thrift-over-HTTP\n自動生成した Java クライアント" {class: flow}
+idl -> mono: "クライアントを生成" {class: unknown-edge}
+idl -> svcs: {class: unknown-edge}
+svcs -> data: {class: unknown-edge}

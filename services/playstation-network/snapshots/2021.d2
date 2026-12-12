@@ -1,0 +1,28 @@
+# playstation-network 2021 の構成図(サイト表示用)。中身は同じフォルダの 2021.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+ecs: "Amazon ECS 上のサービス 約40" {
+  class: group
+  icon: ../../../site/diagram/icons/aws/ecs.svg
+  svcA: "サービス\n同期処理" {class: node}
+  svcB: "サービス" {class: node}
+  svcC: "サービス" {class: node}
+}
+ps5: "PS5\nゲーム内イベントを送る" {class: node}
+elb: "ELB" {class: svc; icon: ../../../site/diagram/icons/aws/elb.svg}
+ws: "WebSocket の受け口\n(記事に記載なし)" {class: unknown}
+bus: "Amazon SNS / SQS\nイベントの転送経路\n組み合わせ方は記事に記載なし" {class: unknown}
+cache: "ElastiCache\nMemcached / Redis" {class: svc; icon: ../../../site/diagram/icons/aws/elasticache.svg; width: 131}
+db: "DB\n(種類は記事に記載なし)" {class: unknown}
+
+ps5 -> elb: "HTTP(S)" {class: flow}
+ps5 -> ws: "WebSocket" {class: unknown-edge}
+elb -> ecs.svcA: {class: flow}
+ecs.svcA -> bus: "汎用イベント" {class: flow}
+bus -> ecs.svcB: "同じイベントを処理" {class: flow}
+bus -> ecs.svcC: "同じイベントを処理" {class: flow}
+ecs.svcA -> cache: {class: flow}
+ecs.svcB -> cache: {class: flow}
+ecs.svcB -> db: {class: unknown-edge}

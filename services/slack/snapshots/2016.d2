@@ -1,0 +1,32 @@
+# slack 2016 の構成図(サイト表示用)。中身は同じフォルダの 2016.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+shard: "MySQL シャード チームID単位 / 数千台" {
+  class: group
+  ma: "マスター A" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 78}
+  mb: "マスター B" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 78}
+}
+client: "クライアント" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 90}
+webapp: "Webapp\nPHP / HHVM" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 82}
+ms: "メッセージサーバー\nチームごと" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 129}
+mc: "Memcache" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 68}
+meta: "メタデータ用 MySQL\nチームID→シャード" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 132}
+ks: "kitchen sink MySQL" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 138}
+redis: "Redis\nジョブキュー" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 90}
+worker: "ワーカー" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 64}
+solr: "Solr 検索" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 73}
+cdn: "CDN・データセンター\n(記事に記載なし)" {class: unknown}
+
+client -> webapp: "起動時 rtm.start" {class: flow}
+client <-> ms: "WebSocket" {class: flow}
+webapp -> mc: {class: flow}
+webapp -> shard: {class: flow}
+webapp -> meta: {class: flow}
+webapp -> ks: {class: flow}
+shard.ma <-> shard.mb: "非同期レプリケーション\n2データセンター" {class: flow}
+webapp -> redis: {class: flow}
+redis -> worker: {class: flow}
+worker -> solr: {class: flow}
+client -> cdn: {class: unknown-edge}

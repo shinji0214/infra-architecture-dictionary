@@ -1,0 +1,26 @@
+# dragon-ball-legends 2018 の構成図(サイト表示用)。中身は同じフォルダの 2018.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+p1: "プレイヤー A\nスマートフォン" {class: svc; icon: ../../../site/diagram/icons/generic/mobile-client.svg; width: 103}
+pop: "最寄りの Google POP" {class: node}
+gs: "ゲームサーバー\n実行環境は記事に記載なし" {class: unknown}
+spanner: "Cloud Spanner\n書き込みピーク約3万 QPS" {class: svc; icon: ../../../site/diagram/icons/gcp/spanner.svg; width: 164}
+p2: "プレイヤー B" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 91}
+turn: "coturn 中継\nSTUN/TURN" {class: node}
+logsrc: "ログの送り元\n(クライアントかサーバーかは記事に記載なし)" {class: unknown}
+pubsub: "Cloud Pub/Sub" {class: node}
+dataflow: "Cloud Dataflow\nリアルタイム ETL" {class: node}
+bq: "BigQuery\n全ログ" {class: svc; icon: ../../../site/diagram/icons/gcp/bigquery.svg; width: 68}
+
+p1 -> pop: {class: flow}
+pop -> gs: "Google の専用ネットワーク" {class: flow}
+gs -> spanner: {class: flow}
+p1 <-> p2: "P2P まず試す" {class: flow}
+p1 -> turn: "P2P が失敗したとき" {class: flow}
+turn -> p2: {class: flow}
+turn -- pop: "大陸をまたぐ場合は\nGoogle のネットワーク経由" {class: unknown-edge}
+logsrc -> pubsub: "ユーザー行動ログ" {class: unknown-edge}
+pubsub -> dataflow: {class: flow}
+dataflow -> bq: {class: flow}

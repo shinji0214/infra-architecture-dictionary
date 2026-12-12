@@ -1,0 +1,26 @@
+# discord 2023 の構成図(サイト表示用)。中身は同じフォルダの 2023.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+ds: "データサービス Rust" {
+  class: changed-group
+  d1: "instance" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 68}
+  d2: "instance" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 68}
+}
+scylla: "ScyllaDB 72ノード" {
+  class: changed-group
+  s1: "node" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg}
+  s2: "node" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg}
+  s3: "node …" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg}
+}
+user: "ユーザー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 64}
+api: "API モノリス" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 92}
+other: "その他の構成\n(記事に記載なし)" {class: unknown}
+
+user -> api: {class: flow}
+api -> ds: "gRPC\nchannel_id で一貫性ハッシュ" {class: flow}
+ds -> scylla: "同一行へのリクエストを集約" {class: flow}
+scylla.s1 -- scylla.s2: {class: flow}
+scylla.s2 -- scylla.s3: {class: flow}
+api -> other: {class: unknown-edge}

@@ -1,0 +1,31 @@
+# stack-overflow 2025 の構成図(サイト表示用)。中身は同じフォルダの 2025.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+gcp: "Google Cloud us-central1 複数ゾーン" {
+  class: changed-group
+  k8s: "Kubernetes" {
+    class: changed-group
+    win: "Windows クラスタ\n.NET Framework アプリ" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 156}
+    pods: "Pod 数\n(記事に記載なし)" {class: unknown}
+    eck: "Elasticsearch\nECK オペレーター" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 118}
+  }
+  nginx: "nginx" {class: node}
+  sqlvm: "SQL Server 専用 VM\nm3-ultramem-128" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 136}
+  mem: "Memorystore Redis" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 131}
+}
+user: "ユーザー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 64}
+cfl: "Cloudflare CDN" {class: node}
+snow: "Snowflake\nログ処理" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 75}
+tools: "Terraform / GitHub Actions\nOctopus Deploy / CloudSmith" {class: node}
+
+user -> cfl: {class: flow}
+gcp.k8s.win -> gcp.sqlvm: {class: flow}
+gcp.k8s.win -> gcp.mem: {class: flow}
+gcp.k8s.win -> gcp.k8s.eck: {class: flow}
+cfl -> gcp.nginx: {class: flow}
+gcp.nginx -> gcp.k8s.win: "つながりの詳細は記事に記載なし" {class: unknown-edge}
+gcp -> snow: {class: flow}
+tools -> gcp: {class: flow}
+gcp.k8s.pods -- gcp.k8s.win: {class: unknown-edge}
