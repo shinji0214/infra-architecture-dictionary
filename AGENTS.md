@@ -14,6 +14,8 @@ services/<service-id>/          # service-id は小文字英数字とハイフ�
   snapshots/<as_of>.md          # その時点の構成(フロントマターは schema/snapshot.schema.json)
 schema/                         # JSON Schema
 docs/CONTRIBUTING.md            # 書き方のルール
+site/build.py                   # 簡易サイトの生成(dist/ に出力。手順は docs/site-infra.md)
+terraform/                      # サイトの S3 + CloudFront(バージョンは完全一致で固定。勝手に上げない)
 ```
 
 新しいサービスを足すときは、既存の `services/discord/` を見本にしてください。追加したら README.md の「収録サービス」表も更新します。

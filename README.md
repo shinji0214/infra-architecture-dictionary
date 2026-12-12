@@ -34,6 +34,11 @@
 - `service.yaml` の `timeline` から年表ページを、スナップショットの `technologies` から「この技術を使っているサービス一覧」ページを生成できます。
 - Mermaid は GitHub 上でもそのまま図として表示されるので、サイト公開前からリポジトリ単体で読めます。
 
+## 簡易サイト
+
+調査結果を見るための簡易サイト(トップ → サービスごとの詳細ページ)を `site/build.py` で生成し、S3 + CloudFront で公開します。
+インフラは Terraform、公開は GitHub Actions です。手順は [docs/site-infra.md](docs/site-infra.md)。
+
 ## 収録サービス
 
 | サービス | カテゴリ | スナップショット | クラウド(推移) |

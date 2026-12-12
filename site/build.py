@@ -1,0 +1,212 @@
+"""調査結果を見るための簡易静的サイトを dist/ に生成する。
+
+    pip install -r site/requirements.txt
+    python3 site/build.py            # → dist/index.html, dist/services/<id>/index.html
+
+Astro で本格的なサイトにするまでのつなぎ。読み込むのは services/ 以下だけで、
+リポジトリのファイル形式(service.yaml / snapshots/*.md)はそのまま使う。
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import html
+import re
+import shutil
+import sys
+from pathlib import Path
+
+import markdown
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "dist"
+REPO_URL = "https://github.com/shinji0214/infra-architecture-dictionary"
+
+CLOUD_LABELS = {
+    "aws": "AWS",
+    "gcp": "Google Cloud",
+    "azure": "Azure",
+    "oci": "OCI",
+    "alibaba-cloud": "Alibaba Cloud",
+    "ibm-cloud": "IBM Cloud",
+    "other-cloud": "その他クラウド",
+    "on-premises": "自社DC",
+    "unknown": "不明",
+}
+CONFIDENCE_LABELS = {"high": "高", "medium": "中", "low": "低"}
+
+e = html.escape
+
+
+def load_snapshot(path: Path) -> tuple[dict, str]:
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
+    if not m:
+        sys.exit(f"フロントマターが読めません: {path}")
+    return yaml.safe_load(m.group(1)), m.group(2)
+
+
+def render_markdown(body: str) -> str:
+    out = markdown.markdown(body, extensions=["tables", "fenced_code"])
+    # ```mermaid はブラウザ側の mermaid.js で図にする(<pre class="mermaid"> を探して描画する)
+    return re.sub(
+        r'<pre><code class="language-mermaid">(.*?)</code></pre>',
+        r'<pre class="mermaid">\1</pre>',
+        out,
+        flags=re.S,
+    )
+
+
+def clouds(snap: dict) -> str:
+    return " + ".join(CLOUD_LABELS.get(c, c) for c in snap.get("cloud_providers", []))
+
+
+def load_services() -> list[dict]:
+    services = []
+    for svc_file in sorted(ROOT.glob("services/*/service.yaml")):
+        svc = yaml.safe_load(svc_file.read_text(encoding="utf-8"))
+        snaps = []
+        for p in svc_file.parent.glob("snapshots/*.md"):
+            fm, body = load_snapshot(p)
+            snaps.append({"id": p.stem, "fm": fm, "body": body})
+        snaps.sort(key=lambda s: s["id"])
+        svc["snapshots"] = snaps
+        services.append(svc)
+    return services
+
+
+def page(title: str, body: str, *, depth: int) -> str:
+    base = "../" * depth
+    return f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<link rel="stylesheet" href="{base}style.css">
+</head>
+<body>
+<header class="site"><a href="{base}">インフラ構成図辞書</a></header>
+<main>
+{body}
+</main>
+<footer class="site">公開されている技術記事をもとに整理しています。図は記事の文章から描き直したもので、元記事の図ではありません。
+<a href="{REPO_URL}">GitHub</a> · 生成 {dt.date.today().isoformat()}</footer>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({{ startOnLoad: true, securityLevel: "strict" }});
+</script>
+</body>
+</html>
+"""
+
+
+def index_page(services: list[dict]) -> str:
+    rows = []
+    for s in services:
+        years = " / ".join(e(x["id"]) for x in s["snapshots"])
+        trend = " → ".join(dict.fromkeys(clouds(x["fm"]) for x in s["snapshots"]))
+        rows.append(
+            f'<tr><td><a href="services/{e(s["id"])}/">{e(s["name"])}</a></td>'
+            f'<td>{e(s["category"])}</td><td>{years}</td><td>{e(trend)}</td>'
+            f'<td class="summary">{e(s["summary"].strip())}</td></tr>'
+        )
+    body = f"""<h1>インフラ構成図辞書</h1>
+<p>有名Webサービスのインフラ構成を、公開されている技術記事をもとにサービス別・年度別に整理しています。インフラ初学者向けです。</p>
+<p>{len(services)} サービス / {sum(len(s["snapshots"]) for s in services)} スナップショット</p>
+<table class="services">
+<thead><tr><th>サービス</th><th>カテゴリ</th><th>スナップショット</th><th>クラウド(推移)</th><th>概要</th></tr></thead>
+<tbody>
+{chr(10).join(rows)}
+</tbody>
+</table>"""
+    return page("インフラ構成図辞書", body, depth=0)
+
+
+def snapshot_section(snap: dict) -> str:
+    fm = snap["fm"]
+    parts = [
+        f'<section class="snapshot" id="{e(snap["id"])}">',
+        f'<h2><span class="year">{e(str(fm["as_of"]))}</span> {e(fm["title"])}</h2>',
+        f'<p class="meta">クラウド: {e(clouds(fm))} · 確度: {e(CONFIDENCE_LABELS.get(fm["confidence"], fm["confidence"]))}</p>',
+        f'<p>{e(fm["summary"].strip())}</p>',
+    ]
+    if fm.get("scale"):
+        rows = "".join(f"<tr><th>{e(str(k))}</th><td>{e(str(v))}</td></tr>" for k, v in fm["scale"].items())
+        parts.append(f'<details open><summary>規模</summary><table class="kv">{rows}</table></details>')
+    if fm.get("technologies"):
+        rows = "".join(
+            f'<tr><td>{e(t["name"])}</td><td>{e(t["category"])}</td><td>{e(t.get("role", ""))}</td></tr>'
+            for t in fm["technologies"]
+        )
+        parts.append(
+            "<details open><summary>使われている技術</summary>"
+            f"<table><thead><tr><th>名前</th><th>分類</th><th>役割</th></tr></thead><tbody>{rows}</tbody></table></details>"
+        )
+    if fm.get("changes"):
+        items = "".join(f"<li>{e(c)}</li>" for c in fm["changes"])
+        parts.append(f"<details open><summary>前のスナップショットからの変更</summary><ul>{items}</ul></details>")
+    parts.append(f'<div class="body">{render_markdown(snap["body"])}</div>')
+    items = []
+    for src in fm["sources"]:
+        kind = "公式" if src["kind"] == "official" else "第三者"
+        author = f' / {e(src["author"])}' if src.get("author") else ""
+        items.append(
+            f'<li><a href="{e(src["url"])}" rel="noopener">{e(src["title"])}</a> '
+            f'({e(src["publisher"])}{author}, {e(str(src["published"]))}, {kind}, 確認日 {e(str(src["accessed"]))})</li>'
+        )
+    parts.append(f'<h3>出典</h3><ul class="sources">{"".join(items)}</ul>')
+    parts.append("</section>")
+    return "\n".join(parts)
+
+
+def service_page(svc: dict) -> str:
+    snap_ids = {s["id"] for s in svc["snapshots"]}
+    tl_rows = []
+    for t in svc.get("timeline", []):
+        when = f'{t["year"]}年' + (f'{t["month"]}月' if t.get("month") else "")
+        link = ""
+        if t.get("snapshot") in snap_ids:
+            link = f'<a href="#{e(t["snapshot"])}">構成を見る</a>'
+        tl_rows.append(f"<tr><td>{when}</td><td>{e(t['event'])}</td><td>{link}</td></tr>")
+    links = []
+    if svc.get("website"):
+        links.append(f'<a href="{e(svc["website"])}" rel="noopener">公式サイト</a>')
+    if svc.get("engineering_blog"):
+        links.append(f'<a href="{e(svc["engineering_blog"])}" rel="noopener">技術ブログ</a>')
+    links.append(f'<a href="{REPO_URL}/tree/main/services/{e(svc["id"])}">GitHub のデータ</a>')
+    nav = " ".join(f'<a href="#{e(s["id"])}">{e(s["id"])}</a>' for s in svc["snapshots"])
+    body = f"""<p class="crumb"><a href="../../">トップ</a> › {e(svc["name"])}</p>
+<h1>{e(svc["name"])}</h1>
+<p class="meta">カテゴリ: {e(svc["category"])} · {" · ".join(links)}</p>
+<p>{e(svc["summary"].strip())}</p>
+<h2>年表</h2>
+<table class="timeline"><tbody>{"".join(tl_rows)}</tbody></table>
+<nav class="years">スナップショット: {nav}</nav>
+{chr(10).join(snapshot_section(s) for s in svc["snapshots"])}"""
+    return page(f'{svc["name"]} - インフラ構成図辞書', body, depth=2)
+
+
+def main() -> None:
+    services = load_services()
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    shutil.copy(Path(__file__).parent / "style.css", OUT / "style.css")
+    (OUT / "index.html").write_text(index_page(services), encoding="utf-8")
+    for svc in services:
+        d = OUT / "services" / svc["id"]
+        d.mkdir(parents=True)
+        (d / "index.html").write_text(service_page(svc), encoding="utf-8")
+    (OUT / "404.html").write_text(
+        page("ページが見つかりません", '<h1>ページが見つかりません</h1><p><a href="/">トップへ</a></p>', depth=0)
+        .replace('href="style.css"', 'href="/style.css"')
+        .replace('<a href="">', '<a href="/">'),
+        encoding="utf-8",
+    )
+    print(f"{len(services)} services → {OUT}")
+
+
+if __name__ == "__main__":
+    main()
