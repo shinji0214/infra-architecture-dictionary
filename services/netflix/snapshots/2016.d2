@@ -1,0 +1,21 @@
+# netflix 2016 の構成図(サイト表示用)。中身は同じフォルダの 2016.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS 複数リージョン" {
+  class: changed-group
+  ms: "マイクロサービス\n数百" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 116}
+  nosql: "NoSQL\n非正規化" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 64}
+  bigdata: "ビッグデータ処理・分析" {class: node}
+  transcode: "トランスコード" {class: node}
+}
+user: "会員\nテレビ/スマホ/PC" {class: svc; icon: ../../../site/diagram/icons/generic/mobile-client.svg; width: 118}
+oc: "Netflix Open Connect\n自社CDN" {class: changed}
+
+user -> aws: "閲覧・推薦・課金" {class: flow}
+user -> oc: "動画ストリーム" {class: flow}
+aws.ms -> aws.nosql: {class: flow}
+aws.ms -> aws.bigdata: {class: flow}
+aws.ms -> aws.transcode: {class: flow}
+aws.transcode -> oc: {class: unknown-edge}

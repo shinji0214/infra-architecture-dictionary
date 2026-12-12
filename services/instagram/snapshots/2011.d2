@@ -1,0 +1,43 @@
+# instagram 2011 の構成図(サイト表示用)。中身は同じフォルダの 2011.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+pg: "PostgreSQL シャード 12台" {
+  class: group
+  p1: "シャード" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 64}
+  r1: "レプリカ\n別ゾーン" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 64}
+  p2: "シャード …" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 78}
+  r2: "レプリカ\n別ゾーン" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 64}
+}
+user: "ユーザー\nアプリ" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 64}
+dns: "Route53\nDNS" {class: svc; icon: ../../../site/diagram/icons/aws/route53.svg; width: 61}
+elb: "Amazon ELB\nSSL 終端" {class: svc; icon: ../../../site/diagram/icons/aws/elb.svg; width: 82}
+nginx: "nginx 3台" {class: node}
+django: "Django アプリサーバー 25台超\nGunicorn" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 199}
+pgb: "PgBouncer" {class: node}
+redis: "Redis\nフィード・セッション" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 142}
+mc: "Memcached 6台" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 102}
+solr: "Solr\nジオ検索" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 64}
+gearman: "Gearman\nタスクキュー" {class: node}
+workers: "Python ワーカー 約200" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 154}
+s3: "Amazon S3\n写真" {class: svc; icon: ../../../site/diagram/icons/aws/s3.svg; width: 75}
+cf: "CloudFront" {class: svc; icon: ../../../site/diagram/icons/aws/cloudfront.svg; width: 82}
+
+user -> dns: {class: flow}
+user -> elb: {class: flow}
+elb -> nginx: {class: flow}
+nginx -> django: {class: flow}
+django -> pgb: {class: flow}
+pg.p1 -> pg.r1: {class: flow}
+pg.p2 -> pg.r2: {class: flow}
+pgb -> pg.p1: {class: flow}
+pgb -> pg.p2: {class: flow}
+django -> redis: {class: flow}
+django -> mc: {class: flow}
+django -> solr: {class: flow}
+django -> gearman: {class: flow}
+gearman -> workers: {class: flow}
+django -> s3: {class: flow}
+s3 -> cf: {class: flow}
+cf -> user: {class: flow}

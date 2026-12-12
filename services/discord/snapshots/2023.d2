@@ -1,21 +1,26 @@
-# Discord 2023 の構成図(サイト表示用)。中身は同じフォルダの 2023.md の「構成図」と同じにする。
-# 記事: How Discord Stores Trillions of Messages(Discord Blog, 2023-03-06)。基盤のクラウドは記事に書かれていないのでクラウドの枠・アイコンは使わない
+# discord 2023 の構成図(サイト表示用)。中身は同じフォルダの 2023.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
 ...@../../../site/diagram/style
-direction: right
+direction: down
 
-user: ユーザー {class: ext}
-app: アプリ {
-  class: group
-  api: API モノリス {class: node}
-  ds: "データサービス (Rust)\n複数インスタンス" {class: changed; style.multiple: true}
-  api -> ds: "gRPC\nchannel_id で一貫性ハッシュ" {class: flow}
+ds: "データサービス Rust" {
+  class: changed-group
+  d1: "instance" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 68}
+  d2: "instance" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 68}
 }
-data: データ {
-  class: group
-  scylla: "ScyllaDB\n72ノード" {class: changed; shape: cylinder; style.multiple: true}
+scylla: "ScyllaDB 72ノード" {
+  class: changed-group
+  s1: "node" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg}
+  s2: "node" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg}
+  s3: "node …" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg}
 }
+user: "ユーザー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 64}
+api: "API モノリス" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 92}
 other: "その他の構成\n(記事に記載なし)" {class: unknown}
 
-user -> app.api: {class: flow}
-app.ds -> data.scylla: "同じ行への\nリクエストを集約" {class: flow}
-app.api -> other: {class: unknown-edge}
+user -> api: {class: flow}
+api -> ds: "gRPC\nchannel_id で一貫性ハッシュ" {class: flow}
+ds -> scylla: "同一行へのリクエストを集約" {class: flow}
+scylla.s1 -- scylla.s2: {class: flow}
+scylla.s2 -- scylla.s3: {class: flow}
+api -> other: {class: unknown-edge}

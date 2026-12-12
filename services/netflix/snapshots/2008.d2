@@ -1,0 +1,14 @@
+# netflix 2008 の構成図(サイト表示用)。中身は同じフォルダの 2008.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+dc: "自社データセンター" {
+  class: group
+  rdb: "リレーショナルDB\n縦スケール・単一障害点" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 155}
+}
+user: "会員" {class: node}
+app: "モノリシック\nアプリケーション" {class: node}
+
+user -> app: {class: flow}
+app -> dc.rdb: {class: flow}

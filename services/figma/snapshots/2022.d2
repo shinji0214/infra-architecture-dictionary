@@ -1,0 +1,35 @@
+# figma 2022 の構成図(サイト表示用)。中身は同じフォルダの 2022.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+dbs: "垂直分割 DB 約12台 RDS Postgres" {
+  class: changed-group
+  icon: ../../../site/diagram/icons/aws/rds.svg
+  db1: "Figma files" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 89}
+  db2: "Organizations" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 103}
+  db3: "ほかのテーブル群 …" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 130}
+}
+client: "クライアント\nReact useSubscription" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 159}
+app: "アプリのバックエンド\nRuby" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 142}
+lg: "LiveGraph\nNode.js / Go\n(2021年10月の記事)" {class: changed}
+router: "ルーティングサービス" {class: changed}
+cache: "キャッシュ\n(製品名は記事に記載なし)" {class: unknown}
+pgb1: "PgBouncer\nFigma files 用" {class: changed}
+pgb2: "PgBouncer\nOrganizations 用" {class: changed}
+pgb3: "PgBouncer\nほかの分割 DB 用" {class: changed}
+kafka: "Kafka" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg}
+
+client -> app: {class: flow}
+client <-> lg: "リアルタイム購読" {class: flow}
+app -> router: {class: flow}
+app -> cache: {class: unknown-edge}
+router -> pgb1: "つながりは記事に記載なし" {class: unknown-edge}
+router -> pgb2: {class: unknown-edge}
+router -> pgb3: {class: unknown-edge}
+pgb1 -> dbs.db1: {class: flow}
+pgb2 -> dbs.db2: {class: flow}
+pgb3 -> dbs.db3: {class: flow}
+dbs -> kafka: "WAL レプリケーションストリーム" {class: flow}
+kafka -> lg: {class: flow}
+lg -> dbs: {class: flow}

@@ -1,0 +1,38 @@
+# pinterest 2011 の構成図(サイト表示用)。中身は同じフォルダの 2011.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS EC2 / 2011年1月" {
+  class: changed-group
+  icon: ../../../site/diagram/icons/aws/ec2.svg
+  nginx: "NGINX 1台" {class: node}
+  web: "Web エンジン 4台" {class: node}
+  mysql: "MySQL 1台" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 74}
+  slave: "リードスレーブ 1台" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 130}
+  mongo: "MongoDB 1" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 75}
+  tq: "タスクキュー 1" {class: changed}
+  tp: "タスクプロセッサ 2" {class: changed}
+}
+later: "2011年1月と2012年10月の間の段階 スライドに日付なし" {
+  class: group
+  l1: "NGINX 2 / Web 16 / API 2" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 180}
+  l2: "MySQL 機能別 5台+スレーブ 9" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 193}
+  l3: "Cassandra 4 / Membase 15 / Mongo 3クラスタ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 220}
+  l4: "Memcache 8 / Redis 10" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 159}
+  l5: "Elasticsearch 4 / タスクルーター 3+プロセッサ 4" {class: node}
+}
+user: "ユーザー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 64}
+cf: "CloudFront" {class: svc-changed; icon: ../../../site/diagram/icons/aws/cloudfront.svg; width: 82}
+s3: "Amazon S3" {class: svc-changed; icon: ../../../site/diagram/icons/aws/s3.svg; width: 75}
+
+user -> cf: {class: flow}
+user -> aws.nginx: {class: flow}
+aws.nginx -> aws.web: {class: flow}
+aws.web -> aws.mysql: {class: flow}
+aws.mysql -> aws.slave: {class: flow}
+aws.web -> aws.mongo: {class: flow}
+aws.web -> aws.tq: {class: flow}
+aws.tq -> aws.tp: {class: flow}
+cf -> s3: {class: flow}
+aws -> later: "日付なしの次の段階" {class: unknown-edge}

@@ -27,3 +27,4 @@ figure.diagram figcaption { margin-top: 8px; font-size: 0.85em; color: var(--mut
 figure.diagram .lg { display: inline-block; width: 1.4em; height: 0.9em; vertical-align: middle; margin: 0 4px 0 14px; border-radius: 2px; }
 figure.diagram .lg.changed { background: #fffbeb; border: 2px solid #d97706; }
 figure.diagram .lg.unknown { border: 2px dashed #94a3b8; }
+figure.diagram .lg.svc-changed { width: auto; height: auto; color: #b45309; font-weight: bold; border: 0; margin-right: 2px; }

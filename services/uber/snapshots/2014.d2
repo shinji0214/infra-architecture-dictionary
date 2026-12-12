@@ -1,0 +1,19 @@
+# uber 2014 の構成図(サイト表示用)。中身は同じフォルダの 2014.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+mono: "Python のモノリス" {
+  class: group
+  m1: "マッチング・課金・支払い\n1つのコードベース" {class: node}
+  m2: "主に2つのモノリシックなサービス\n(それぞれの中身は記事に記載なし)" {class: unknown}
+}
+rider: "乗客アプリ" {class: node}
+driver: "ドライバーアプリ" {class: node}
+pg: "Postgres 1台\n乗車データ\n2014年末に容量不足の見込み" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 183}
+infra: "サーバー台数・データセンター\n(記事に記載なし)" {class: unknown}
+
+rider -> mono: {class: flow}
+driver -> mono: {class: flow}
+mono -> pg: {class: flow}
+mono -> infra: {class: unknown-edge}

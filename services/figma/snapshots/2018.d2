@@ -1,0 +1,18 @@
+# figma 2018 の構成図(サイト表示用)。中身は同じフォルダの 2018.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+mp: "マルチプレイヤーサーバー" {
+  class: group
+  host: "ホストプロセス\nNode.js\nWebSocket・HTTP" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 116}
+  r1: "子プロセス Rust\nドキュメント A" {class: changed}
+  r2: "子プロセス Rust\nドキュメント B" {class: changed}
+}
+client: "クライアント" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 90}
+api: "DB・API 側\n(記事に記載なし)" {class: unknown}
+
+client <-> mp.host: "WebSocket" {class: flow}
+mp.host <-> mp.r1: "stdin / stdout" {class: flow}
+mp.host <-> mp.r2: "stdin / stdout" {class: flow}
+client -> api: {class: unknown-edge}

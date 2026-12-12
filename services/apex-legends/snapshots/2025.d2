@@ -1,0 +1,26 @@
+# apex-legends 2025 の構成図(サイト表示用)。中身は同じフォルダの 2025.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+glift: "Amazon GameLift Servers 世界規模のフリート" {
+  class: changed-group
+  icon: ../../../site/diagram/icons/aws/gamelift.svg
+  ec2: "Amazon EC2" {
+    class: group
+    icon: ../../../site/diagram/icons/aws/ec2.svg
+    wrap: "Game Server Wrapper" {class: svc-changed; icon: ../../../site/diagram/icons/generic/server.svg; width: 145}
+    gs: "既存のゲームサーバーのビルド" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 194}
+  }
+}
+player: "プレイヤー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 77}
+backend: "既存のバックエンド\n構成は記事に記載なし" {class: unknown}
+portal: "Portal\nプレイヤーを振り向ける層" {class: svc-changed; icon: ../../../site/diagram/icons/generic/client.svg; width: 168}
+old: "旧基盤\nベアメタルを含むハイブリッド" {class: node}
+
+player -> backend: {class: flow}
+backend -> portal: {class: flow}
+portal -> old: "トラフィックを100%→0へ" {class: flow}
+glift.ec2.wrap -> glift.ec2.gs: {class: flow}
+portal -> glift: "トラフィックを0→100%へ" {class: flow}
+player -> glift.ec2.gs: "試合の通信\n(記事に記載なし)" {class: unknown-edge}

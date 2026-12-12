@@ -1,0 +1,37 @@
+# slack 2023 の構成図(サイト表示用)。中身は同じフォルダの 2023.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+edge: "エッジリージョン" {
+  class: changed-group
+  envoy: "Envoy\nLB・TLS 終端" {class: node}
+  gs: "Gateway Server\nWebSocket 購読" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 110}
+}
+region: "AWS us-east-1" {
+  class: group
+  az1: "AZ セル" {
+    class: changed-group
+    webapp: "Webapp\nHack API" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 68}
+    as: "Admin Server" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 96}
+    cs: "Channel Server\nコンシステントハッシュ" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 155}
+    ps: "Presence Server" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 117}
+  }
+  az2: "ほかの AZ セル\n同じ構成" {class: changed}
+}
+client: "クライアント" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 90}
+rotor: "Rotor\nxDS コントロールプレーン" {class: changed}
+charm: "CHARM\nハッシュリング管理" {class: changed}
+db: "DB 層\n(記事に記載なし)" {class: unknown}
+
+client -> edge: {class: flow}
+edge.envoy -> edge.gs: {class: flow}
+rotor -> edge.envoy: "AZ ごとの重み" {class: flow}
+region.az1.webapp -> region.az1.as: {class: flow}
+region.az1.as -> region.az1.cs: {class: flow}
+edge.envoy -> region.az1.webapp: {class: flow}
+edge.envoy -> region.az2: {class: unknown-edge}
+region.az1.cs -> edge.gs: "購読中の GS へ配信" {class: flow}
+edge.gs -> client: {class: flow}
+charm -> region.az1.cs: {class: flow}
+region.az1.webapp -> db: {class: unknown-edge}

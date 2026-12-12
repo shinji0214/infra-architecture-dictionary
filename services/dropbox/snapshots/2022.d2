@@ -1,0 +1,27 @@
+# dropbox 2022 の構成図(サイト表示用)。中身は同じフォルダの 2022.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+panda: "Panda 範囲シャーディングの KV ストア" {
+  class: changed-group
+  fen: "フロントエンドノード\nルーティング・2相コミット調整" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 201}
+  sn1: "ストレージノード\n範囲 約100GB" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 116}
+  sn2: "ストレージノード\n範囲 …" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 116}
+  cp: "コントロールプレーン\nストレージ制御・レジストリ・キーパー" {class: node}
+}
+es: "Edgestore" {class: node}
+fs: "Filesystem" {class: node}
+m1: "MySQL\nストレージエンジン" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 129}
+m2: "MySQL\nストレージエンジン" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 129}
+mp: "Magic Pocket\n(2022年の変化は記事に記載なし)" {class: unknown}
+
+es -> panda.fen: {class: flow}
+fs -> panda.fen: {class: flow}
+panda.fen -> panda.sn1: {class: flow}
+panda.fen -> panda.sn2: {class: flow}
+panda.cp -> panda.sn1: {class: flow}
+panda.cp -> panda.sn2: {class: flow}
+panda.sn1 -> m1: {class: flow}
+panda.sn2 -> m2: {class: flow}
+es -> mp: {class: unknown-edge}

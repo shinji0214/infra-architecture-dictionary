@@ -5,7 +5,8 @@
 | フォルダ | 配布元 | 版 | 利用条件 |
 |---|---|---|---|
 | `aws/` | [AWS Architecture Icons](https://aws.amazon.com/architecture/icons)(Icon package) | 2026-01-30 版(`Icon-package_01302026`) | 顧客・パートナーが構成図を作るために使うことを AWS が許可している |
-| `gcp/`(初めて使うときに作る) | [Google Cloud プロダクト アイコン](https://cloud.google.com/icons)(Core product icons) | 2026-12-12 取得 | 構成図・技術文書に使うための公式アイコンとして配布されている |
+| `generic/` | AWS Architecture Icons の Resource Icons > General Icons(Light) | 2026-01-30 版 | 同上 |
+| `gcp/` | [Google Cloud プロダクト アイコン](https://cloud.google.com/icons)(Core product icons) | 2026-12-12 にユーザーがダウンロードしたもの | 構成図・技術文書に使うための公式アイコンとして配布されている |
 
 - アイコンの色や形は変えずに使います。
 - 使ってよいのは、クラウド事業者が構成図用に配っているこのアイコンだけです。各サービス(Discord など)のロゴや、元記事の図・画像は入れません。

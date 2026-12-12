@@ -1,0 +1,18 @@
+# airbnb 2022 の構成図(サイト表示用)。中身は同じフォルダの 2022.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+k8s: "Kubernetes 約100クラスタ / 数千ノード" {
+  class: changed-group
+  gen: "汎用クラスタ\n複数インスタンスタイプ混在" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 181}
+  svc: "オンラインサービス\nOneTouch で設定" {class: node}
+}
+ec2: "手動管理の EC2 インスタンス\n移行前" {class: svc; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 190}
+ca: "Cluster Autoscaler\n独自 gRPC Expander" {class: changed}
+data: "データストア\n(記事に記載なし)" {class: unknown}
+
+ec2 -> k8s: "ほぼすべてのオンラインサービスを移行" {class: flow}
+k8s.svc -> k8s.gen: {class: flow}
+ca -> k8s.gen: "ノードを増減" {class: flow}
+k8s.svc -> data: {class: unknown-edge}

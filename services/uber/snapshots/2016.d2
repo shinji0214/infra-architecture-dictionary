@@ -1,0 +1,31 @@
+# uber 2016 の構成図(サイト表示用)。中身は同じフォルダの 2016.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+svcs: "マイクロサービス 500超\nPython / Node / Go" {
+  class: changed-group
+  s1: "サービス" {class: node}
+  s2: "サービス" {class: node}
+  s3: "サービス …" {class: node}
+}
+sl: "Schemaless 追記専用" {
+  class: changed-group
+  worker: "書き込み・読み出し\nバッファ付き書き込み" {class: node}
+  trig: "トリガー\n変更通知" {class: node}
+  idx: "グローバル二次インデックス\n通常20ms未満" {class: node}
+}
+apps: "乗客・ドライバーアプリ" {class: node}
+net: "マイクロサービスまでの経路\n(記事に記載なし)" {class: unknown}
+mysql: "MySQL シャード" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 106}
+cas: "Cassandra\n一部の用途" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 77}
+riak: "Riak\n別の領域" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 64}
+
+apps -> net: {class: unknown-edge}
+net -> svcs: {class: unknown-edge}
+svcs.s1 -> svcs.s2: "Thrift RPC" {class: flow}
+svcs.s2 -> svcs.s3: "Thrift RPC" {class: flow}
+svcs -> sl: {class: flow}
+sl -> mysql: {class: flow}
+svcs -> cas: {class: flow}
+svcs -> riak: {class: flow}

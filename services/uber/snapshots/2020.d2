@@ -1,0 +1,34 @@
+# uber 2020 の構成図(サイト表示用)。中身は同じフォルダの 2020.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+layers_: "5つのレイヤー 上から下へだけ呼べる" {
+  class: changed-group
+  edge: "エッジ" {class: node}
+  pres: "プレゼンテーション" {class: node}
+  prod: "プロダクト" {class: node}
+  biz: "ビジネス" {class: node}
+  infl: "インフラ" {class: node}
+}
+dom: "ドメイン 例 / 全70" {
+  class: changed-group
+  gw: "ゲートウェイ\nドメインの入口" {class: node}
+  ms1: "マイクロサービス" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 116}
+  ms2: "マイクロサービス …" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 130}
+  ext: "拡張\nロジック・データ" {class: node}
+}
+apps: "乗客・ドライバーアプリ" {class: node}
+other: "ほかのドメイン" {class: node}
+data: "データストア・インフラ\n(記事に記載なし)" {class: unknown}
+
+apps -> layers_.edge: {class: flow}
+layers_.edge -> layers_.pres: {class: flow}
+layers_.pres -> layers_.prod: {class: flow}
+layers_.prod -> layers_.biz: {class: flow}
+layers_.biz -> layers_.infl: {class: flow}
+other -> dom.gw: "ゲートウェイ経由で呼ぶ" {class: flow}
+dom.gw -> dom.ms1: {class: flow}
+dom.gw -> dom.ms2: {class: flow}
+dom.ext -- dom.ms1: {class: unknown-edge}
+dom -> data: {class: unknown-edge}

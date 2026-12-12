@@ -74,9 +74,11 @@ def compile_d2(src: Path, out: Path) -> bool:
 def with_diagram(body_html: str, svg_name: str, alt: str) -> str:
     """最初の Mermaid 図を D2 の SVG に差し替え、Mermaid 版は折りたたんで残す。"""
     figure = (
-        f'<figure class="diagram"><img src="{e(svg_name)}" alt="{e(alt)}" loading="lazy">'
+        f'<figure class="diagram"><a href="{e(svg_name)}" title="図を別のタブで大きく開く"><img src="{e(svg_name)}" alt="{e(alt)}" loading="lazy"></a>'
         '<figcaption><span class="lg changed"></span>この年に変わった部分'
-        '<span class="lg unknown"></span>記事に記載なし(点線)</figcaption></figure>'
+        '<span class="lg unknown"></span>記事に記載なし(点線)'
+        '<span class="lg svc-changed">名前</span>アイコンの名前がオレンジ=この年に変わった部分'
+        ' · 図をクリックすると大きく開きます</figcaption></figure>'
         r'<details class="mermaid-alt"><summary>Mermaid 版の図(GitHub と同じ表示)</summary>\g<0></details>'
     )
     return re.sub(r'<pre class="mermaid">.*?</pre>', figure, body_html, count=1, flags=re.S)

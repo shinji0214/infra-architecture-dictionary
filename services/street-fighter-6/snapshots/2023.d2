@@ -1,0 +1,69 @@
+# street-fighter-6 2023 の構成図(サイト表示用)。中身は同じフォルダの 2023.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+players: "プレイヤー 米国・南米・アジア・欧州\nPC / PlayStation / Xbox" {
+  class: group
+  p: "プレイヤー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 77}
+}
+mesh: "Anthos Service Mesh 4リージョンのクラスタメッシュ" {
+  class: group
+  us: "米国 GKE クラスタ" {
+    class: group
+    icon: ../../../site/diagram/icons/gcp/gke.svg
+    rest: "REST" {class: node}
+    hubus: "Battle HUB" {class: node}
+    roomus: "Custom Room" {class: node}
+    msg: "Message Notify" {class: node}
+    be: "Backends\nリソースへの唯一の経路" {class: node}
+  }
+  other: "南米・欧州・アジア GKE クラスタ" {
+    class: group
+    icon: ../../../site/diagram/icons/gcp/gke.svg
+    hubo: "Battle HUB" {class: node}
+    roomo: "Custom Room" {class: node}
+  }
+}
+res: "リソース 1か所に集約" {
+  class: group
+  spanner: "Cloud Spanner" {class: svc; icon: ../../../site/diagram/icons/gcp/spanner.svg; width: 103}
+  cache: "Memorystore\nCache" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 89}
+  rank: "Memorystore\nRanking" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 89}
+  pubsub: "Pub/Sub" {class: node}
+}
+ghttp: "Global HTTP ロードバランサ\nus-central1" {class: node}
+tcp: "TCP ロードバランサ\n各リージョン・サービスごと" {class: node}
+fn: "Cloud Functions" {class: node}
+gcs: "Cloud Storage\nSigned URL で渡す" {class: svc; icon: ../../../site/diagram/icons/gcp/cloud-storage.svg; width: 128}
+nat: "Cloud NAT" {class: node}
+cid: "CAPCOM ID" {class: node}
+plat: "各プラットフォーム\nXbox / PlayStation / Steam" {class: node}
+ops: "Cloud Monitoring / Logging / Trace\n本文・構成図" {class: node}
+bq: "BigQuery 分析\n本文のみ" {class: svc; icon: ../../../site/diagram/icons/gcp/bigquery.svg; width: 101}
+battle: "プレイヤー同士の対戦の通信\n(記事に記載なし)" {class: unknown}
+
+players.p -> ghttp: "HTTP" {class: flow}
+players.p -> tcp: "WebSocket" {class: flow}
+mesh.us.rest -> mesh.us.be: "gRPC" {class: flow}
+mesh.us.hubus -> mesh.us.be: "gRPC" {class: flow}
+mesh.us.roomus -> mesh.us.be: "gRPC" {class: flow}
+mesh.us.msg -> mesh.us.be: "gRPC" {class: flow}
+ghttp -> mesh.us.rest: {class: flow}
+tcp -> mesh.us.hubus: {class: flow}
+tcp -> mesh.us.roomus: {class: flow}
+tcp -> mesh.us.msg: {class: flow}
+tcp -> mesh.other.hubo: {class: flow}
+tcp -> mesh.other.roomo: {class: flow}
+mesh.other.hubo -> mesh.us.be: "gRPC" {class: flow}
+mesh.other.roomo -> mesh.us.be: "gRPC" {class: flow}
+mesh.us.be -> res.spanner: {class: flow}
+mesh.us.be -> res.cache: {class: flow}
+mesh.us.be -> res.rank: {class: flow}
+mesh.us.be -> res.pubsub: {class: flow}
+res.pubsub -> fn: "リプレイ" {class: flow}
+fn -> gcs: {class: flow}
+nat -> cid: {class: flow}
+mesh.us -> nat: "クラスタ内のどのサービスからかは図に記載なし" {class: flow}
+cid -> plat: {class: flow}
+players.p -- battle: {class: unknown-edge}

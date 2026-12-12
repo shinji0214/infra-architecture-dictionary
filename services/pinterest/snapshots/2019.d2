@@ -1,0 +1,26 @@
+# pinterest 2019 の構成図(サイト表示用)。中身は同じフォルダの 2019.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+k8s: "Kubernetes クラスタ Kops ベース" {
+  class: changed-group
+  ctrl: "CRD コントローラー\nPinterestService など" {class: changed}
+  pod: "Pod\nアプリ+サイドカー" {class: node}
+}
+dev: "開発者\nCLI / UI" {class: node}
+art: "Artifactory" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 89}
+jss: "Job Submission Service" {class: changed}
+k8sapi: "Kubernetes API" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 110}
+zk: "ZooKeeper" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 75}
+cert: "mTLS 証明書" {class: node}
+ds: "データストア層\n(記事に記載なし)" {class: unknown}
+
+dev -> art: {class: flow}
+art -> jss: {class: flow}
+jss -> k8sapi: {class: flow}
+k8sapi -> k8s.ctrl: {class: flow}
+k8s.ctrl -> k8s.pod: "ネイティブリソースに変換\nサイドカー注入" {class: flow}
+k8s.pod -> zk: "Pod IP を登録" {class: flow}
+cert -> k8s.pod: "起動時に付与" {class: flow}
+k8s.pod -> ds: {class: unknown-edge}

@@ -1,0 +1,23 @@
+# github 2021 の構成図(サイト表示用)。中身は同じフォルダの 2021.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+after: "スキーマドメインごとのクラスタ 合計 約120万 QPS" {
+  class: changed-group
+  c1: "クラスタ\nドメイン A" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 78}
+  c2: "クラスタ\nドメイン B" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 78}
+  c3: "クラスタ …\n数は記事に記載なし" {class: unknown}
+}
+app: "Rails アプリ\nGitHub.com" {class: node}
+proxysql: "ProxySQL" {class: node}
+mysql1: "mysql1\n2019年 約95万 QPS" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 128}
+lint: "スキーマドメイン YAML\nクエリ・トランザクションのリンター" {class: changed}
+
+app -> proxysql: {class: flow}
+proxysql -> after.c1: {class: flow}
+proxysql -> after.c2: {class: flow}
+proxysql -> after.c3: {class: flow}
+mysql1 -> after.c1: "Vitess\n垂直シャーディング" {class: flow}
+mysql1 -> after.c2: "write-cutover\n数十ミリ秒で切り替え" {class: flow}
+lint -- app: {class: unknown-edge}

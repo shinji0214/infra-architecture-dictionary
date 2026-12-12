@@ -1,0 +1,28 @@
+# airbnb 2010 の構成図(サイト表示用)。中身は同じフォルダの 2010.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+rds: "Amazon RDS Multi-AZ" {
+  class: changed-group
+  icon: ../../../site/diagram/icons/aws/rds.svg
+  az1: "AZ A" {
+    class: group
+    master: "MySQL マスター" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 106}
+  }
+  az2: "AZ B" {
+    class: group
+    standby: "ホットスタンバイ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 116}
+  }
+}
+user: "ユーザー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 64}
+app: "アプリ層\n(記事に記載なし)" {class: unknown}
+cname: "マスターの CNAME" {class: node}
+pitr: "ポイントインタイムリカバリ\n約5分前まで" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 181}
+
+user -> app: {class: unknown-edge}
+app -> cname: {class: flow}
+rds.az1.master -> rds.az2.standby: "同期で更新" {class: flow}
+cname -> rds.az1.master: {class: flow}
+cname -> rds.az2.standby: "障害時に AWS が切り替え" {class: unknown-edge}
+rds -> pitr: {class: flow}

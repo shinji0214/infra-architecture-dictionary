@@ -1,0 +1,16 @@
+# pinterest 2010 の構成図(サイト表示用)。中身は同じフォルダの 2010.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+rs: "Rackspace" {
+  class: group
+  web: "Web エンジン 1台" {class: node}
+  mysql: "MySQL 1台" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 74}
+}
+user: "ユーザー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 64}
+img: "画像の保存先・CDN\n(記事に記載なし)" {class: unknown}
+
+user -> rs.web: {class: flow}
+rs.web -> rs.mysql: {class: flow}
+rs.web -> img: {class: unknown-edge}

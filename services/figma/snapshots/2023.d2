@@ -1,0 +1,33 @@
+# figma 2023 の構成図(サイト表示用)。中身は同じフォルダの 2023.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+proxy: "DBProxy Go" {
+  class: changed-group
+  parser: "パーサー" {class: node}
+  lp: "論理プランナー" {class: node}
+  pp: "物理プランナー" {class: node}
+}
+colo: "colo 例: UserID でシャーディング" {
+  class: changed-group
+  s1: "シャード 1" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 78}
+  s2: "シャード 2" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 78}
+  s3: "シャード …" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 78}
+}
+client: "クライアント" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 90}
+app: "アプリのバックエンド" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 142}
+topo: "トポロジー情報\n1秒未満で反映" {class: changed}
+pgb: "PgBouncer" {class: node}
+mp: "マルチプレイヤーサーバー・LiveGraph\n(記事に記載なし)" {class: unknown}
+
+client -> app: {class: flow}
+app -> proxy: {class: flow}
+proxy.parser -> proxy.lp: {class: flow}
+proxy.lp -> proxy.pp: {class: flow}
+topo -> proxy: {class: flow}
+proxy -> pgb: {class: flow}
+pgb -> colo.s1: {class: flow}
+pgb -> colo.s2: {class: flow}
+pgb -> colo.s3: {class: flow}
+client -> mp: {class: unknown-edge}

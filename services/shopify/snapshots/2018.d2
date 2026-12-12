@@ -1,0 +1,31 @@
+# shopify 2018 の構成図(サイト表示用)。中身は同じフォルダの 2018.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+gcp: "Google Cloud 移行中 / 2018年3月に50%超" {
+  class: changed-group
+  gke: "Kubernetes ベースの PaaS GKE\n本番サービス 400超" {
+    class: changed-group
+    icon: ../../../site/diagram/icons/gcp/gke.svg
+    rails: "Rails モノリス\nコンポーネントに整理" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 142}
+  }
+}
+ds: "Pod ごとのデータストア Pod は100以上" {
+  class: group
+  mysql: "MySQL シャード" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 106}
+  mc: "memcached\nキー・バリュー" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 103}
+  redis: "Redis\nキュー・ジョブ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 103}
+}
+user: "ユーザー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 64}
+lb: "ロードバランサー\nNginx / Lua / OpenResty" {class: node}
+cdn: "CDN\n(記事に記載なし)" {class: unknown}
+dc: "自社データセンター\n残りのワークロード" {class: node}
+shopmover: "Shop Mover\nシャード間でショップを移動" {class: changed}
+
+user -> lb: {class: flow}
+user -> cdn: {class: unknown-edge}
+lb -> gcp.gke.rails: {class: flow}
+gcp.gke.rails -> ds: "置き場所(Google Cloud か自社 DC か)は記事に記載なし" {class: unknown-edge}
+lb -> dc: {class: unknown-edge}
+shopmover -> ds.mysql: {class: flow}

@@ -1,0 +1,20 @@
+# discord 2017 の構成図(サイト表示用)。中身は同じフォルダの 2017.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+cass: "Cassandra クラスタ 12ノード / RF=3" {
+  class: changed-group
+  c1: "node" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg}
+  c2: "node" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg}
+  c3: "node …" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg}
+}
+user: "ユーザー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 64}
+api: "API サーバー" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 92}
+other: "その他の構成\n(記事に記載なし)" {class: unknown}
+
+user -> api: {class: flow}
+api -> cass.c1: {class: flow}
+cass.c1 -- cass.c2: {class: flow}
+cass.c2 -- cass.c3: {class: flow}
+api -> other: {class: unknown-edge}

@@ -1,0 +1,45 @@
+# instagram 2016 の構成図(サイト表示用)。中身は同じフォルダの 2016.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+dc1: "DC1" {
+  class: group
+  dj1: "Django サーバー群" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 126}
+  mc1: "memcache" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 68}
+  pgm: "PostgreSQL マスター\nユーザー・メディア・関係" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 168}
+  cas1: "Cassandra\nフィード・ストーリー・アクティビティ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 220}
+  rmq1: "RabbitMQ" {class: changed}
+  cel1: "Celery" {class: changed}
+}
+dc2: "DC2" {
+  class: group
+  dj2: "Django サーバー群" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 126}
+  mc2: "memcache" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 68}
+  pgr: "PostgreSQL レプリカ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 141}
+  cas2: "Cassandra" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 75}
+  rmq2: "RabbitMQ" {class: changed}
+  cel2: "Celery" {class: changed}
+}
+user: "ユーザー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 64}
+lb: "ロードバランサー\n(置き場所は記事に記載なし)" {class: unknown}
+tao: "TAO への移行\n(詳細は記事に記載なし)" {class: unknown}
+
+user -> lb: {class: flow}
+lb -> dc1.dj1: {class: flow}
+dc1.dj1 -> dc1.mc1: {class: flow}
+dc1.dj1 -> dc1.pgm: {class: flow}
+dc1.dj1 -> dc1.cas1: {class: flow}
+dc1.dj1 -> dc1.rmq1: {class: flow}
+dc1.rmq1 -> dc1.cel1: {class: flow}
+dc2.dj2 -> dc2.mc2: {class: flow}
+dc2.dj2 -> dc2.pgr: {class: flow}
+dc2.dj2 -> dc2.cas2: {class: flow}
+dc2.dj2 -> dc2.rmq2: {class: flow}
+dc2.rmq2 -> dc2.cel2: {class: flow}
+lb -> dc2.dj2: {class: flow}
+dc2.dj2 -> dc1.pgm: "書き込みはマスターへ" {class: flow}
+dc1.pgm -> dc2.pgr: "複製" {class: flow}
+dc1.cas1 <-> dc2.cas2: "マスターレスで複製" {class: flow}
+dc1.dj1 -> dc2.mc2: "DC をまたいで無効化" {class: flow}
+dc1.pgm -> tao: {class: unknown-edge}

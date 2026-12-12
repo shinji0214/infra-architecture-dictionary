@@ -1,0 +1,20 @@
+# slack 2020 の構成図(サイト表示用)。中身は同じフォルダの 2020.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+vitess: "Vitess 6リージョン" {
+  class: changed-group
+  vtgate: "Vitess\nクエリを該当シャードへ振り分け" {class: node}
+  s1: "MySQL シャード" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 106}
+  s2: "MySQL シャード" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 106}
+  s3: "MySQL シャード …" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 120}
+}
+client: "クライアント" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 90}
+app: "アプリ層・リアルタイム層\n(記事に記載なし)" {class: unknown}
+
+client -> app: {class: unknown-edge}
+app -> vitess.vtgate: {class: flow}
+vitess.vtgate -> vitess.s1: {class: flow}
+vitess.vtgate -> vitess.s2: {class: flow}
+vitess.vtgate -> vitess.s3: {class: flow}

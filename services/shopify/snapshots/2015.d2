@@ -1,0 +1,25 @@
+# shopify 2015 の構成図(サイト表示用)。中身は同じフォルダの 2015.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+active: "データセンター アクティブ" {
+  class: group
+  app: "Rails アプリ\nマルチテナント" {class: node}
+  db1: "DB 1\nテナント群" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 77}
+  dbn: "DB n\nテナント群" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 77}
+}
+passive: "バックアップ データセンター パッシブ" {
+  class: group
+  rdb1: "DB 1\n読み取り専用" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 90}
+  rdbn: "DB n\n読み取り専用" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 90}
+}
+user: "ユーザー\nショップの利用者" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 116}
+cache: "アプリサーバー・キャッシュの構成\n(記事に記載なし)" {class: unknown}
+
+user -> active.app: {class: flow}
+active.app -> active.db1: {class: flow}
+active.app -> active.dbn: {class: flow}
+active.db1 -> passive.rdb1: "複製" {class: flow}
+active.dbn -> passive.rdbn: "複製" {class: flow}
+active.app -> cache: {class: unknown-edge}

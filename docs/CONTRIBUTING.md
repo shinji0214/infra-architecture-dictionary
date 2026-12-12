@@ -21,7 +21,9 @@
 - 先頭で `...@../../../site/diagram/style` を読み込み、共通のクラス(`ext` `cloud` `group` `svc` `node` `changed` `unknown` `flow` `unknown-edge`)で描きます。色の決まりは Mermaid と同じ(変わった部分=黄色、記事に記載なし=点線)。
 - 基本は `direction: down`(サイトの幅に収まり、文字が小さくならない)。要素が少なければ `right` でもよい。
 - 出典に AWS・Google Cloud のサービス名が書かれていれば、`svc` クラスと公式アイコン(`site/diagram/icons/`)で描き、`cloud` クラスの枠(「AWS クラウド」など)で囲みます。書かれていないサービス名やクラウドは足しません。
-- 見本: アイコンあり `services/new-world/snapshots/2021.d2`、アイコンなし `services/discord/snapshots/2023.d2`。
+- クライアント・サーバー・データベースなど公式アイコンのない部品は、汎用アイコン(`site/diagram/icons/generic/`)で描きます。
+- 新しいスナップショットでは、Mermaid 図を書いたあと `python3 site/mermaid_to_d2.py services/<id>/snapshots/<as_of>.md` で `.d2` の下書きを作り、サイトで表示を確かめます。アイコンはラベルに書かれた名前から自動で付きます(規則はスクリプトの `ICON_RULES`)。クラウドの枠は自動では付かないので、付けるときは記事で確かめてから手で足します。
+- 見本: クラウドの枠あり `services/new-world/snapshots/2021.d2`(AWS)・`services/pokemon-go/snapshots/2021.d2`(Google Cloud)、自動生成 `services/discord/snapshots/2023.d2`。
 - 手元で確認するには D2 CLI(`.github/scripts/install-d2.sh` と同じ版)を入れて `d2 --watch services/<id>/snapshots/<as_of>.d2` か `python3 site/build.py`。
 
 ## 3. 年度(as_of)の決め方

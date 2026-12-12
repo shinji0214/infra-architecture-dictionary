@@ -1,0 +1,41 @@
+# dropbox 2016 の構成図(サイト表示用)。中身は同じフォルダの 2016.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+edgestore: "Edgestore 自社データセンター" {
+  class: changed-group
+  sdk: "SDK Go / Python" {class: node}
+  cores: "Cores\nルーティング" {class: node}
+  ecache: "キャッシュ層" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 90}
+  engines: "Engines\n書き込み担当" {class: node}
+  emysql: "MySQL InnoDB" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 96}
+}
+mp: "Magic Pocket ゾーン 米国西部・中部・東部" {
+  class: changed-group
+  cell: "セル 約50PB raw" {
+    class: group
+    master: "Master\nデータ経路外" {class: node}
+    rt: "Replication Table\nMySQL" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 131}
+    vm: "Volume Manager" {class: node}
+    osd: "OSD\n1台1PB超" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 66}
+  }
+  fe: "Frontend" {class: node}
+  bidx: "Block Index\nシャーディングした MySQL" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 171}
+}
+client: "クライアント" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 90}
+servers: "ブロックサーバー・メタサーバー\n(2016年の詳細は記事に記載なし)" {class: unknown}
+zone2: "別ゾーン" {class: node}
+aws: "AWS\nグローバルなストレージなど" {class: node}
+
+client -> servers: {class: unknown-edge}
+servers -> edgestore.sdk: {class: flow}
+edgestore.sdk -> edgestore.cores: {class: flow}
+edgestore.cores -> edgestore.ecache: {class: flow}
+edgestore.cores -> edgestore.engines: {class: flow}
+edgestore.engines -> edgestore.emysql: {class: flow}
+servers -> mp.fe: {class: flow}
+mp.fe -> mp.bidx: {class: flow}
+mp.fe -> mp.cell: {class: flow}
+mp -> zone2: "約1秒後に非同期コピー" {class: flow}
+servers -> aws: {class: unknown-edge}

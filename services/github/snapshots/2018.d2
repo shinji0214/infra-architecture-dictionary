@@ -1,0 +1,25 @@
+# github 2018 の構成図(サイト表示用)。中身は同じフォルダの 2018.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+cluster: "MySQL クラスタ 例 / 3データセンターにまたがる" {
+  class: group
+  primary: "プライマリ\n書き込み" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 77}
+  local: "ローカル DC のレプリカ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 157}
+  remote: "ほかの DC のレプリカ\n非同期" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 144}
+}
+app: "アプリ" {class: node}
+glb: "GLB ノード\nHAProxy" {class: svc-changed; icon: ../../../site/diagram/icons/generic/servers.svg; width: 79}
+orch: "orchestrator\nDC をまたぐ raft" {class: changed}
+consul: "Consul KV" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 75}
+n: "クラスタの数\n(記事に記載なし)" {class: unknown}
+
+app -> glb: "エニーキャスト" {class: flow}
+glb -> cluster.primary: {class: flow}
+cluster.primary -> cluster.local: "準同期 500ms" {class: flow}
+cluster.primary -> cluster.remote: "非同期" {class: flow}
+orch -> cluster: "障害検知・フェイルオーバー" {class: flow}
+orch -> consul: "プライマリを書く" {class: flow}
+consul -> glb: "consul-template で\nHAProxy を再読み込み" {class: flow}
+cluster -> n: {class: unknown-edge}

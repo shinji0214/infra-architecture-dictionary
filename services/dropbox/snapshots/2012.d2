@@ -1,0 +1,33 @@
+# dropbox 2012 の構成図(サイト表示用)。中身は同じフォルダの 2012.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+dc: "Dropbox のデータセンター" {
+  class: group
+  lb1: "ロードバランサー" {class: node}
+  meta: "メタサーバー" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 90}
+  mysql: "MySQL\nメタデータ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 77}
+  mc: "Memcached" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 75}
+  notify: "通知サーバー" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 90}
+}
+aws: "AWS" {
+  class: group
+  lb2: "ロードバランサー" {class: node}
+  block: "ブロックサーバー" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 116}
+  s3: "Amazon S3\nブロックデータ 約40PB" {class: svc; icon: ../../../site/diagram/icons/aws/s3.svg; width: 151}
+  async: "非同期処理" {class: node}
+}
+client: "クライアント\nデスクトップ・Web" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 124}
+
+dc.lb1 -> dc.meta: {class: flow}
+dc.meta -> dc.mysql: {class: flow}
+dc.meta -> dc.mc: {class: flow}
+dc.meta -> dc.notify: {class: flow}
+aws.lb2 -> aws.block: {class: flow}
+aws.block -> aws.s3: {class: flow}
+aws.async -> aws.s3: {class: flow}
+client -> dc.lb1: {class: flow}
+client -> aws.lb2: {class: flow}
+aws.block -> dc.lb1: "メタサーバーを呼ぶ" {class: flow}
+dc.notify -- client: {class: flow}

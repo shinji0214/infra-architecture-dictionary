@@ -1,0 +1,55 @@
+# nintendo-npln 2021 の構成図(サイト表示用)。中身は同じフォルダの 2021.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+gke: "製品環境の GKE クラスタ NPLN サーバー" {
+  class: group
+  icon: ../../../site/diagram/icons/gcp/gke.svg
+  mesh: "Anthos Service Mesh" {
+    class: group
+    multi: "マルチテナント 複数タイトルで共用" {
+      class: group
+      ms1: "マイクロサービス\nステートレス" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 116}
+    }
+    single: "シングルテナント 人気・特殊要件のタイトル" {
+      class: group
+      ms2: "マイクロサービス\nステートレス" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 116}
+    }
+  }
+}
+agk: "Agones GKE" {
+  class: group
+  icon: ../../../site/diagram/icons/gcp/gke.svg
+  agones: "Agones" {class: node}
+  gsp: "Gamesync Pod\nセッションごと・インメモリ" {class: node}
+}
+ops: "Cloud Monitoring / Trace / Logging" {
+  class: group
+  logging: "Cloud Logging" {class: node}
+}
+sw: "Nintendo Switch" {class: node}
+lb: "Cloud Load Balancing" {class: node}
+sw2: "Nintendo Switch" {class: node}
+spanner: "Cloud Spanner\n複数タイトルを1インスタンスに" {class: svc; icon: ../../../site/diagram/icons/gcp/spanner.svg; width: 201}
+gcs: "Cloud Storage" {class: svc; icon: ../../../site/diagram/icons/gcp/cloud-storage.svg; width: 103}
+dash: "ダッシュボード用クラスタ\nタイトルごとの設定" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 168}
+dev: "開発・検証環境の\nGKE クラスタ" {class: svc; icon: ../../../site/diagram/icons/gcp/gke.svg; width: 116}
+bq: "BigQuery" {class: svc; icon: ../../../site/diagram/icons/gcp/bigquery.svg; width: 68}
+
+sw -> lb: {class: flow}
+lb -> gke.mesh.multi.ms1: "サービスメッシュ経由" {class: flow}
+lb -> gke.mesh.single.ms2: "サービスメッシュ経由" {class: flow}
+gke -> spanner: "ゲームセッションの保存・検索 ※図のみ" {class: flow}
+gke -> gcs: {class: flow}
+agk.agones -> agk.gsp: "Gamesync のアロケーション ※図のみ" {class: flow}
+gke -> agk.agones: "※図のみ" {class: flow}
+agk.gsp -> gke: "状態レポート ※図のみ" {class: flow}
+sw -> agk.gsp: "Gamesync に参加 ※図のみ" {class: flow}
+sw2 -> agk.gsp: "Gamesync に参加 ※図のみ" {class: flow}
+sw <-> sw2: "P2P セッション ※図のみ" {class: flow}
+dash -> gke: "設定を自動で反映 mTLS" {class: flow}
+dash -> dev: "設定を自動で反映" {class: flow}
+gke -> ops: {class: flow}
+agk -> ops: {class: flow}
+ops.logging -> bq: "一部" {class: flow}
