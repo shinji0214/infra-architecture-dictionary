@@ -73,3 +73,4 @@
 | [Fall Guys](services/fall-guys/service.yaml) | ゲーム(Mediatonic) | 2020 | Azure |
 | [Monster Train 2](services/monster-train-2/service.yaml) | ゲーム(Shiny Shoe) | 2025 | AWS |
 | [Hot Wheels Unleashed](services/hot-wheels-unleashed/service.yaml) | ゲーム(Milestone) | 2023 | AWS |
+| [Ghostbusters: Rise of the Ghost Lord](services/ghostbusters-rise-of-the-ghost-lord/service.yaml) | ゲーム(nDreams) | 2024 | AWS |
