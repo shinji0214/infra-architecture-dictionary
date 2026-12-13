@@ -1,0 +1,10 @@
+id: fall-guys
+name: Fall Guys
+category: game
+summary: >
+  Mediatonic のバトルロイヤル・パーティーゲーム(2020年発売)。発売直後の急激な利用増を、
+  Azure Kubernetes Service(AKS)と Azure Cosmos DB を中心にしたバックエンドで受け止めた例。
+timeline:
+  - year: 2020
+    event: 発売。AKS と Cosmos DB を中心にしたバックエンド。急成長のピークに毎分2.5万人超がログイン
+    snapshot: "2020"

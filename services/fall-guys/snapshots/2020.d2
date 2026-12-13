@@ -1,0 +1,30 @@
+# fall-guys 2020 の構成図(サイト表示用)。中身は同じフォルダの 2020.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+azure: "Microsoft Azure" {
+  class: cloud
+  label.near: top-center
+  aks: "Azure Kubernetes Service\nクラスタのオートスケール" {
+    class: changed-group
+    backend: "バックエンドのコンテナ" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 155}
+    elk: "Elasticsearch と Kibana\nログの収集" {class: node}
+  }
+  ddos: "Azure DDoS Protection\n発売後に導入" {class: node}
+  cosmos: "Azure Cosmos DB\nプレイヤーのメタデータ" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 155}
+  eh: "Azure Event Hubs\nゲーム内のイベント" {class: changed}
+  monitor: "Azure Monitor" {class: node}
+  devops: "Azure DevOps\nCI/CD" {class: node}
+}
+player: "プレイヤー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 77}
+gs: "ゲームサーバー 試合\n(場所は記事に記載なし)" {class: unknown}
+registry: "コンテナレジストリ\n例: Docker Hub や Azure のレジストリ\nどれを使ったかは記事に記載なし" {class: unknown}
+
+player -> azure.aks.backend: "入口は\n(記事に記載なし)" {class: unknown-edge}
+player -> gs: "(記事に記載なし)" {class: unknown-edge}
+azure.aks.backend -> azure.cosmos: "(記事に記載なし)" {class: unknown-edge}
+azure.aks.backend -> azure.eh: "(記事に記載なし)" {class: unknown-edge}
+azure.aks.backend -> azure.aks.elk: "(記事に記載なし)" {class: unknown-edge}
+azure.devops -> registry: "コンテナをビルドして入れる" {class: flow}
+registry -> azure.aks: "デプロイして E2E テスト" {class: flow}
