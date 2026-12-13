@@ -1,0 +1,42 @@
+# ghostbusters-rise-of-the-ghost-lord 2024 の構成図(サイト表示用)。中身は同じフォルダの 2024.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド 負荷試験の構成 2リージョン" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  r1: "リージョン A ※図の説明のみ" {
+    class: group
+    apigw: "Amazon API Gateway\nログイン・マッチメイキング・セッション操作\nデータの更新・分析用のゲームプレイのデータ" {class: svc; icon: ../../../site/diagram/icons/aws/api-gateway.svg; width: 220}
+    lambda: "AWS Lambda\nログイン・ユーザー管理・マッチメイキングの要求" {class: svc; icon: ../../../site/diagram/icons/aws/lambda.svg; width: 220}
+    flex: "FlexMatch" {class: node}
+    cache: "Amazon ElastiCache Redis\nアクティブなプレイヤーとセッション" {class: svc; icon: ../../../site/diagram/icons/aws/elasticache.svg; width: 220}
+    sfn: "AWS Step Functions\n用途は記事に記載なし" {class: unknown}
+    gl1: "Amazon GameLift\nゲームサーバー" {class: svc; icon: ../../../site/diagram/icons/aws/gamelift.svg; width: 117}
+    fg1: "AWS Fargate\nヘッドレスのテスト用クライアント" {class: svc-changed; icon: ../../../site/diagram/icons/generic/client.svg; width: 220}
+  }
+  r2: "リージョン B ※図の説明のみ" {
+    class: group
+    gl2: "Amazon GameLift\nゲームサーバー" {class: svc; icon: ../../../site/diagram/icons/aws/gamelift.svg; width: 117}
+    fg2: "AWS Fargate\nヘッドレスのテスト用クライアント" {class: svc-changed; icon: ../../../site/diagram/icons/generic/client.svg; width: 220}
+  }
+  cw: "Amazon CloudWatch\nメトリクス" {class: node}
+}
+client: "ゲームクライアント VR\n図では手動の QA クライアント" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 196}
+eos: "Epic Online Services\nID とユーザー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 152}
+grafana: "Grafana" {class: node}
+tool: "社内の負荷試験ツール\n.NET と Docker" {class: changed}
+
+client -> aws.r1.apigw: "要求" {class: flow}
+aws.r1.apigw -> aws.r1.lambda: {class: flow}
+aws.r1.lambda -> aws.r1.flex: "マッチメイキングの要求" {class: flow}
+aws.r1.lambda -> aws.r1.cache: "(記事に記載なし)" {class: unknown-edge}
+client -> aws.r1.gl1: "ゲームの状態" {class: flow}
+client -> aws.r2.gl2: "ゲームの状態" {class: flow}
+client -> eos: "(記事に記載なし)" {class: unknown-edge}
+tool -> aws.r1.fg1: "イメージを作ってデプロイ" {class: flow}
+tool -> aws.r2.fg2: "イメージを作ってデプロイ" {class: flow}
+aws.r1.fg1 -> aws.r1.apigw: "クライアントと同じくログインしてミッションに参加\n経路の詳細は記事に記載なし" {class: unknown-edge}
+grafana -> aws.cw: "メトリクスを取り込む" {class: flow}

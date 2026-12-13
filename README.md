@@ -70,3 +70,8 @@
 | [EVE Online](services/eve-online/service.yaml) | ゲーム(CCP Games) | 2005 / 2011 / 2015 / 2020 | 自社DC |
 | [ヘブンバーンズレッド](services/heaven-burns-red/service.yaml) | ゲーム(WFS) | 2022 | Google Cloud |
 | [初音ミク -TAP WONDER-](services/miku-tap-wonder/service.yaml) | ゲーム(エイチーム) | 2020 | Google Cloud |
+| [Fall Guys](services/fall-guys/service.yaml) | ゲーム(Mediatonic) | 2020 | Azure |
+| [Monster Train 2](services/monster-train-2/service.yaml) | ゲーム(Shiny Shoe) | 2025 | AWS |
+| [Hot Wheels Unleashed](services/hot-wheels-unleashed/service.yaml) | ゲーム(Milestone) | 2023 | AWS |
+| [Ghostbusters: Rise of the Ghost Lord](services/ghostbusters-rise-of-the-ghost-lord/service.yaml) | ゲーム(nDreams) | 2024 | AWS |
+| [Predecessor](services/predecessor/service.yaml) | ゲーム(Omeda Studios) | 2024 | AWS |

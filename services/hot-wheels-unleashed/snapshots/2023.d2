@@ -1,0 +1,35 @@
+# hot-wheels-unleashed 2023 の構成図(サイト表示用)。中身は同じフォルダの 2023.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  baas: "自社製の Backend-as-a-Service" {
+    class: group
+    api: "REST API\nAmazon EC2" {class: svc; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 82}
+  }
+  gl: "Amazon GameLift マルチリージョン" {
+    class: group
+    icon: ../../../site/diagram/icons/aws/gamelift.svg
+    gs: "ゲームサーバー" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 103}
+  }
+  msg: "用途は記事に記載なし" {
+    class: group
+    ws: "Amazon API Gateway\nWebSocket API" {class: svc; icon: ../../../site/diagram/icons/aws/api-gateway.svg; width: 138}
+    sns: "Amazon SNS" {class: svc; icon: ../../../site/diagram/icons/aws/sns.svg; width: 82}
+    sqs: "Amazon SQS" {class: svc; icon: ../../../site/diagram/icons/aws/sqs.svg; width: 82}
+    lambda: "AWS Lambda\nAWS のサービスを起動" {class: svc; icon: ../../../site/diagram/icons/aws/lambda.svg; width: 144}
+  }
+  flex: "FlexMatch\nマッチメイキング 続編で追加" {class: changed}
+  spot: "Amazon EC2 スポットインスタンス\n使い先は記事に記載なし" {class: svc; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 220}
+}
+player: "プレイヤー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 77}
+p2p: "以前: 主に P2P\n2019年まで" {class: node}
+
+player -> aws.baas.api: "(記事に記載なし)" {class: unknown-edge}
+player -> aws.gl.gs: "(記事に記載なし)" {class: unknown-edge}
+aws.flex -> aws.gl.gs: "振り分け方は\n(記事に記載なし)" {class: unknown-edge}
+p2p -> aws.gl.gs: "2019年に移行" {class: flow}

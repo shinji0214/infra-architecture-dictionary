@@ -1,0 +1,26 @@
+# predecessor 2024 の構成図(サイト表示用)。中身は同じフォルダの 2024.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+backend: "バックエンド 実行場所は記事に記載なし" {
+  class: group
+  pragma: "Pragma\nマッチメイキングまでのバックエンド" {class: svc-changed; icon: ../../../site/diagram/icons/generic/server.svg; width: 220}
+  mm: "自社製のマッチメイカー\nPragma を元に作った" {class: changed}
+}
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  gl: "Amazon GameLift 4リージョン\n北米2・欧州1・アジア太平洋1" {
+    class: changed-group
+    icon: ../../../site/diagram/icons/aws/gamelift.svg
+    gs: "ゲームサーバー\n指定のリージョンで起動" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 155}
+  }
+}
+player: "プレイヤー\nPC・PS4・PS5・Xbox" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 135}
+
+player -> backend.pragma: "経路は\n(記事に記載なし)" {class: unknown-edge}
+backend.pragma -> backend.mm: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+backend.mm -> aws.gl.gs: "グループがマッチしたら通知\n接続は Code Wizards が作成" {class: flow}
+player -> aws.gl.gs: "すべてのゲームプレイ 練習も" {class: flow}
