@@ -71,3 +71,4 @@
 | [ヘブンバーンズレッド](services/heaven-burns-red/service.yaml) | ゲーム(WFS) | 2022 | Google Cloud |
 | [初音ミク -TAP WONDER-](services/miku-tap-wonder/service.yaml) | ゲーム(エイチーム) | 2020 | Google Cloud |
 | [Fall Guys](services/fall-guys/service.yaml) | ゲーム(Mediatonic) | 2020 | Azure |
+| [Monster Train 2](services/monster-train-2/service.yaml) | ゲーム(Shiny Shoe) | 2025 | AWS |

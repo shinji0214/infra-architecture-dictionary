@@ -1,0 +1,39 @@
+# monster-train-2 2025 の構成図(サイト表示用)。中身は同じフォルダの 2025.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  entry: "入口 役割分担は記事に記載なし" {
+    class: changed-group
+    eb: "AWS Elastic Beanstalk" {class: node}
+    apigw: "Amazon API Gateway" {class: svc; icon: ../../../site/diagram/icons/aws/api-gateway.svg; width: 138}
+  }
+  analytics: "分析" {
+    class: group
+    kds: "Amazon Kinesis Data Streams" {class: svc; icon: ../../../site/diagram/icons/aws/kinesis-data-streams.svg; width: 201}
+    fh: "Amazon Data Firehose" {class: svc; icon: ../../../site/diagram/icons/aws/data-firehose.svg; width: 152}
+    s3: "Amazon S3" {class: svc; icon: ../../../site/diagram/icons/aws/s3.svg; width: 75}
+    rs: "Amazon Redshift" {class: svc; icon: ../../../site/diagram/icons/aws/redshift.svg; width: 117}
+  }
+  rds: "Amazon RDS for PostgreSQL\nプレイヤーのデータ・エラー・フィードバック" {class: svc-changed; icon: ../../../site/diagram/icons/aws/rds.svg; width: 220}
+  cache: "Amazon ElastiCache Redis\n一時データ" {class: svc; icon: ../../../site/diagram/icons/aws/elasticache.svg; width: 180}
+  lambda: "AWS Lambda\nデイリーチャレンジを作る" {class: svc; icon: ../../../site/diagram/icons/aws/lambda.svg; width: 168}
+  cw: "Amazon CloudWatch\nログ" {class: node}
+  sm: "AWS Secrets Manager\n環境変数" {class: node}
+}
+client: "ゲームクライアント" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 129}
+grafana: "Grafana ダッシュボード" {class: node}
+
+aws.analytics.kds -> aws.analytics.fh: {class: flow}
+aws.analytics.fh -> aws.analytics.s3: {class: flow}
+aws.analytics.s3 -> aws.analytics.rs: {class: flow}
+client -> aws.entry.eb: "データの問い合わせ\nエラー・フィードバックの送信" {class: flow}
+client -> aws.entry.apigw: "データの問い合わせ\nエラー・フィードバックの送信" {class: flow}
+aws.entry.eb -> aws.rds: "(記事に記載なし)" {class: unknown-edge}
+aws.entry.apigw -> aws.rds: "(記事に記載なし)" {class: unknown-edge}
+client -> aws.analytics.kds: "送り元は\n(記事に記載なし)" {class: unknown-edge}
+grafana -> aws.analytics.rs: "問い合わせ" {class: flow}

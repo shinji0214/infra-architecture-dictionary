@@ -1,0 +1,14 @@
+id: monster-train-2
+name: Monster Train 2
+category: game
+summary: >
+  Shiny Shoe のローグライク・デッキ構築ゲーム(2025年発売)。少人数のスタジオが、エラー報告・フィードバック・分析・デイリーチャレンジなどの
+  バックエンドを AWS のマネージドサービスの組み合わせで作った例。
+timeline:
+  - year: 2017
+    event: Shiny Shoe が AWS のサービスを使い始める
+  - year: 2021
+    event: 次作 Inkbound に向けて、開発のパイプラインを AWS に全面移行
+  - year: 2025
+    event: 5月21日に Monster Train 2 を発売。AWS のマネージドサービスを組み合わせたバックエンド
+    snapshot: "2025"
