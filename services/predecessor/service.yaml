@@ -1,0 +1,14 @@
+id: predecessor
+name: Predecessor
+category: game
+summary: >
+  Omeda Studios の MOBA。稼働から16か月後、中身の見えなかったフルマネージドのバックエンドを、Pragma と Amazon GameLift に
+  5か月足らずで入れ替えた例。
+timeline:
+  - year: 2021
+    event: 最初のオンラインテスト(1つの週末に6.8万人、1,100万分のプレイ)。試合は最初から AWS のインスタンスで、その上にフルマネージドのバックエンド事業者を重ねていた
+  - year: 2023
+    event: 年末に、バックエンドを自分たちで管理するため GameLift と Pragma を採用
+  - year: 2024
+    event: 3月5日に新しいバックエンドを稼働。3月28日に基本無料で正式リリース(Epic Games Store、Steam、PS4、PS5、Xbox Series X|S)
+    snapshot: "2024"
