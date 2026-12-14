@@ -1,0 +1,25 @@
+# deadhaus-sonata 2020 の構成図(サイト表示用)。中身は同じフォルダの 2020.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド 開発・ビルドの基盤" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  git: "Git サーバー Amazon EC2\nGitLab のインスタンス" {class: svc-changed; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 169}
+  lambda: "AWS Lambda\n定期的に問い合わせ" {class: svc-changed; icon: ../../../site/diagram/icons/aws/lambda.svg; width: 129}
+  build: "ビルド用の Amazon EC2\nLaunch Template から起動\n1回20分・2ドル" {class: svc-changed; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 176}
+  s3: "Amazon S3\nリポジトリのバックアップ\nビルドの成果物" {class: svc-changed; icon: ../../../site/diagram/icons/aws/s3.svg; width: 168}
+  cw: "Amazon CloudWatch\n全体を監視" {class: changed}
+}
+dev: "開発者\nオフィスを閉じて在宅" {class: node}
+script: "ダウンロード用のスクリプト" {class: node}
+mail: "メールの通知\n送る仕組みは記事に記載なし" {class: unknown}
+
+dev -> aws.git: "(記事に記載なし)" {class: unknown-edge}
+aws.lambda -> aws.git: "待ちのビルドはあるか" {class: flow}
+aws.lambda -> aws.build: "インスタンスを起動" {class: flow}
+aws.build -> aws.s3: "成果物を上げる" {class: flow}
+aws.s3 -> script: "あとでダウンロード" {class: flow}
+aws.cw -> mail: "失敗したら" {class: flow}
