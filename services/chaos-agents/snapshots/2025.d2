@@ -1,0 +1,18 @@
+# chaos-agents 2025 の構成図(サイト表示用)。中身は同じフォルダの 2025.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+azure: "Microsoft Azure サービス名は記事に記載なし" {
+  class: cloud
+  label.near: top-center
+  engine: "Chaos Cloud Engine\nゲームの計算" {class: node}
+  msa: "Chaos Agents Server Application MSA\n1秒に約200の判断 Action Batch Map" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 220}
+}
+mca: "Maelstrom Client MCA\n送られたデータを描くだけ" {class: node}
+self: "Forever Multiplayer: プレイヤーが立てる専用サーバー\nAzure の仮想サーバーか\nAzure と Chaos Engine につないだ自前のマシン" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 220}
+
+azure.engine -> mca: "描くデータ" {class: flow}
+azure.msa -> mca: "Action Batch Map" {class: flow}
+azure.engine -> azure.msa: "2つのつなぎ方は\n(記事に記載なし)" {class: unknown-edge}
+self -> azure.engine: "つなぐ" {class: flow}

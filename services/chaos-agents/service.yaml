@@ -1,0 +1,10 @@
+id: chaos-agents
+name: Chaos Agents
+category: game
+summary: >
+  Popularium のオートバトラー・ロワイヤル。ゲームの計算をすべてサーバー側(Chaos Cloud Engine とサーバーアプリ)で行い、
+  クライアントは送られたデータを描くだけの作りで、2025年3月にその2つを Azure に移した例。
+timeline:
+  - year: 2025
+    event: 3月に Chaos Cloud Engine と Chaos Agents Server Application を Azure へ移行。処理時間の中央値17%短縮、同時の試合・プレイヤー数10倍超
+    snapshot: "2025"
