@@ -1,0 +1,22 @@
+# domino-adventures 2024 の構成図(サイト表示用)。中身は同じフォルダの 2024.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド サーバーレスのバックエンド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  apigw: "Amazon API Gateway\nデータを受ける ※図の説明のみ" {class: svc; icon: ../../../site/diagram/icons/aws/api-gateway.svg; width: 195}
+  auth: "AWS Lambda\n認可 ※図の説明のみ" {class: svc; icon: ../../../site/diagram/icons/aws/lambda.svg; width: 130}
+  sm: "AWS Secrets Manager\nアクセスキー ※図の説明のみ" {class: node}
+  ddb: "Amazon DynamoDB\nユーザー情報 ※図の説明のみ" {class: svc; icon: ../../../site/diagram/icons/aws/dynamodb.svg; width: 182}
+}
+phone: "スマートフォン\nDomino Adventures" {class: svc; icon: ../../../site/diagram/icons/generic/mobile-client.svg; width: 131}
+cdk: "AWS CDK のテンプレート\nGame Backend Framework を元に" {class: node}
+
+phone -> aws.apigw: "データ ※図の説明のみ" {class: flow}
+aws.apigw -> aws.auth: "(記事に記載なし)" {class: unknown-edge}
+aws.auth -> aws.sm: "アクセスキーを使う ※図の説明のみ" {class: flow}
+aws.apigw -> aws.ddb: "間の処理は\n(記事に記載なし)" {class: unknown-edge}
+cdk -> aws: "1時間足らずでデプロイ" {class: flow}

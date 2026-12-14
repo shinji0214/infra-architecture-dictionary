@@ -1,0 +1,10 @@
+id: domino-adventures
+name: Domino Adventures
+category: game
+summary: >
+  Harmony Games のスマートフォン向けカジュアルゲーム。AWS の Game Backend Framework を AWS CDK でデプロイし、
+  認証やゲームの状態の保存を含むサーバーレスのバックエンドを1時間足らずで用意した例。
+timeline:
+  - year: 2024
+    event: Game Backend Framework を CDK でデプロイしてサーバーレスのバックエンドを用意(記事時点。ベータは2024年第3四半期、世界配信は2025年の予定)
+    snapshot: "2024"
