@@ -75,3 +75,4 @@
 | [Hot Wheels Unleashed](services/hot-wheels-unleashed/service.yaml) | ゲーム(Milestone) | 2023 | AWS |
 | [Ghostbusters: Rise of the Ghost Lord](services/ghostbusters-rise-of-the-ghost-lord/service.yaml) | ゲーム(nDreams) | 2024 | AWS |
 | [Predecessor](services/predecessor/service.yaml) | ゲーム(Omeda Studios) | 2024 | AWS |
+| [Sky: Children of the Light](services/sky-children-of-the-light/service.yaml) | ゲーム(thatgamecompany) | 2023 | AWS |
