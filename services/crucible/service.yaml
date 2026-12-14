@@ -1,0 +1,10 @@
+id: crucible
+name: Crucible
+category: game
+summary: >
+  Amazon Games のチーム対戦アクションシューター(2020年5月発売)。常駐の API サーバーを持たず、バックエンドを AWS のサーバーレスで作り、
+  ゲームサーバーは Amazon GameLift に置いた例。
+timeline:
+  - year: 2020
+    event: 5月20日に発売。サーバーレスのバックエンドと Amazon GameLift のゲームサーバー
+    snapshot: "2020"

@@ -1,0 +1,46 @@
+# crucible 2020 の構成図(サイト表示用)。中身は同じフォルダの 2020.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+machine: "Client Machine クライアントのマシン ※図のみ" {
+  class: group
+  client: "ゲームクライアント Lumberyard" {
+    class: group
+    dpi: "配信プラットフォームの連携部分" {class: node}
+    gc: "ゲームクライアント本体" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 155}
+  }
+  dpc: "配信プラットフォームのクライアント" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 220}
+}
+aws: "Stage AWS クラウド サーバーレス 常駐の API サーバーなし" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  gl: "Amazon GameLift 複数リージョンのキュー\nFlexMatch でマッチメイキング" {
+    class: changed-group
+    icon: ../../../site/diagram/icons/aws/gamelift.svg
+    gs: "ゲームサーバー\n権威サーバー" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 103}
+  }
+  apigw: "Amazon API Gateway\nWebSocket と HTTP" {class: svc-changed; icon: ../../../site/diagram/icons/aws/api-gateway.svg; width: 138}
+  svc: "AWS Lambda\nCrucible Game Services ※図のみ" {class: svc-changed; icon: ../../../site/diagram/icons/aws/lambda.svg; width: 219}
+  kinesis: "Amazon Kinesis ※図のみ" {class: node}
+  ap: "AWS Lambda\nAnalytics Processor ※図のみ" {class: svc; icon: ../../../site/diagram/icons/aws/lambda.svg; width: 198}
+  s3: "Amazon S3 ※図のみ" {class: svc; icon: ../../../site/diagram/icons/aws/s3.svg; width: 128}
+}
+dps: "配信プラットフォームのサービス ※図のみ" {class: node}
+pipeline: "ゲームのビルドパイプライン ※図のみ" {class: node}
+
+machine.dpc -> machine.client.dpi: "※図のみ" {class: flow}
+machine.client.gc <-> aws.apigw: "通知 WebSocket と HTTP\nマッチメイキング・パーティー" {class: flow}
+aws.apigw <-> aws.svc: "※図のみ" {class: flow}
+aws.apigw -> aws.gl: "※図のみ" {class: flow}
+aws.apigw <-> aws.gl.gs: "※図のみ" {class: flow}
+dps <-> aws.apigw: "※図のみ" {class: flow}
+dps <-> machine.dpc: "※図のみ" {class: flow}
+machine.client.gc <-> aws.gl.gs: "ゲームプレイのデータ ※図のみ" {class: flow}
+machine.client.gc -> aws.kinesis: "クライアントのメトリクス ※図のみ" {class: flow}
+aws.gl.gs -> aws.kinesis: "サーバーのメトリクス ※図のみ" {class: flow}
+aws.kinesis -> aws.ap: "※図のみ" {class: flow}
+aws.ap -> aws.s3: "※図のみ" {class: flow}
+pipeline -> aws.gl.gs: "サーバーのビルド ※図のみ" {class: flow}
+pipeline -> dps: "クライアントのビルド ※図のみ" {class: flow}

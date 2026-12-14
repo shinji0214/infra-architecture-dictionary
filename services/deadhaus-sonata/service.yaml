@@ -1,0 +1,10 @@
+id: deadhaus-sonata
+name: Deadhaus Sonata
+category: game
+summary: >
+  Apocalypse Studios のアクション RPG(Amazon Lumberyard で開発)。2020年にオフィスを閉じ、Git サーバーと自動ビルドを AWS に移して、
+  1回6〜7時間かかったビルドを20分・1回2ドルにした例。記事は開発・ビルドの基盤の話で、プレイヤー向けのマルチプレイは作成中。
+timeline:
+  - year: 2020
+    event: 7月中旬にオフィスを閉じ、Git のリポジトリとビルドの基盤を AWS へ移す。ビルドは6〜7時間から20分に
+    snapshot: "2020"

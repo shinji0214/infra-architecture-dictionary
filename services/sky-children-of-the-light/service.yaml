@@ -1,0 +1,10 @@
+id: sky-children-of-the-light
+name: "Sky: Children of the Light"
+category: game
+summary: >
+  thatgamecompany のソーシャルアドベンチャーゲーム。普段は8人ずつの部屋に分かれる作りのまま、コンサートのときだけ
+  同じサーバーの部屋どうしでプレイヤーの情報を共有し、1台のゲームサーバーに1万人超を集めた例。
+timeline:
+  - year: 2023
+    event: 8月の Gamescom のゲーム内コンサートで、1台のゲームサーバーに10,061人が接続
+    snapshot: "2023"

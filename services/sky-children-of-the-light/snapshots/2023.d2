@@ -1,0 +1,31 @@
+# sky-children-of-the-light 2023 の構成図(サイト表示用)。中身は同じフォルダの 2023.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  concert: "コンサートのゲームサーバー Amazon EC2\n大きめのインスタンスをメッシュ状につなぐ" {
+    class: changed-group
+    icon: ../../../site/diagram/icons/aws/ec2.svg
+    room1: "部屋 8人" {class: node}
+    room2: "部屋 8人" {class: node}
+    room3: "部屋 8人 ×多数" {class: node}
+  }
+  cache: "Amazon ElastiCache\nスタジアムの席の予約\nインスタンスへの割り当て" {class: svc-changed; icon: ../../../site/diagram/icons/aws/elasticache.svg; width: 168}
+  account: "アカウントサーバー\nAmazon EC2" {class: svc; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 129}
+  aurora: "Amazon Aurora PostgreSQL\nアカウントのデータ" {class: svc; icon: ../../../site/diagram/icons/aws/rds.svg; width: 180}
+}
+player: "プレイヤー\n世界中から" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 77}
+alloc: "予約サービスとマッチメイカー\n実行場所は記事に記載なし" {class: unknown}
+
+aws.concert.room1 <-> aws.concert.room2: "プレイヤーの情報を共有" {class: flow}
+aws.concert.room2 <-> aws.concert.room3: "プレイヤーの情報を共有" {class: flow}
+player -> alloc: "(記事に記載なし)" {class: unknown-edge}
+alloc -> aws.cache: "ElastiCache を使う" {class: flow}
+alloc -> aws.concert: "席を押さえてコンサートのインスタンスに割り当て" {class: flow}
+player -> aws.concert.room1: "1台に10,061人 2023年8月" {class: flow}
+player -> aws.account: "(記事に記載なし)" {class: unknown-edge}
+aws.account -> aws.aurora: "(記事に記載なし)" {class: unknown-edge}

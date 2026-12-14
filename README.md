@@ -75,3 +75,8 @@
 | [Hot Wheels Unleashed](services/hot-wheels-unleashed/service.yaml) | ゲーム(Milestone) | 2023 | AWS |
 | [Ghostbusters: Rise of the Ghost Lord](services/ghostbusters-rise-of-the-ghost-lord/service.yaml) | ゲーム(nDreams) | 2024 | AWS |
 | [Predecessor](services/predecessor/service.yaml) | ゲーム(Omeda Studios) | 2024 | AWS |
+| [Sky: Children of the Light](services/sky-children-of-the-light/service.yaml) | ゲーム(thatgamecompany) | 2023 | AWS |
+| [Crucible](services/crucible/service.yaml) | ゲーム(Amazon Games) | 2020 | AWS |
+| [Chaos Agents](services/chaos-agents/service.yaml) | ゲーム(Popularium) | 2025 | Azure |
+| [Domino Adventures](services/domino-adventures/service.yaml) | ゲーム(Harmony Games) | 2024 | AWS |
+| [Deadhaus Sonata](services/deadhaus-sonata/service.yaml) | ゲーム(Apocalypse Studios) | 2020 | AWS |
