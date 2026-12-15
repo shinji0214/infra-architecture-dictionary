@@ -85,3 +85,4 @@
 | [Call of Duty League](services/call-of-duty-league/service.yaml) | ゲーム(Activision Blizzard) | 2021 | Google Cloud |
 | [Minecraft Realms](services/minecraft-realms/service.yaml) | ゲーム(Mojang / Microsoft) | 2014 / 2020 | AWS → Azure |
 | [スーパーマリオラン](services/super-mario-run/service.yaml) | ゲーム(任天堂 / DeNA) | 2016 | Google Cloud |
+| [ChatGPT](services/chatgpt/service.yaml) | 生成AI(OpenAI) | 2026 | Azure |
