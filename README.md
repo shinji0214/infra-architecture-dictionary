@@ -81,3 +81,4 @@
 | [Domino Adventures](services/domino-adventures/service.yaml) | ゲーム(Harmony Games) | 2024 | AWS |
 | [Deadhaus Sonata](services/deadhaus-sonata/service.yaml) | ゲーム(Apocalypse Studios) | 2020 | AWS |
 | [原神(Genshin Impact)](services/genshin-impact/service.yaml) | ゲーム(miHoYo) | 2020 | Alibaba Cloud |
+| [モンスターハンターワイルズ](services/monster-hunter-wilds/service.yaml) | ゲーム(カプコン) | 2025 | Azure |
