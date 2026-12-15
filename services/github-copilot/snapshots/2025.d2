@@ -1,0 +1,26 @@
+# github-copilot 2025 の構成図(サイト表示用)。中身は同じフォルダの 2025.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+local: "開発者のマシン" {
+  class: group
+  ext: "Copilot 拡張 ローカル\n索引から関係するコードを選び JSON に" {class: node}
+}
+cloud: "クラウド 事業者は記事に記載なし" {
+  class: group
+  proxy: "GitHub Copilot プロキシ\nサニタイズ・チェック・レート制限・認証\n答えの後処理" {class: changed}
+  llm: "OpenAI の LLM\n複数のモデルに対応" {class: node}
+}
+dev: "開発者\nVS Code の Copilot Chat" {class: node}
+corp: "会社のプロキシ 任意\nZscaler など" {class: node}
+tele: "テレメトリーの送り先\n(記事では扱っていない)" {class: node}
+
+dev -> local.ext: "1 質問" {class: flow}
+local.ext -> corp: "2 HTTPS TLS" {class: flow}
+corp -> cloud.proxy: "任意で経由" {class: flow}
+cloud.proxy -> cloud.llm: "3 転送" {class: flow}
+cloud.llm -> cloud.proxy: "4 チャンクで流す" {class: flow}
+cloud.proxy -> local.ext: "5 後処理して返す" {class: flow}
+local.ext -> dev: "6 表示" {class: flow}
+local.ext -> tele: "(記事に記載なし)" {class: unknown-edge}

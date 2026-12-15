@@ -1,0 +1,11 @@
+id: github-copilot
+name: GitHub Copilot
+category: generative-ai
+summary: >
+  GitHub の AI ペアプログラマー。Copilot Chat では、VS Code の拡張がワークスペースから関係するコードを集め、クラウドの Copilot プロキシが
+  認証・レート制限・チェックをしてから LLM に渡し、答えを流し返す。どのクラウドで動くかは記事に書かれていない。
+timeline:
+  - year: 2025
+    month: 2
+    event: 記事の公開。Copilot Chat のプロンプトが、拡張(ローカル)→ Copilot プロキシ(クラウド)→ LLM と流れる仕組みを説明
+    snapshot: "2025"

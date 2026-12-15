@@ -1,0 +1,14 @@
+id: character-ai
+name: Character.AI
+category: generative-ai
+summary: >
+  キャラクターと会話する AI チャット。Django の一枚岩から、いちばん伸びるチャットを Go のマイクロサービスに切り出し、
+  AlloyDB for PostgreSQL・Spanner・Memorystore for Redis Cluster で支えた例。
+timeline:
+  - year: 2024
+    month: 2
+    event: 一枚岩のデータを Cloud SQL から AlloyDB for PostgreSQL へ移し、Go のチャットのマイクロサービスを Spanner に載せた構成を公開
+    snapshot: "2024"
+  - year: 2024
+    month: 6
+    event: キャッシュを Twemproxy でシャードした Memorystore から Memorystore for Redis Cluster へ移したことを公開

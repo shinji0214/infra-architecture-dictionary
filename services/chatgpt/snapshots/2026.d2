@@ -1,0 +1,33 @@
+# chatgpt 2026 の構成図(サイト表示用)。中身は同じフォルダの 2026.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+azure: "Microsoft Azure" {
+  class: cloud
+  label.near: top-center
+  primary_g: "書き込み" {
+    class: group
+    primary: "Azure PostgreSQL flexible server primary\nすべての書き込み" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 220}
+    standby: "ホットスタンバイ HA" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 137}
+  }
+  k8s: "Kubernetes Cluster" {
+    class: group
+    ksvc: "Kubernetes Service\n共有" {class: changed}
+    pgb: "PgBouncer のポッド ×複数\nKubernetes の Deployment\nレプリカごと" {class: changed}
+  }
+  replica: "読み取りレプリカ\n複数の地域に全体で約50台" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 169}
+  cosmos: "Azure Cosmos DB など\nシャードできる書き込みの多い処理" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 220}
+}
+app: "ChatGPT のアプリ\nレート制限を各層で" {class: node}
+cache: "キャッシュ層\n製品名は記事に記載なし" {class: unknown}
+
+app -> azure.primary_g.primary: "書き込み・トランザクション内の読み取り" {class: flow}
+azure.primary_g.primary -> azure.primary_g.standby: "常に同期・障害時に昇格" {class: flow}
+azure.primary_g.primary -> azure.replica: "WAL を流す" {class: flow}
+app -> cache: "読み取りの多く" {class: flow}
+app -> azure.k8s.ksvc: "読み取り" {class: flow}
+azure.k8s.ksvc -> azure.k8s.pgb: {class: flow}
+azure.k8s.pgb -> azure.replica: {class: flow}
+cache -> azure.replica: "ミスしたキーは1つの読み手だけが取りに行く\n経路は(記事に記載なし)" {class: unknown-edge}
+app -> azure.cosmos: "シャード型に置く処理" {class: flow}

@@ -1,0 +1,44 @@
+# character-ai 2024 の構成図(サイト表示用)。中身は同じフォルダの 2024.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+gcp: "Google Cloud" {
+  class: cloud
+  label.near: top-center
+  legacy: "legacy stack Django ※図のみ" {
+    class: group
+    cs: "character server\nログイン・キャラクター作成・プロフィールなど" {class: node}
+    msgdb: "Cloud SQL shard\nメッセージ ※図のみ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 130}
+  }
+  chat: "chat stack Go のマイクロサービス" {
+    class: changed-group
+    neo: "neo ※図のみ" {class: node}
+    chatsvc: "Chat Service\ntokenizer ※図のみ" {class: node}
+    spanner: "Spanner\n1日に数 TB" {class: svc-changed; icon: ../../../site/diagram/icons/gcp/spanner.svg; width: 79}
+  }
+  alloy: "AlloyDB for PostgreSQL" {
+    class: changed-group
+    pgb: "PgBouncer ※図のみ" {class: node}
+    primary: "primary" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 61}
+    pool: "read pool\n複製の遅れ 100ms 未満" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 152}
+  }
+  redis: "Memorystore for Redis Cluster\nlook-aside キャッシュ 2024年6月時点" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 220}
+}
+model: "model server boundary cloudflare ※図の表記のみ" {
+  class: group
+  ms: "model servers" {class: node}
+}
+client: "Web とモバイル" {class: svc; icon: ../../../site/diagram/icons/generic/mobile-client.svg; width: 105}
+
+client -> gcp.legacy.cs: "non-core https ※図のみ" {class: flow}
+client -> gcp.chat.neo: "core chat https と wss ※図のみ" {class: flow}
+gcp.legacy.cs -> gcp.alloy.pgb: "読み書き ※図のみ" {class: flow}
+gcp.alloy.pgb -> gcp.alloy.primary: {class: flow}
+gcp.alloy.pgb -> gcp.alloy.pool: {class: flow}
+gcp.chat.neo -> gcp.alloy.pgb: "読み取りのみ ※図のみ" {class: flow}
+gcp.chat.neo -> gcp.chat.chatsvc: "※図のみ" {class: flow}
+gcp.chat -> gcp.chat.spanner: "(記事に記載なし)" {class: unknown-edge}
+gcp.legacy.cs -> gcp.legacy.msgdb: "(記事に記載なし)" {class: unknown-edge}
+gcp.legacy.cs -> gcp.redis: "キャッシュ" {class: flow}
+gcp.chat -> model.ms: "(記事に記載なし)" {class: unknown-edge}
