@@ -1,0 +1,10 @@
+id: genshin-impact
+name: 原神
+category: game
+summary: >
+  miHoYo のオープンワールド RPG(2020年9月に全世界で配信)。世界5つのサービス地域に同じ構成を置き、
+  1つの地域のプレイヤー全員を1つのサーバー群に集める作りを Alibaba Cloud で支えた例。
+timeline:
+  - year: 2020
+    event: 7月に最後のクローズドβ、9月28日に全世界で同時にサービス開始。5つのサービス地域に同じ構成を置く
+    snapshot: "2020"
