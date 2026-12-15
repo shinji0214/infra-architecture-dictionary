@@ -87,3 +87,4 @@
 | [スーパーマリオラン](services/super-mario-run/service.yaml) | ゲーム(任天堂 / DeNA) | 2016 | Google Cloud |
 | [ChatGPT](services/chatgpt/service.yaml) | 生成AI(OpenAI) | 2026 | Azure |
 | [GitHub Copilot](services/github-copilot/service.yaml) | 生成AI(GitHub) | 2025 | 不明 |
+| [Character.AI](services/character-ai/service.yaml) | 生成AI(Character.AI) | 2024 | Google Cloud |
