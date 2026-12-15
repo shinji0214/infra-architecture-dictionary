@@ -1,0 +1,47 @@
+# super-mario-run 2016 の構成図(サイト表示用)。中身は同じフォルダの 2016.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+gcp: "Google Cloud" {
+  class: cloud
+  label.near: top-center
+  gae: "App Engine network オートスケール" {
+    class: changed-group
+    svcs: "サービス ※図のみ" {
+      class: group
+      auth: "Authentication" {class: node}
+      vc: "Virtual Currency" {class: node}
+      push: "Push Notification" {class: node}
+      ana: "Analytics" {class: node}
+      more: "And more ..." {class: node}
+    }
+    disp: "GAE Dispatcher ※図のみ" {class: node}
+    ds: "Cloud Datastore\nMemcache の後ろ ※図のみ" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 167}
+    urlf: "URL fetch Services ※図のみ" {class: node}
+  }
+  gce: "Compute Engine network ※図のみ" {
+    class: group
+    icon: ../../../site/diagram/icons/gcp/compute-engine.svg
+    ps: "Cloud Pub/Sub" {class: node}
+    df: "Cloud Dataflow" {class: node}
+    bq: "BigQuery\n本文では計画" {class: svc; icon: ../../../site/diagram/icons/gcp/bigquery.svg; width: 90}
+  }
+}
+app: "Game App スマートフォン ※図のみ" {class: svc; icon: ../../../site/diagram/icons/generic/mobile-client.svg; width: 219}
+gsrv: "Game Server ※図のみ" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 142}
+firebase: "Firebase ※図のみ" {class: node}
+sysm: "System Management ※図のみ\n名前のないアイコン5つ" {class: node}
+
+app -> gcp.gae.disp: "※図のみ" {class: flow}
+gsrv -> gcp.gae.disp: "※図のみ" {class: flow}
+gcp.gae.disp -> gcp.gae.svcs: "※図のみ" {class: flow}
+gcp.gae.svcs -> gcp.gae.ds: "(記事に記載なし)" {class: unknown-edge}
+gcp.gae.urlf -> firebase: "※図のみ" {class: flow}
+gcp.gae.urlf -> gcp.gce.ps: "※図のみ" {class: flow}
+gcp.gae.urlf -> gcp.gce.df: "※図のみ" {class: flow}
+gcp.gce.ps -> gcp.gce.df: "※図のみ" {class: flow}
+gcp.gce.df -> gcp.gce.bq: "※図のみ" {class: flow}
+gcp.gce.ps -> gcp.gae.disp: "※図のみ" {class: flow}
+sysm -> gcp.gae: "※図のみ" {class: unknown-edge}
+sysm -> gcp.gce: "※図のみ" {class: unknown-edge}
