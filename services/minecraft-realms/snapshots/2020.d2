@@ -1,0 +1,20 @@
+# minecraft-realms 2020 の構成図(サイト表示用)。中身は同じフォルダの 2020.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+azure: "Microsoft Azure" {
+  class: cloud
+  label.near: top-center
+  svc: "Realms のサービス\nAzure Virtual Machine Scale Sets\nカスタムの Linux イメージ" {class: changed}
+  mysql: "Azure Database for MySQL" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 180}
+  blob: "Azure Blob Storage\nワールドのデータ" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 138}
+  playfab: "Azure PlayFab Multiplayer Servers\nマルチプレイのゲームサーバー" {class: svc-changed; icon: ../../../site/diagram/icons/generic/server.svg; width: 220}
+}
+client: "Minecraft のクライアント" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 173}
+
+client -> azure.svc: "メタデータと接続先" {class: flow}
+client -> azure.playfab: "マルチプレイ" {class: flow}
+azure.svc -> azure.mysql: "(記事に記載なし)" {class: unknown-edge}
+azure.svc -> azure.blob: "(記事に記載なし)" {class: unknown-edge}
+azure.svc -> azure.playfab: "(記事に記載なし)" {class: unknown-edge}

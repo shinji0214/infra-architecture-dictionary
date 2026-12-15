@@ -1,0 +1,18 @@
+# genshin-impact 2020 の構成図(サイト表示用)。中身は同じフォルダの 2020.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+ali: "Alibaba Cloud 5つのサービス地域に同じ構成" {
+  class: cloud
+  label.near: top-center
+  region: "サービス地域 1つ分 場所は記事に記載なし" {
+    class: group
+    cluster: "サーバー群 general server\n地域のプレイヤー全員が共有" {class: svc-changed; icon: ../../../site/diagram/icons/generic/client.svg; width: 182}
+    polar: "PolarDB\nバックアップは数秒" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 129}
+  }
+}
+player: "プレイヤー\nPS4・iOS・Android・PC" {class: svc; icon: ../../../site/diagram/icons/generic/mobile-client.svg; width: 156}
+
+player -> ali.region.cluster: "地域ごとに同じサーバー群へ" {class: flow}
+ali.region.cluster -> ali.region.polar: "(記事に記載なし)" {class: unknown-edge}

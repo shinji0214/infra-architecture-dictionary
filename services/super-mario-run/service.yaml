@@ -1,0 +1,10 @@
+id: super-mario-run
+name: スーパーマリオ ラン
+category: game
+summary: >
+  任天堂と DeNA のスマートフォン向けマリオ(2016年12月配信)。150か国で同時に配信するため、バックエンドを半年足らずで
+  Google App Engine に一から作り直し、停止なく立ち上げた例。
+timeline:
+  - year: 2016
+    event: 12月に150か国で同時配信。App Engine で作り直したバックエンドで、最初の4日で4,000万ダウンロード超を停止なく受けた
+    snapshot: "2016"

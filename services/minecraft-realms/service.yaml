@@ -1,0 +1,13 @@
+id: minecraft-realms
+name: Minecraft Realms
+category: game
+summary: >
+  Minecraft の公式のマルチプレイサーバーを月額で借りられるサービス。2014年は AWS 上で、フロントエンド・マネージャー・コントローラーの
+  3種類のサーバーで動いていた。2020年に、ゲームサーバーを PlayFab、データとサービスを Azure へと2段階で移した例。
+timeline:
+  - year: 2014
+    event: AWS 上で提供(EC2・EBS・RDS・S3・ELB、複数リージョン)。当時はスウェーデンのみで提供
+    snapshot: "2014"
+  - year: 2020
+    event: AWS から Azure への移行を公表(10月)。ゲームサーバーを PlayFab Multiplayer Servers へ移したあと、DB・ストレージ・計算を5か月足らずで移行
+    snapshot: "2020"

@@ -1,0 +1,19 @@
+# monster-hunter-wilds 2025 の構成図(サイト表示用)。中身は同じフォルダの 2025.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+azure: "Microsoft Azure" {
+  class: cloud
+  label.near: top-center
+  playfab: "Azure PlayFab\nつないで4人のパーティーにまとめる" {class: changed}
+}
+p1: "プレイヤー\n機種をまたいで" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 103}
+p2: "ほかのプレイヤー\n4人のパーティー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 116}
+relay: "中継 リレー\n場所は記事に記載なし" {class: unknown}
+
+p1 -> azure.playfab: "パーティー作り" {class: flow}
+p2 -> azure.playfab: "パーティー作り" {class: flow}
+p1 <-> p2: "P2P 成功率86.69%\n再試行込みで99.88%" {class: flow}
+p1 -> relay: "P2P が無理なとき\n経路は(記事に記載なし)" {class: unknown-edge}
+relay -> p2: {class: unknown-edge}
