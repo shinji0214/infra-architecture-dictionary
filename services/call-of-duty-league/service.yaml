@@ -1,0 +1,10 @@
+id: call-of-duty-league
+name: Call of Duty League
+category: game
+summary: >
+  Call of Duty のプロリーグ。試合の統計をミリ秒〜秒の遅れで集計し、実況者のダッシュボードに出す ActivStat を、
+  Google Cloud の BigQuery と Looker で作った例。ゲーム本体ではなく、eスポーツの中継向けの統計の仕組み。
+timeline:
+  - year: 2021
+    event: 2021年シーズンに ActivStat の提供を始める計画(記事は7月公開)。実データは4月までに実況者のダッシュボードに流れていた
+    snapshot: "2021"

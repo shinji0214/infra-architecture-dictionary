@@ -1,0 +1,21 @@
+# call-of-duty-league 2021 の構成図(サイト表示用)。中身は同じフォルダの 2021.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+gcp: "Google Cloud" {
+  class: cloud
+  label.near: top-center
+  pipe: "データパイプライン\n高速なネットワーク 製品名は記事に記載なし" {class: unknown}
+  bq: "BigQuery\nミリ秒単位の統計を集計" {class: svc-changed; icon: ../../../site/diagram/icons/gcp/bigquery.svg; width: 155}
+  looker: "Looker\nリアルタイムのダッシュボード" {class: changed}
+}
+src: "試合のデータ\n複数のクラウド 名前は記事に記載なし" {class: unknown}
+caster: "実況者" {class: node}
+viewer: "中継を見るファン" {class: node}
+
+src -> gcp.pipe: "データを集める" {class: flow}
+gcp.pipe -> gcp.bq: "(記事に記載なし)" {class: unknown-edge}
+gcp.bq -> gcp.looker: "統計" {class: flow}
+gcp.looker -> caster: "数字と可視化" {class: flow}
+caster -> viewer: "試合に合わせて話す" {class: flow}
