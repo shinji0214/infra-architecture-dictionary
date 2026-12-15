@@ -83,3 +83,4 @@
 | [原神(Genshin Impact)](services/genshin-impact/service.yaml) | ゲーム(miHoYo) | 2020 | Alibaba Cloud |
 | [モンスターハンターワイルズ](services/monster-hunter-wilds/service.yaml) | ゲーム(カプコン) | 2025 | Azure |
 | [Call of Duty League](services/call-of-duty-league/service.yaml) | ゲーム(Activision Blizzard) | 2021 | Google Cloud |
+| [Minecraft Realms](services/minecraft-realms/service.yaml) | ゲーム(Mojang / Microsoft) | 2014 / 2020 | AWS → Azure |

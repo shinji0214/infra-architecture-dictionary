@@ -1,0 +1,29 @@
+# minecraft-realms 2014 の構成図(サイト表示用)。中身は同じフォルダの 2014.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド 複数リージョン" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  region: "Realm Region ※図のみ" {
+    class: group
+    elb: "Elastic Load Balancing\nリクエストを振り分ける" {class: svc; icon: ../../../site/diagram/icons/aws/elb.svg; width: 166}
+    fe: "フロントエンド Amazon EC2 ×2 ※台数は図のみ\nクライアントとのやりとり・Web ページ" {class: svc-changed; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 220}
+    mgr: "マネージャー Amazon EC2\nデータと統計を集める" {class: svc-changed; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 167}
+    ctl: "コントローラー Amazon EC2 ×需要に応じて\nMinecraft のゲームサーバー" {class: svc-changed; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 220}
+    rds: "Amazon RDS Multi-AZ ※図の表記" {class: svc; icon: ../../../site/diagram/icons/aws/rds.svg; width: 211}
+    s3: "Amazon S3\nワールドとゲームの状態\nバージョニングで巻き戻し" {class: svc; icon: ../../../site/diagram/icons/aws/s3.svg; width: 168}
+  }
+  ebs: "Amazon EBS\nファイル" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 82}
+}
+client: "Minecraft のクライアント" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 173}
+
+client -> aws.region.elb: "※図のみ" {class: flow}
+aws.region.elb -> aws.region.fe: "※図のみ" {class: flow}
+aws.region.fe -- aws.region.rds: "※図のみ 矢印なし" {class: flow}
+aws.region.fe -> aws.region.mgr: "※図のみ" {class: flow}
+aws.region.mgr -> aws.region.ctl: "起動・停止" {class: flow}
+client -> aws.region.ctl: "※図のみ" {class: flow}
+aws.region.ctl -> aws.region.s3: "※図のみ" {class: flow}
