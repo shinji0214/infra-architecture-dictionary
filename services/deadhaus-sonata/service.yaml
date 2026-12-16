@@ -1,6 +1,7 @@
 id: deadhaus-sonata
 name: Deadhaus Sonata
 category: game
+genres: [game, action, rpg]
 summary: >
   Apocalypse Studios のアクション RPG(Amazon Lumberyard で開発)。2020年にオフィスを閉じ、Git サーバーと自動ビルドを AWS に移して、
   1回6〜7時間かかったビルドを20分・1回2ドルにした例。記事は開発・ビルドの基盤の話で、プレイヤー向けのマルチプレイは作成中。

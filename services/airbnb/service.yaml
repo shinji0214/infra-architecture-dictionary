@@ -1,6 +1,7 @@
 id: airbnb
 name: Airbnb
 category: travel
+genres: [travel]
 website: https://www.airbnb.com
 engineering_blog: https://medium.com/airbnb-engineering
 summary: >

@@ -1,0 +1,230 @@
+# 製品・サービス・OSS の辞書(横断検索の「使用サービス」軸)。
+# スナップショットの technologies[].products から id で参照する。表記ゆれ(Memcache / memcached など)はここで1つにまとめる。
+# provider: 提供元の区分。components: その製品の部品の種類(components.yaml の id)。
+providers:
+  aws: Amazon Web Services
+  gcp: Google Cloud
+  azure: Microsoft Azure
+  alibaba-cloud: Alibaba Cloud
+  oss: オープンソース
+  vendor: 製品・SaaS(上記以外の企業)
+  in-house: 自社製(各サービスの会社が作ったもの)
+products:
+  # --- Amazon Web Services
+  amazon-api-gateway: { name: Amazon API Gateway, provider: aws, components: [api-gateway] }
+  amazon-athena: { name: Amazon Athena, provider: aws, components: [data-warehouse] }
+  amazon-aurora: { name: Amazon Aurora, provider: aws, components: [relational-db] }
+  amazon-cloudfront: { name: Amazon CloudFront, provider: aws, components: [cdn] }
+  amazon-cloudwatch: { name: Amazon CloudWatch, provider: aws, components: [monitoring] }
+  amazon-data-firehose: { name: Amazon Data Firehose, provider: aws, components: [data-pipeline] }
+  amazon-dynamodb: { name: Amazon DynamoDB, provider: aws, components: [key-value-store] }
+  amazon-ebs: { name: Amazon EBS, provider: aws, components: [block-storage] }
+  amazon-ec2: { name: Amazon EC2, provider: aws, components: [vm] }
+  amazon-ecr: { name: Amazon ECR, provider: aws, components: [container-registry] }
+  amazon-ecs: { name: Amazon ECS, provider: aws, components: [container-orchestration] }
+  amazon-elasticache: { name: Amazon ElastiCache, provider: aws, components: [cache] }
+  amazon-gamelift-flexmatch: { name: Amazon GameLift FlexMatch, provider: aws, components: [matchmaking] }
+  amazon-gamelift: { name: Amazon GameLift(Servers), provider: aws, components: [game-server-hosting] }
+  amazon-kinesis-data-streams: { name: Amazon Kinesis Data Streams, provider: aws, components: [event-streaming] }
+  amazon-lumberyard: { name: Amazon Lumberyard, provider: aws, components: [game-engine] }
+  amazon-opensearch-service: { name: Amazon OpenSearch Service, provider: aws, components: [search-engine] }
+  amazon-rds: { name: Amazon RDS, provider: aws, components: [relational-db] }
+  amazon-redshift: { name: Amazon Redshift, provider: aws, components: [data-warehouse] }
+  amazon-route53: { name: Amazon Route 53, provider: aws, components: [dns] }
+  amazon-s3: { name: Amazon S3, provider: aws, components: [object-storage] }
+  amazon-sns: { name: Amazon SNS, provider: aws, components: [message-queue] }
+  amazon-sqs: { name: Amazon SQS, provider: aws, components: [message-queue] }
+  amazon-vpc: { name: Amazon VPC, provider: aws, components: [virtual-network] }
+  aws-cdk: { name: AWS CDK, provider: aws, components: [iac] }
+  aws-cloudformation: { name: AWS CloudFormation, provider: aws, components: [iac] }
+  aws-codebuild: { name: AWS CodeBuild, provider: aws, components: [ci-cd] }
+  aws-codedeploy: { name: AWS CodeDeploy, provider: aws, components: [ci-cd] }
+  aws-codepipeline: { name: AWS CodePipeline, provider: aws, components: [ci-cd] }
+  aws-elastic-beanstalk: { name: AWS Elastic Beanstalk, provider: aws, components: [paas] }
+  aws-fargate: { name: AWS Fargate, provider: aws, components: [container] }
+  aws-game-backend-framework: { name: AWS Game Backend Framework, provider: aws, components: [game-backend] }
+  aws-lambda: { name: AWS Lambda, provider: aws, components: [serverless-function] }
+  aws-secrets-manager: { name: AWS Secrets Manager, provider: aws, components: [secrets-management] }
+  aws-step-functions: { name: AWS Step Functions, provider: aws, components: [workflow] }
+  elastic-load-balancing: { name: Elastic Load Balancing(ELB/ALB), provider: aws, components: [load-balancer] }
+  aws-game-server-wrapper: { name: Game Server Wrapper(GameLift), provider: aws, components: [game-server-hosting] }
+  # --- Google Cloud
+  alloydb: { name: AlloyDB for PostgreSQL, provider: gcp, components: [relational-db] }
+  anthos-service-mesh: { name: Anthos Service Mesh, provider: gcp, components: [service-mesh] }
+  google-app-engine: { name: App Engine, provider: gcp, components: [paas] }
+  bigquery: { name: BigQuery, provider: gcp, components: [data-warehouse] }
+  cloud-armor: { name: Cloud Armor, provider: gcp, components: [security-edge] }
+  cloud-bigtable: { name: Cloud Bigtable, provider: gcp, components: [wide-column-db] }
+  cloud-build: { name: Cloud Build, provider: gcp, components: [ci-cd] }
+  cloud-cdn: { name: Cloud CDN, provider: gcp, components: [cdn] }
+  cloud-datastore: { name: Cloud Datastore(Firestore in Datastore mode), provider: gcp, components: [document-db] }
+  cloud-functions: { name: Cloud Functions, provider: gcp, components: [serverless-function] }
+  cloud-load-balancing: { name: Cloud Load Balancing, provider: gcp, components: [load-balancer] }
+  cloud-logging: { name: Cloud Logging, provider: gcp, components: [logging] }
+  cloud-monitoring: { name: Cloud Monitoring, provider: gcp, components: [monitoring] }
+  cloud-sql: { name: Cloud SQL, provider: gcp, components: [relational-db] }
+  cloud-storage: { name: Cloud Storage, provider: gcp, components: [object-storage] }
+  cloud-trace: { name: Cloud Trace, provider: gcp, components: [tracing] }
+  compute-engine: { name: Compute Engine, provider: gcp, components: [vm] }
+  container-registry: { name: Container Registry, provider: gcp, components: [container-registry] }
+  cloud-dataflow: { name: Dataflow, provider: gcp, components: [data-pipeline] }
+  firebase: { name: Firebase, provider: gcp, components: [game-backend] }
+  gke: { name: Google Kubernetes Engine(GKE), provider: gcp, components: [container-orchestration] }
+  looker: { name: Looker, provider: gcp, components: [analytics-bi] }
+  memorystore: { name: Memorystore(Redis), provider: gcp, components: [cache] }
+  cloud-pubsub: { name: Pub/Sub, provider: gcp, components: [message-queue] }
+  cloud-spanner: { name: Spanner, provider: gcp, components: [distributed-sql] }
+  # --- Microsoft Azure
+  azcopy: { name: AzCopy, provider: azure, components: [migration-tool] }
+  azure-blob-storage: { name: Azure Blob Storage, provider: azure, components: [object-storage] }
+  azure-cloud-services-worker-role: { name: Azure Cloud Services(Worker Role), provider: azure, components: [paas] }
+  azure-cosmos-db: { name: Azure Cosmos DB, provider: azure, components: [document-db] }
+  azure-database-for-mysql: { name: Azure Database for MySQL, provider: azure, components: [relational-db] }
+  azure-database-for-postgresql: { name: Azure Database for PostgreSQL, provider: azure, components: [relational-db] }
+  azure-database-migration-service: { name: Azure Database Migration Service, provider: azure, components: [migration-tool] }
+  azure-ddos-protection: { name: Azure DDoS Protection, provider: azure, components: [security-edge] }
+  azure-devops: { name: Azure DevOps, provider: azure, components: [ci-cd] }
+  azure-event-hubs: { name: Azure Event Hubs, provider: azure, components: [event-streaming] }
+  aks: { name: Azure Kubernetes Service(AKS), provider: azure, components: [container-orchestration] }
+  azure-monitor: { name: Azure Monitor, provider: azure, components: [monitoring] }
+  azure-playfab: { name: Azure PlayFab, provider: azure, components: [game-backend, matchmaking] }
+  azure-playfab-multiplayer-servers: { name: Azure PlayFab Multiplayer Servers, provider: azure, components: [game-server-hosting] }
+  azure-service-bus: { name: Azure Service Bus, provider: azure, components: [message-queue] }
+  azure-table-storage: { name: Azure Table Storage, provider: azure, components: [key-value-store] }
+  azure-vmss: { name: Azure Virtual Machine Scale Sets, provider: azure, components: [vm] }
+  # --- Alibaba Cloud
+  alibaba-ai-hot-migration: { name: AI hot migration, provider: alibaba-cloud, components: [vm-live-migration] }
+  polardb: { name: PolarDB, provider: alibaba-cloud, components: [relational-db] }
+  # --- オープンソース
+  agones: { name: Agones, provider: oss, components: [game-server-hosting] }
+  apache-cassandra: { name: Apache Cassandra, provider: oss, components: [wide-column-db] }
+  apache-kafka: { name: Apache Kafka, provider: oss, components: [event-streaming] }
+  apache-mesos: { name: Apache Mesos, provider: oss, components: [container-orchestration] }
+  apache-solr: { name: Apache Solr, provider: oss, components: [search-engine] }
+  apache-thrift: { name: Apache Thrift, provider: oss, components: [rpc] }
+  apache-zookeeper: { name: Apache ZooKeeper, provider: oss, components: [coordination] }
+  lang-c-cpp: { name: C / C++ / Cython, provider: oss, components: [language] }
+  calico: { name: Calico, provider: oss, components: [container-network] }
+  celery: { name: Celery, provider: oss, components: [message-queue] }
+  chef: { name: Chef, provider: oss, components: [config-management] }
+  cluster-autoscaler: { name: Cluster Autoscaler, provider: oss, components: [autoscaling] }
+  consul: { name: Consul, provider: oss, components: [coordination] }
+  coturn: { name: coturn(STUN/TURN), provider: oss, components: [relay-server] }
+  dapper: { name: Dapper, provider: oss, components: [orm] }
+  django: { name: Django, provider: oss, components: [web-framework] }
+  docker: { name: Docker, provider: oss, components: [container] }
+  drbd: { name: DRBD, provider: oss, components: [replicated-storage] }
+  dropwizard: { name: Dropwizard, provider: oss, components: [web-framework] }
+  elasticsearch: { name: Elasticsearch, provider: oss, components: [search-engine] }
+  envoy: { name: Envoy, provider: oss, components: [load-balancer] }
+  fluentd: { name: Fluentd, provider: oss, components: [logging] }
+  gearman: { name: Gearman, provider: oss, components: [message-queue] }
+  git: { name: Git, provider: oss, components: [version-control] }
+  lang-go: { name: Go, provider: oss, components: [language] }
+  grafana: { name: Grafana, provider: oss, components: [monitoring] }
+  grpc: { name: gRPC, provider: oss, components: [rpc] }
+  lang-hack: { name: Hack / HHVM, provider: oss, components: [language] }
+  haproxy: { name: HAProxy, provider: oss, components: [load-balancer] }
+  lang-java: { name: Java, provider: oss, components: [language] }
+  jenkins: { name: Jenkins, provider: oss, components: [ci-cd] }
+  kibana: { name: Kibana, provider: oss, components: [logging] }
+  kops: { name: kops, provider: oss, components: [iac] }
+  kubernetes: { name: Kubernetes, provider: oss, components: [container-orchestration] }
+  locust: { name: Locust, provider: oss, components: [load-testing] }
+  lang-lua: { name: Lua, provider: oss, components: [language] }
+  lxc: { name: LXC, provider: oss, components: [container] }
+  membase: { name: Membase, provider: oss, components: [key-value-store] }
+  memcached: { name: Memcached, provider: oss, components: [cache] }
+  mongodb: { name: MongoDB, provider: oss, components: [document-db] }
+  munin: { name: Munin, provider: oss, components: [monitoring] }
+  mysql: { name: MySQL, provider: oss, components: [relational-db] }
+  nginx: { name: NGINX, provider: oss, components: [reverse-proxy, load-balancer] }
+  lang-nodejs: { name: Node.js, provider: oss, components: [language] }
+  numactl: { name: numactl, provider: oss, components: [os-tuning] }
+  opencontrail: { name: OpenContrail, provider: oss, components: [sdn] }
+  openresty: { name: OpenResty, provider: oss, components: [reverse-proxy] }
+  opentracing: { name: OpenTracing, provider: oss, components: [tracing] }
+  orchestrator: { name: orchestrator, provider: oss, components: [db-failover] }
+  orleans: { name: Orleans, provider: oss, components: [actor-runtime] }
+  pgbouncer: { name: PgBouncer, provider: oss, components: [db-proxy] }
+  pgq: { name: PgQ, provider: oss, components: [message-queue] }
+  lang-php: { name: PHP, provider: oss, components: [language] }
+  postgresql: { name: PostgreSQL, provider: oss, components: [relational-db] }
+  proxysql: { name: ProxySQL, provider: oss, components: [db-proxy] }
+  lang-python: { name: Python, provider: oss, components: [language] }
+  rabbitmq: { name: RabbitMQ, provider: oss, components: [message-queue] }
+  react: { name: React / Redux, provider: oss, components: [frontend-framework] }
+  redis: { name: Redis, provider: oss, components: [cache, key-value-store] }
+  resilience4j: { name: Resilience4j, provider: oss, components: [fault-tolerance] }
+  riak: { name: Riak, provider: oss, components: [key-value-store] }
+  lang-ruby: { name: Ruby, provider: oss, components: [language] }
+  ruby-on-rails: { name: Ruby on Rails, provider: oss, components: [web-framework] }
+  lang-rust: { name: Rust, provider: oss, components: [language] }
+  lang-scala: { name: Scala, provider: oss, components: [language] }
+  scylladb: { name: ScyllaDB, provider: oss, components: [wide-column-db] }
+  telegraf: { name: Telegraf, provider: oss, components: [monitoring] }
+  lang-typescript: { name: TypeScript, provider: oss, components: [language] }
+  unicorn: { name: Unicorn, provider: oss, components: [app-server] }
+  vitess: { name: Vitess, provider: oss, components: [db-proxy, sharding] }
+  websocket: { name: WebSocket, provider: oss, components: [realtime-protocol] }
+  xmpp: { name: XMPP, provider: oss, components: [realtime-protocol] }
+  # --- 製品・SaaS(上記以外の企業)
+  akamai: { name: Akamai, provider: vendor, components: [cdn] }
+  artifactory: { name: Artifactory, provider: vendor, components: [artifact-repository] }
+  aspnet: { name: ASP.NET MVC / .NET, provider: vendor, components: [web-framework] }
+  cisco-network: { name: Cisco のネットワーク機器, provider: vendor, components: [network-hardware] }
+  cloudflare: { name: Cloudflare, provider: vendor, components: [cdn, security-edge] }
+  cloudsmith: { name: Cloudsmith, provider: vendor, components: [artifact-repository] }
+  datadog: { name: Datadog, provider: vendor, components: [monitoring, tracing] }
+  edgecast: { name: EdgeCast, provider: vendor, components: [cdn] }
+  epic-online-services: { name: Epic Online Services, provider: vendor, components: [game-backend] }
+  fortinet-firewall: { name: Fortinet のファイアウォール, provider: vendor, components: [network-hardware] }
+  github-platform: { name: GitHub, provider: vendor, components: [version-control] }
+  github-actions: { name: GitHub Actions, provider: vendor, components: [ci-cd] }
+  gitlab: { name: GitLab, provider: vendor, components: [ci-cd, version-control] }
+  ibm-flashsystem: { name: IBM FlashSystem, provider: vendor, components: [storage-appliance] }
+  ibm-svc: { name: IBM SAN Volume Controller(SVC), provider: vendor, components: [storage-appliance] }
+  iis: { name: IIS, provider: vendor, components: [app-server] }
+  intel-xeon: { name: Intel Xeon, provider: vendor, components: [bare-metal] }
+  lenovo-x880: { name: Lenovo x880, provider: vendor, components: [bare-metal] }
+  level3-cdn: { name: Level 3(CDN), provider: vendor, components: [cdn] }
+  lightstep: { name: Lightstep, provider: vendor, components: [tracing] }
+  octopus-deploy: { name: Octopus Deploy, provider: vendor, components: [ci-cd] }
+  openai-llm: { name: OpenAI のモデル, provider: vendor, components: [llm] }
+  pagerduty: { name: PagerDuty, provider: vendor, components: [alerting] }
+  pingdom: { name: Pingdom, provider: vendor, components: [monitoring] }
+  pragma: { name: Pragma, provider: vendor, components: [game-backend, matchmaking] }
+  rackspace: { name: Rackspace, provider: vendor, components: [cloud-platform] }
+  sentry: { name: Sentry, provider: vendor, components: [error-tracking] }
+  snowflake: { name: Snowflake, provider: vendor, components: [data-warehouse] }
+  sql-server: { name: SQL Server, provider: vendor, components: [relational-db] }
+  ibm-storwize-v5000: { name: Storwize V5000, provider: vendor, components: [storage-appliance] }
+  terraform: { name: Terraform, provider: vendor, components: [iac] }
+  texas-memory-systems-ramsan: { name: Texas Memory Systems RamSan, provider: vendor, components: [storage-appliance] }
+  # --- 自社製(各サービスの会社が作ったもの)
+  riot-admiral: { name: Admiral(Riot Games), provider: in-house, components: [container-orchestration] }
+  riot-analytics-platform: { name: Analytics Platform(Riot Games), provider: in-house, components: [data-warehouse] }
+  chaos-agents-server: { name: Chaos Agents Server Application, provider: in-house, components: [game-server] }
+  chaos-cloud-engine: { name: Chaos Cloud Engine, provider: in-house, components: [game-engine, game-server] }
+  figma-dbproxy: { name: DBProxy(Figma), provider: in-house, components: [db-proxy, sharding] }
+  github-dgit: { name: DGit / Spokes(GitHub), provider: in-house, components: [replicated-storage] }
+  uber-doma: { name: DOMA(Uber), provider: in-house, components: [architecture-method] }
+  dropbox-edgestore: { name: Edgestore(Dropbox), provider: in-house, components: [metadata-store] }
+  slack-flannel: { name: Flannel(Slack), provider: in-house, components: [edge-cache] }
+  nintendo-gamesync: { name: Gamesync(任天堂), provider: in-house, components: [game-session] }
+  github-copilot-proxy: { name: GitHub Copilot プロキシ, provider: in-house, components: [api-gateway] }
+  github-copilot-extension: { name: GitHub Copilot 拡張, provider: in-house, components: [ide-extension] }
+  github-glb: { name: GLB(GitHub), provider: in-house, components: [load-balancer] }
+  figma-livegraph: { name: LiveGraph(Figma), provider: in-house, components: [realtime-data] }
+  maelstrom-client: { name: Maelstrom Client, provider: in-house, components: [game-client] }
+  dropbox-magic-pocket: { name: Magic Pocket(Dropbox), provider: in-house, components: [block-storage] }
+  instagram-neti: { name: Neti(Instagram), provider: in-house, components: [firewall-management] }
+  airbnb-onetouch: { name: OneTouch(Airbnb), provider: in-house, components: [config-management] }
+  netflix-open-connect: { name: Open Connect(Netflix), provider: in-house, components: [cdn] }
+  dropbox-panda: { name: Panda(Dropbox), provider: in-house, components: [key-value-store, sharding] }
+  ea-portal: { name: Portal(Apex Legends), provider: in-house, components: [traffic-routing] }
+  slack-rotor: { name: Rotor(Slack), provider: in-house, components: [service-mesh] }
+  uber-schemaless: { name: Schemaless(Uber), provider: in-house, components: [key-value-store] }
+  riot-shootergameserver: { name: ShooterGameServer(VALORANT), provider: in-house, components: [game-server] }
+  netflix-simian-army: { name: Simian Army(Netflix), provider: in-house, components: [chaos-engineering] }
+  ccp-time-dilation: { name: Time Dilation(EVE Online), provider: in-house, components: [game-load-control] }

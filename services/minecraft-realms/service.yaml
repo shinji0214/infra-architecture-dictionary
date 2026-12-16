@@ -1,6 +1,7 @@
 id: minecraft-realms
 name: Minecraft Realms
 category: game
+genres: [game, sandbox]
 summary: >
   Minecraft の公式のマルチプレイサーバーを月額で借りられるサービス。2014年は AWS 上で、フロントエンド・マネージャー・コントローラーの
   3種類のサーバーで動いていた。2020年に、ゲームサーバーを PlayFab、データとサービスを Azure へと2段階で移した例。

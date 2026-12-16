@@ -1,6 +1,8 @@
 id: ghostbusters-rise-of-the-ghost-lord
 name: "Ghostbusters: Rise of the Ghost Lord"
 category: game
+genres: [game, coop]
+platforms: [vr]
 summary: >
   nDreams の VR 協力プレイゲーム。ゲームサーバーを Amazon GameLift、ログインやマッチメイキングの要求を API Gateway と Lambda で作り、
   発売前に AWS Fargate 上で数千のヘッドレスのゲームクライアントを動かして負荷試験をした例。

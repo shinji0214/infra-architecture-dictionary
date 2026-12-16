@@ -1,6 +1,7 @@
 id: netflix
 name: Netflix
 category: video-streaming
+genres: [video-streaming]
 website: https://www.netflix.com
 engineering_blog: https://netflixtechblog.com
 summary: >

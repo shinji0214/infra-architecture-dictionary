@@ -1,6 +1,7 @@
 id: slack
 name: Slack
 category: chat
+genres: [chat]
 website: https://slack.com
 engineering_blog: https://slack.engineering
 summary: >

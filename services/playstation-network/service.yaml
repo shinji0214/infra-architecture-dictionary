@@ -1,6 +1,8 @@
 id: playstation-network
 name: PlayStation Network
 category: game
+genres: [game, game-platform]
+platforms: [console]
 summary: >
   PlayStation のゲームのオンライン機能(マッチメイキング、フレンド、ボイスチャット、ランキング、ストアなど)を提供する
   ソニー・インタラクティブエンタテインメントのネットワークサービス。PS5 の発売(2020年)に向けて、AWS 上で約40のサービスをイベント駆動でつなぐ構成にした例。

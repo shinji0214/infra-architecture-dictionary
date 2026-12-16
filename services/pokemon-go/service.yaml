@@ -1,6 +1,8 @@
 id: pokemon-go
 name: Pokémon GO
 category: game
+genres: [game, location-based]
+platforms: [mobile]
 summary: >
   Niantic の位置情報ゲーム(2016年配信)。配信直後に想定の50倍のアクセスを GKE と Cloud Datastore で受け止め、
   その後 DB を Cloud Spanner に移して、世界中のプレイヤーが1つの世界を共有する構成にした例。

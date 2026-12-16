@@ -1,0 +1,108 @@
+# 部品の種類(横断検索の「部品」軸)。products.yaml と technologies[].components から参照する。
+# group は表示のまとまり。
+groups:
+  compute: 実行環境
+  network: ネットワーク
+  data: データベース・データ
+  messaging: キュー・ストリーム
+  storage: ストレージ
+  operations: 運用・開発
+  game: ゲーム
+  app: アプリ
+components:
+  # --- 実行環境
+  vm: { name: 仮想マシン, group: compute }
+  bare-metal: { name: 物理サーバー, group: compute }
+  container: { name: コンテナ, group: compute }
+  container-orchestration: { name: コンテナオーケストレーション, group: compute }
+  container-registry: { name: コンテナレジストリ, group: compute }
+  serverless-function: { name: サーバーレス関数, group: compute }
+  paas: { name: PaaS, group: compute }
+  autoscaling: { name: オートスケール, group: compute }
+  actor-runtime: { name: 仮想アクターの実行環境, group: compute }
+  app-server: { name: アプリケーションサーバー, group: compute }
+  microservice: { name: マイクロサービス, group: compute }
+  data-center: { name: 自社データセンター, group: compute }
+  cloud-platform: { name: クラウド基盤(全体), group: compute }
+  vm-live-migration: { name: 仮想マシンのライブマイグレーション, group: compute }
+  os-tuning: { name: OS・CPU のチューニング, group: compute }
+  # --- ネットワーク
+  load-balancer: { name: ロードバランサー, group: network }
+  reverse-proxy: { name: リバースプロキシ, group: network }
+  cdn: { name: CDN, group: network }
+  edge-cache: { name: エッジキャッシュ, group: network }
+  api-gateway: { name: API ゲートウェイ, group: network }
+  service-mesh: { name: サービスメッシュ, group: network }
+  dns: { name: DNS, group: network }
+  rpc: { name: RPC フレームワーク, group: network }
+  realtime-protocol: { name: リアルタイム通信(WebSocket など), group: network }
+  relay-server: { name: 中継サーバー(TURN など), group: network }
+  security-edge: { name: DDoS 対策・WAF, group: network }
+  virtual-network: { name: 仮想ネットワーク, group: network }
+  container-network: { name: コンテナネットワーク, group: network }
+  sdn: { name: SDN, group: network }
+  network-hardware: { name: ネットワーク機器, group: network }
+  anycast-routing: { name: エニーキャスト・経路制御, group: network }
+  traffic-routing: { name: トラフィックの振り分け層, group: network }
+  firewall-management: { name: ファイアウォール管理, group: network }
+  # --- データベース・データ
+  relational-db: { name: リレーショナルDB, group: data }
+  distributed-sql: { name: 分散SQL(NewSQL), group: data }
+  document-db: { name: ドキュメントDB, group: data }
+  wide-column-db: { name: ワイドカラムDB, group: data }
+  key-value-store: { name: キーバリューストア, group: data }
+  nosql-db: { name: NoSQL(種類不明), group: data }
+  database: { name: データベース(種類不明), group: data }
+  metadata-store: { name: メタデータストア, group: data }
+  cache: { name: キャッシュ, group: data }
+  db-proxy: { name: DB プロキシ・接続プール, group: data }
+  sharding: { name: シャーディング層, group: data }
+  db-failover: { name: DB フェイルオーバー, group: data }
+  search-engine: { name: 検索エンジン, group: data }
+  data-warehouse: { name: データウェアハウス・分析DB, group: data }
+  realtime-data: { name: リアルタイムデータ取得層, group: data }
+  orm: { name: ORM, group: data }
+  # --- キュー・ストリーム
+  message-queue: { name: メッセージキュー・Pub/Sub, group: messaging }
+  event-streaming: { name: イベントストリーミング, group: messaging }
+  data-pipeline: { name: データパイプライン, group: messaging }
+  workflow: { name: ワークフロー, group: messaging }
+  # --- ストレージ
+  object-storage: { name: オブジェクトストレージ, group: storage }
+  block-storage: { name: ブロックストレージ, group: storage }
+  replicated-storage: { name: 複製ストレージ, group: storage }
+  storage-appliance: { name: ストレージ装置, group: storage }
+  artifact-repository: { name: 成果物リポジトリ, group: storage }
+  # --- 運用・開発
+  monitoring: { name: 監視・メトリクス, group: operations }
+  logging: { name: ログ, group: operations }
+  tracing: { name: 分散トレーシング, group: operations }
+  alerting: { name: アラート, group: operations }
+  error-tracking: { name: エラー追跡, group: operations }
+  analytics-bi: { name: BI・ダッシュボード, group: operations }
+  ci-cd: { name: CI/CD, group: operations }
+  iac: { name: IaC, group: operations }
+  config-management: { name: 構成管理, group: operations }
+  version-control: { name: バージョン管理, group: operations }
+  coordination: { name: サービスディスカバリ・分散協調, group: operations }
+  secrets-management: { name: シークレット管理, group: operations }
+  load-testing: { name: 負荷試験, group: operations }
+  chaos-engineering: { name: カオスエンジニアリング, group: operations }
+  fault-tolerance: { name: サーキットブレーカー等, group: operations }
+  migration-tool: { name: 移行ツール, group: operations }
+  # --- ゲーム
+  game-server: { name: ゲームサーバー, group: game }
+  game-server-hosting: { name: ゲームサーバーのホスティング, group: game }
+  matchmaking: { name: マッチメイキング, group: game }
+  game-backend: { name: ゲーム向けバックエンド(BaaS), group: game }
+  game-session: { name: セッション管理, group: game }
+  game-engine: { name: ゲームエンジン, group: game }
+  game-client: { name: ゲームクライアント, group: game }
+  game-load-control: { name: 負荷時のゲーム制御, group: game }
+  # --- アプリ
+  language: { name: プログラミング言語, group: app }
+  web-framework: { name: Web フレームワーク, group: app }
+  frontend-framework: { name: フロントエンドのフレームワーク, group: app }
+  llm: { name: 大規模言語モデル, group: app }
+  ide-extension: { name: エディタ拡張, group: app }
+  architecture-method: { name: 設計手法, group: app }

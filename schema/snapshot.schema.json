@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "snapshot frontmatter",
   "type": "object",
-  "required": ["service", "as_of", "title", "summary", "sources", "technologies", "cloud_providers", "confidence"],
+  "required": ["service", "as_of", "title", "summary", "sources", "technologies", "cloud_providers", "patterns", "confidence"],
   "properties": {
     "service": { "type": "string", "pattern": "^[a-z0-9-]+$" },
     "as_of": { "type": "string", "pattern": "^[0-9]{4}(-[0-9]{2})?$", "description": "構成がその状態だった年(または年-月)" },
@@ -18,13 +18,26 @@
       "items": {
         "type": "object",
         "required": ["name", "category"],
+        "anyOf": [{ "required": ["products"] }, { "required": ["components"] }],
         "properties": {
           "name": { "type": "string" },
           "category": {
             "type": "string",
             "enum": ["cloud", "compute", "network", "cdn", "database", "cache", "queue", "storage", "language", "monitoring", "other"]
           },
-          "role": { "type": "string" }
+          "role": { "type": "string" },
+          "products": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+            "description": "使っている製品・サービス・OSS(taxonomy/products.yaml の id)。1行に複数の製品を書いたときは全部並べる"
+          },
+          "components": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+            "description": "製品名が書かれていない部品の種類(taxonomy/components.yaml の id)。products がある行では省く"
+          }
         }
       }
     },
@@ -69,6 +82,12 @@
         "summary": { "type": "string" },
         "tools": { "type": "array", "items": { "type": "string" }, "description": "出典に名前が出てくるツール・サービス" }
       }
+    },
+    "patterns": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+      "description": "当てはまる定番パターン(taxonomy/patterns.yaml の id)。出典に書かれた構成から判断し、なければ空配列"
     },
     "confidence": { "enum": ["high", "medium", "low"] }
   }

@@ -13,8 +13,10 @@ services/<service-id>/          # service-id は小文字英数字とハイフ�
   service.yaml                  # 基本情報と年表(schema/service.schema.json)
   snapshots/<as_of>.md          # その時点の構成(フロントマターは schema/snapshot.schema.json)
 schema/                         # JSON Schema
+taxonomy/                       # 検索用の語彙(製品・部品・ジャンル・定番パターン)
 docs/CONTRIBUTING.md            # 書き方のルール
 site/build.py                   # 簡易サイトの生成(dist/ に出力。手順は docs/site-infra.md)
+site/search_index.py            # 検索用タグの検査、docs/patterns.md と検索用 JSON の生成
 terraform/                      # サイトの S3 + CloudFront(バージョンは完全一致で固定。勝手に上げない)
 ```
 
@@ -31,10 +33,11 @@ terraform/                      # サイトの S3 + CloudFront(バージョン�
 
 ## スナップショットの書き方
 
-- フロントマター: `service`, `as_of`, `title`, `summary`, `scale`(任意), `technologies`, `changes`, `sources`, `cloud_providers`, `ci_cd`, `confidence`。
+- フロントマター: `service`, `as_of`, `title`, `summary`, `scale`(任意), `technologies`, `changes`, `sources`, `cloud_providers`, `ci_cd`, `patterns`, `confidence`。
 - 本文: 「構成のポイント」→「構成図」(Mermaid、基本は `flowchart LR`)→ 前のスナップショットとの比較表(2つ目以降)→「初学者向けメモ」。
 - `cloud_providers` には、その時点でアプリやデータを主に動かしている基盤を付ける(値と判定基準は docs/CONTRIBUTING.md の「クラウドタグ」)。出典に書かれていなければ推測せず `[unknown]`。
 - `ci_cd` には、出典に書かれた CI/CD・デプロイの仕組み(ビルド・テスト・デプロイ方法・IaC など)を書く。書かれていなければ `summary: 不明`(docs/CONTRIBUTING.md の「CI/CD・デプロイ」)。
+- 検索用のタグを付ける(docs/CONTRIBUTING.md の「検索用のタグ」): `technologies` の各行に `products`(taxonomy/products.yaml の id。製品名がなければ `components`)、スナップショットに `patterns`(taxonomy/patterns.yaml の id、なければ `[]`)、新しいサービスの `service.yaml` に `genres`(と分かれば `platforms`)。辞書にない製品は taxonomy/products.yaml に足す。
 - その年に変わった要素には `:::changed`(または `class ... changed`)で色を付ける。
 - 新しいスナップショットを足したら、`service.yaml` の `timeline` にも対応する項目(`snapshot: "<as_of>"`)を足す。
 
@@ -54,6 +57,12 @@ for f in glob.glob("services/*/snapshots/*.md"):
     jsonschema.validate(json.loads(json.dumps(yaml.safe_load(fm), default=str)), ss)
 print("ok")
 PY
+```
+
+検索用のタグは次で検査し、定番パターンの一覧(docs/patterns.md)を作り直します(要 `pyyaml`)。
+
+```sh
+python3 site/search_index.py --write-docs
 ```
 
 Mermaid 図は GitHub のプレビューか https://mermaid.live で表示できることを確認します。

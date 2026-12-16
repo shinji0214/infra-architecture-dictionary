@@ -1,6 +1,7 @@
 id: shopify
 name: Shopify
 category: ec
+genres: [ec]
 website: https://www.shopify.com
 engineering_blog: https://shopify.engineering
 summary: >

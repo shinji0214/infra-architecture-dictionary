@@ -1,0 +1,40 @@
+# サービスのジャンル(横断検索の「ジャンル」軸)。service.yaml の genres から参照する。
+# parent があるものはその下位ジャンル(例: shooter は game の下)。下位ジャンルを付けるときは親も付ける。
+genres:
+  chat: { name: チャット }
+  sns: { name: SNS }
+  video-streaming: { name: 動画配信 }
+  ec: { name: EC }
+  travel: { name: 旅行・宿泊 }
+  mobility: { name: 配車・移動 }
+  storage: { name: ファイル共有・ストレージ }
+  design-tool: { name: デザインツール }
+  developer-tools: { name: 開発ツール }
+  q-and-a: { name: Q&A }
+  generative-ai: { name: 生成AI }
+  game: { name: ゲーム }
+  game-platform: { name: ゲーム基盤・プラットフォーム, parent: game }
+  esports: { name: eスポーツ, parent: game }
+  shooter: { name: シューター(FPS/TPS), parent: game }
+  battle-royale: { name: バトルロイヤル, parent: game }
+  mmo: { name: MMO, parent: game }
+  moba: { name: MOBA, parent: game }
+  fighting: { name: 対戦格闘, parent: game }
+  rpg: { name: RPG, parent: game }
+  action: { name: アクション, parent: game }
+  racing: { name: レース, parent: game }
+  party: { name: パーティー, parent: game }
+  rhythm: { name: リズム, parent: game }
+  casual: { name: カジュアル, parent: game }
+  strategy: { name: ストラテジー・オートバトラー, parent: game }
+  card: { name: カード・デッキ構築, parent: game }
+  location-based: { name: 位置情報, parent: game }
+  social: { name: ソーシャル, parent: game }
+  sandbox: { name: サンドボックス, parent: game }
+  coop: { name: 協力プレイ, parent: game }
+platforms:
+  pc: PC
+  console: 家庭用ゲーム機
+  mobile: スマートフォン
+  vr: VR
+  web: Web ブラウザ

@@ -1,6 +1,7 @@
 id: figma
 name: Figma
 category: design-tool
+genres: [design-tool]
 website: https://www.figma.com
 engineering_blog: https://www.figma.com/blog/engineering/
 summary: >

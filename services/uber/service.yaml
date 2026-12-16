@@ -1,6 +1,7 @@
 id: uber
 name: Uber
 category: mobility
+genres: [mobility]
 website: https://www.uber.com
 engineering_blog: https://www.uber.com/blog/engineering/
 summary: >

@@ -1,6 +1,7 @@
 id: pinterest
 name: Pinterest
 category: sns
+genres: [sns]
 website: https://www.pinterest.com
 engineering_blog: https://medium.com/pinterest-engineering
 summary: >

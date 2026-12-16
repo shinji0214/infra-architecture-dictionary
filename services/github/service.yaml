@@ -1,6 +1,7 @@
 id: github
 name: GitHub
 category: developer-tools
+genres: [developer-tools]
 website: https://github.com
 engineering_blog: https://github.blog/engineering/
 summary: >

@@ -1,6 +1,7 @@
 id: chatgpt
 name: ChatGPT
 category: generative-ai
+genres: [generative-ai]
 summary: >
   OpenAI の対話型 AI。8億人のユーザーのデータベースを、書き込み用の primary 1台と世界の読み取りレプリカ約50台の Azure PostgreSQL、
   キャッシュ、接続プール(PgBouncer)、優先度の分離で支えている例。記事はデータベースまわりの話で、モデルの推論の基盤は扱っていない。

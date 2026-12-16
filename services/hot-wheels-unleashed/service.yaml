@@ -1,6 +1,7 @@
 id: hot-wheels-unleashed
 name: Hot Wheels Unleashed
 category: game
+genres: [game, racing]
 summary: >
   Milestone のレースゲームのシリーズ(1作目は2021年発売)。主に P2P だったゲームサーバーを2019年に Amazon GameLift へ移し、
   続編 Hot Wheels Unleashed 2 – Turbocharged では FlexMatch のマッチメイキングを加えた例。

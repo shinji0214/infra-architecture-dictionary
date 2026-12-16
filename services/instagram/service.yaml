@@ -1,6 +1,7 @@
 id: instagram
 name: Instagram
 category: sns
+genres: [sns]
 website: https://www.instagram.com
 engineering_blog: https://instagram-engineering.com
 summary: >

@@ -1,6 +1,8 @@
 id: street-fighter-6
 name: ストリートファイター6
 category: game
+genres: [game, fighting]
+platforms: [pc, console]
 summary: >
   カプコンの対戦格闘ゲーム(2023年6月発売)。PC・PlayStation・Xbox のクロスプレイを、Google Cloud 上で4リージョンの GKE クラスタを
   サービスメッシュでつなぎ、データベースは Cloud Spanner 1か所に集約して支えている例。

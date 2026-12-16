@@ -1,6 +1,7 @@
 id: apex-legends
 name: Apex Legends
 category: game
+genres: [game, shooter, battle-royale]
 summary: >
   Respawn Entertainment のバトルロイヤルゲーム。ベアメタルを含むハイブリッドの基盤から、ゲームサーバーを Amazon GameLift Servers に移し、
   地域ごとに段階的に10日でトラフィックを切り替えた例。

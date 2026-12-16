@@ -1,6 +1,7 @@
 id: predecessor
 name: Predecessor
 category: game
+genres: [game, moba]
 summary: >
   Omeda Studios の MOBA。稼働から16か月後、中身の見えなかったフルマネージドのバックエンドを、Pragma と Amazon GameLift に
   5か月足らずで入れ替えた例。

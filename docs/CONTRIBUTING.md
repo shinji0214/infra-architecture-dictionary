@@ -82,3 +82,36 @@ ci_cd:
 - 記事が CI/CD そのものの話で、構成図に描く価値があるときは、構成図に含めても構いません。
 - `tools` には出典に名前が出てくるものだけを書きます。
 - 既存のスナップショットには、まだ `ci_cd` がないものもあります(任意項目として扱い、追記は歓迎)。見本: `services/deadhaus-sonata/snapshots/2020.md`。
+
+## 8. 検索用のタグ(products・components・patterns・genres)
+
+将来のサイトで「DynamoDB を使っているサービス」「Google Cloud のゲーム」「マッチメイキングの型」のように横断して探せるよう、検索用のタグを付けます。今の簡易サイトには検索画面はありません。語彙は `taxonomy/` にまとめ、データからは id で参照します。
+
+| 検索の軸 | 書く場所 | 語彙 |
+|---|---|---|
+| クラウド | スナップショットの `cloud_providers`(5章) | このファイルの表 |
+| 使用サービス・製品 | `technologies[].products` | [taxonomy/products.yaml](../taxonomy/products.yaml) |
+| 部品の種類(CDN・リレーショナルDB など) | 製品から自動で決まる。製品名がない行だけ `technologies[].components` | [taxonomy/components.yaml](../taxonomy/components.yaml) |
+| 定番パターン | スナップショットの `patterns` | [taxonomy/patterns.yaml](../taxonomy/patterns.yaml)(一覧と解説: [patterns.md](patterns.md)) |
+| ジャンル・端末 | `service.yaml` の `genres`・`platforms` | [taxonomy/genres.yaml](../taxonomy/genres.yaml) |
+
+```yaml
+# service.yaml
+category: game
+genres: [game, fighting]      # 下位ジャンルを付けるときは親(game)も付ける
+platforms: [pc, console]      # 任意。出典や公式の説明で分かるものだけ
+
+# snapshots/<as_of>.md のフロントマター
+technologies:
+  - { name: Amazon RDS for PostgreSQL, category: database, role: メタデータ, products: [amazon-rds, postgresql] }
+  - { name: CloudFormation / Terraform, category: other, role: IaC, products: [aws-cloudformation, terraform] }
+  - { name: キャッシュ層, category: cache, role: 読み取りを受ける(製品名は記事に記載なし), components: [cache] }
+patterns: [primary-read-replicas, container-platform]
+```
+
+- **新しいスナップショット・サービスでは必ず付けます。** `technologies` の各行には `products` か `components` のどちらかが必要です(スキーマで検査)。
+- `products`: 1行に複数の製品を書いたとき(`Amazon SNS / Amazon SQS` など)は全部並べます。マネージドDBはサービスとエンジンの両方を付けます(`[amazon-rds, mysql]`)。辞書にない製品は `taxonomy/products.yaml` に足します(id は小文字英数字とハイフン、自社製は `<会社>-<名前>`)。表記ゆれ(`Memcache` と `memcached` など)は同じ id にまとめます。
+- `components`: 製品名が記事に書かれていない部品(「キャッシュ層」「データベースサーバー」など)だけに付けます。種類も分からなければ `database` のような「種類不明」の id を使い、推測で細かくしません。
+- `patterns`: そのスナップショットの出典に書かれた構成から、当てはまる型をすべて付けます。当てはまるものがなければ `[]`。「記事に記載なし」の部分から推測して付けません。どのパターンにも当てはまらない構成が2つ以上のサービスで見つかったら、`taxonomy/patterns.yaml` に新しいパターンを足して構いません(1つだけなら足さない)。
+- `genres`: サービス自体の分類です。ゲームはまず `game`、分かれば下位ジャンル(`shooter` など)を足します。ゲームの基盤やプラットフォーム(NPLN・PSN など)は `game-platform`。
+- 確認: `python3 site/search_index.py --write-docs` で、辞書にない id がないかを検査し、[patterns.md](patterns.md)(パターンごとの例の一覧)を作り直します。patterns.md は手で編集しません。`python3 site/search_index.py` は検索用の JSON(`dist/search-index.json`)も書き出します。

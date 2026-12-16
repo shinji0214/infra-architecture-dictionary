@@ -1,6 +1,7 @@
 id: dropbox
 name: Dropbox
 category: storage
+genres: [storage]
 website: https://www.dropbox.com
 engineering_blog: https://dropbox.tech
 summary: >
