@@ -60,6 +60,16 @@
       "if": { "contains": { "const": "unknown" } },
       "then": { "maxItems": 1 }
     },
+    "ci_cd": {
+      "type": "object",
+      "description": "出典に書かれた CI/CD・デプロイの仕組み(ビルド、テスト、デプロイ方法、IaC など)。新しいスナップショットでは必ず書き、書かれていなければ summary を「不明」にする",
+      "required": ["summary"],
+      "additionalProperties": false,
+      "properties": {
+        "summary": { "type": "string" },
+        "tools": { "type": "array", "items": { "type": "string" }, "description": "出典に名前が出てくるツール・サービス" }
+      }
+    },
     "confidence": { "enum": ["high", "medium", "low"] }
   }
 }

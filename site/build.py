@@ -174,6 +174,12 @@ def snapshot_section(snap: dict) -> str:
     if fm.get("changes"):
         items = "".join(f"<li>{e(c)}</li>" for c in fm["changes"])
         parts.append(f"<details open><summary>前のスナップショットからの変更</summary><ul>{items}</ul></details>")
+    if fm.get("ci_cd"):
+        ci = fm["ci_cd"]
+        tools = ""
+        if ci.get("tools"):
+            tools = "<p>ツール: " + "、".join(e(t) for t in ci["tools"]) + "</p>"
+        parts.append(f'<details open><summary>CI/CD・デプロイ</summary><p>{e(ci["summary"].strip())}</p>{tools}</details>')
     body_html = render_markdown(snap["body"])
     if snap.get("svg"):
         body_html = with_diagram(body_html, snap["svg"], f'{fm["as_of"]}年の構成図: {fm["title"]}')
