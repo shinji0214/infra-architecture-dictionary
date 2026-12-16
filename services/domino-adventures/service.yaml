@@ -1,6 +1,8 @@
 id: domino-adventures
 name: Domino Adventures
 category: game
+genres: [game, casual]
+platforms: [mobile]
 summary: >
   Harmony Games のスマートフォン向けカジュアルゲーム。AWS の Game Backend Framework を AWS CDK でデプロイし、
   認証やゲームの状態の保存を含むサーバーレスのバックエンドを1時間足らずで用意した例。

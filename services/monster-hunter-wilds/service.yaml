@@ -1,6 +1,7 @@
 id: monster-hunter-wilds
 name: モンスターハンターワイルズ
 category: game
+genres: [game, action, coop]
 summary: >
   カプコンのハンティングアクション(2025年2月発売)。シリーズ初のクロスプレイで、プレイヤーをつないで4人のパーティーにまとめる部分を
   Azure PlayFab に任せ、P2P でつなぎ、つながらないときは中継や再試行で補う例。

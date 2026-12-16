@@ -1,6 +1,7 @@
 id: discord
 name: Discord
 category: chat
+genres: [chat]
 website: https://discord.com
 engineering_blog: https://discord.com/category/engineering
 summary: >

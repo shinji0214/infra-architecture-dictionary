@@ -1,6 +1,7 @@
 id: chaos-agents
 name: Chaos Agents
 category: game
+genres: [game, strategy, battle-royale]
 summary: >
   Popularium のオートバトラー・ロワイヤル。ゲームの計算をすべてサーバー側(Chaos Cloud Engine とサーバーアプリ)で行い、
   クライアントは送られたデータを描くだけの作りで、2025年3月にその2つを Azure に移した例。

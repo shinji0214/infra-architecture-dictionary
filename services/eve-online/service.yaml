@@ -1,6 +1,7 @@
 id: eve-online
 name: EVE Online
 category: game
+genres: [game, mmo]
 summary: >
   CCP Games の宇宙MMO(2003年開始)。全プレイヤーが1つのサーバー群(Tranquility)を共有し、その中心のデータベースサーバーを、
   RAM のストレージ、SSD、フレックスノード、NVMe と、年ごとに入れ替えてきた例。

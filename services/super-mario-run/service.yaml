@@ -1,6 +1,8 @@
 id: super-mario-run
 name: スーパーマリオ ラン
 category: game
+genres: [game, action]
+platforms: [mobile]
 summary: >
   任天堂と DeNA のスマートフォン向けマリオ(2016年12月配信)。150か国で同時に配信するため、バックエンドを半年足らずで
   Google App Engine に一から作り直し、停止なく立ち上げた例。

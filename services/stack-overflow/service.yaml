@@ -1,6 +1,7 @@
 id: stack-overflow
 name: Stack Overflow
 category: q-and-a
+genres: [q-and-a]
 website: https://stackoverflow.com
 engineering_blog: https://stackoverflow.blog/engineering/
 summary: >

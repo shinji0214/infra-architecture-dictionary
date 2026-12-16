@@ -1,6 +1,7 @@
 id: fall-guys
 name: Fall Guys
 category: game
+genres: [game, battle-royale, party]
 summary: >
   Mediatonic のバトルロイヤル・パーティーゲーム(2020年発売)。発売直後の急激な利用増を、
   Azure Kubernetes Service(AKS)と Azure Cosmos DB を中心にしたバックエンドで受け止めた例。

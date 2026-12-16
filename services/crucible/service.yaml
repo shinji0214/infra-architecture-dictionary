@@ -1,6 +1,7 @@
 id: crucible
 name: Crucible
 category: game
+genres: [game, shooter]
 summary: >
   Amazon Games のチーム対戦アクションシューター(2020年5月発売)。常駐の API サーバーを持たず、バックエンドを AWS のサーバーレスで作り、
   ゲームサーバーは Amazon GameLift に置いた例。

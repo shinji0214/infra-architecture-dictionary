@@ -1,6 +1,8 @@
 id: halo-4
 name: Halo 4
 category: game
+genres: [game, shooter]
+platforms: [console]
 summary: >
   Xbox 360 の FPS(2012年発売)。プレイヤーの統計、プレゼンス、チート検出などのバックエンドを Windows Azure 上で、
   Microsoft Research の Orleans(仮想アクターのフレームワーク)を使って作った例。

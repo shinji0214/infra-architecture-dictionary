@@ -1,6 +1,8 @@
 id: dragon-ball-legends
 name: ドラゴンボール レジェンズ
 category: game
+genres: [game, action]
+platforms: [mobile]
 summary: >
   バンダイナムコエンターテインメントのスマートフォン向け対戦ゲーム(2018年配信)。データベースに Cloud Spanner、
   対戦は P2P と中継サーバー(coturn)の併用、ログは Pub/Sub → Dataflow → BigQuery と、Google Cloud 上に世界向けのバックエンドを作った例。

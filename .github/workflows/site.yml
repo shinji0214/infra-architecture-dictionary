@@ -5,10 +5,10 @@ name: サイトの生成・公開
 
 on:
   pull_request:
-    paths: ["services/**", "schema/**", "site/**", ".github/workflows/site.yml"]
+    paths: ["services/**", "schema/**", "taxonomy/**", "site/**", ".github/workflows/site.yml"]
   push:
     branches: [main]
-    paths: ["services/**", "schema/**", "site/**", ".github/workflows/site.yml"]
+    paths: ["services/**", "schema/**", "taxonomy/**", "site/**", ".github/workflows/site.yml"]
   workflow_dispatch:
 
 permissions:
@@ -43,6 +43,9 @@ jobs:
               jsonschema.validate(json.loads(json.dumps(yaml.safe_load(fm), default=str)), ss)
           print("ok")
           PY
+
+      - name: 検索用タグの検査(辞書にない id・docs/patterns.md の更新漏れ)
+        run: .venv/bin/python site/search_index.py --check
 
       - name: D2(構成図の SVG 化)
         run: .github/scripts/install-d2.sh

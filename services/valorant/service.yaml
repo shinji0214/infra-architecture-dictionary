@@ -1,6 +1,7 @@
 id: valorant
 name: VALORANT
 category: game
+genres: [game, shooter]
 summary: >
   Riot Games の5対5の対戦FPS(2020年発売)。全試合を128ティック(1秒に128回の更新)で動かすため、
   1台36コアのホストに108試合を載せる目標を立て、1フレームを2.34ms 以内に収めることを目指してゲームサーバーを最適化した例(最終的に1フレーム2ms 未満)。

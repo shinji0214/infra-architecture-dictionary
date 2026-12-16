@@ -1,6 +1,7 @@
 id: character-ai
 name: Character.AI
 category: generative-ai
+genres: [generative-ai]
 summary: >
   キャラクターと会話する AI チャット。Django の一枚岩から、いちばん伸びるチャットを Go のマイクロサービスに切り出し、
   AlloyDB for PostgreSQL・Spanner・Memorystore for Redis Cluster で支えた例。

@@ -1,6 +1,7 @@
 id: sky-children-of-the-light
 name: "Sky: Children of the Light"
 category: game
+genres: [game, social]
 summary: >
   thatgamecompany のソーシャルアドベンチャーゲーム。普段は8人ずつの部屋に分かれる作りのまま、コンサートのときだけ
   同じサーバーの部屋どうしでプレイヤーの情報を共有し、1台のゲームサーバーに1万人超を集めた例。
