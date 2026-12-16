@@ -34,7 +34,7 @@
 
 - スナップショットは「YAMLフロントマター付きMarkdown」なので、Astro の Content Collections / Next.js / Hugo などでそのまま読み込めます。
 - `service.yaml` の `timeline` から年表ページを、スナップショットの `technologies` から「この技術を使っているサービス一覧」ページを生成できます。
-- **横断検索の準備**: クラウド(`cloud_providers`)、使用サービス(`technologies[].products`)、部品の種類、ジャンル(`genres`)、定番パターン(`patterns`)を id で付けています。`python3 site/search_index.py` で `dist/search-index.json` にまとめられます(今の簡易サイトに検索画面はありません)。定番パターンの一覧は [docs/patterns.md](docs/patterns.md)。
+- **横断検索の準備**: クラウド(`cloud_providers`)、使用サービス(`technologies[].products`)、部品の種類、ジャンル(`genres`)、定番パターン(`patterns`)を id で付けています。`python3 site/search_index.py` で `dist/search-index.json` にまとめられ、簡易サイトの「検索・絞り込み」ページ(`/search/`)はこれを読んで絞り込みます。定番パターンの一覧は [docs/patterns.md](docs/patterns.md)。
 - Mermaid は GitHub 上でもそのまま図として表示されるので、サイト公開前からリポジトリ単体で読めます。
 
 ## 簡易サイト

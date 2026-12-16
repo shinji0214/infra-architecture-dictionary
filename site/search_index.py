@@ -9,7 +9,7 @@
 - 下位ジャンル(shooter など)を付けたサービスに親(game)も付いているか
 - 辞書の products の components が components.yaml にあるか
 
-今の簡易サイトには検索 UI を作らない。将来のサイト(Astro など)はこの JSON か、
+簡易サイトの検索ページ(site/build.py → dist/search/)はこの JSON を読む。将来のサイト(Astro など)も、この JSON か、
 同じ規則で services/ と taxonomy/ を直接読めばよい。
 """
 from __future__ import annotations
