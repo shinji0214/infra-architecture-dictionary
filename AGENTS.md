@@ -31,9 +31,10 @@ terraform/                      # サイトの S3 + CloudFront(バージョン�
 
 ## スナップショットの書き方
 
-- フロントマター: `service`, `as_of`, `title`, `summary`, `scale`(任意), `technologies`, `changes`, `sources`, `cloud_providers`, `confidence`。
+- フロントマター: `service`, `as_of`, `title`, `summary`, `scale`(任意), `technologies`, `changes`, `sources`, `cloud_providers`, `ci_cd`, `confidence`。
 - 本文: 「構成のポイント」→「構成図」(Mermaid、基本は `flowchart LR`)→ 前のスナップショットとの比較表(2つ目以降)→「初学者向けメモ」。
 - `cloud_providers` には、その時点でアプリやデータを主に動かしている基盤を付ける(値と判定基準は docs/CONTRIBUTING.md の「クラウドタグ」)。出典に書かれていなければ推測せず `[unknown]`。
+- `ci_cd` には、出典に書かれた CI/CD・デプロイの仕組み(ビルド・テスト・デプロイ方法・IaC など)を書く。書かれていなければ `summary: 不明`(docs/CONTRIBUTING.md の「CI/CD・デプロイ」)。
 - その年に変わった要素には `:::changed`(または `class ... changed`)で色を付ける。
 - 新しいスナップショットを足したら、`service.yaml` の `timeline` にも対応する項目(`snapshot: "<as_of>"`)を足す。
 
