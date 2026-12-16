@@ -29,7 +29,7 @@ figure.diagram .lg.changed { background: #fffbeb; border: 2px solid #d97706; }
 figure.diagram .lg.unknown { border: 2px dashed #94a3b8; }
 figure.diagram .lg.svc-changed { width: auto; height: auto; color: #b45309; font-weight: bold; border: 0; margin-right: 2px; }
 header.site nav { display: inline; margin-left: 16px; font-size: 0.9em; }
-header.site nav a { font-weight: normal; color: var(--accent); }
+header.site nav a { font-weight: normal; color: var(--accent); margin-right: 12px; }
 form.search { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 16px; align-items: end; padding: 12px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px; }
 form.search label { display: flex; flex-direction: column; font-size: 0.85em; color: var(--muted); }
 form.search label.q { grid-column: 1 / -1; }
@@ -45,3 +45,11 @@ li.hit details summary { font-weight: normal; color: var(--muted); font-size: 0.
 .tag.cloud { background: var(--bg-soft); }
 .tag.pattern { border-color: #9ec5f8; color: #0550ae; }
 .tag:hover { border-color: var(--accent); }
+div.note { padding: 10px 12px; border-left: 4px solid #d97706; background: #fffbeb; margin: 12px 0; }
+div.note ul { margin: 4px 0; padding-left: 1.2em; }
+table.trend { font-size: 0.88em; }
+table.trend td.heat { text-align: right; white-space: nowrap; background: linear-gradient(to right, #cfe3fb var(--p, 0%), transparent var(--p, 0%)); }
+table.trend thead th { text-align: center; font-weight: normal; }
+table.trend tbody th { font-weight: normal; background: #fff; }
+ul.trend-top li { margin-bottom: 6px; }
+details > summary + h3 { margin-top: 8px; }

@@ -26,6 +26,14 @@ TAX = ROOT / "taxonomy"
 DOCS = ROOT / "docs" / "patterns.md"
 OUT = ROOT / "dist" / "search-index.json"
 
+# 年代の区切り(as_of の年)。トレンドのページと検索ページの「年代」で使う
+ERAS = [
+    {"id": "to2012", "name": "〜2012年", "from": 0, "to": 2012},
+    {"id": "2013-2016", "name": "2013〜2016年", "from": 2013, "to": 2016},
+    {"id": "2017-2020", "name": "2017〜2020年", "from": 2017, "to": 2020},
+    {"id": "2021-", "name": "2021年〜", "from": 2021, "to": 9999},
+]
+
 CLOUDS = {
     "aws": "AWS", "gcp": "Google Cloud", "azure": "Microsoft Azure", "oci": "Oracle Cloud",
     "alibaba-cloud": "Alibaba Cloud", "ibm-cloud": "IBM Cloud", "other-cloud": "その他のクラウド",
@@ -148,6 +156,7 @@ def build_index(tax: dict, services: list[dict], snapshots: list[dict]) -> dict:
             {k: s.get(k) for k in ("id", "name", "category", "genres", "platforms") if s.get(k) is not None}
             for s in services
         ],
+        "eras": ERAS,
         "snapshots": entries,
     }
 
