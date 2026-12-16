@@ -1,7 +1,7 @@
 """調査結果を見るための簡易静的サイトを dist/ に生成する。
 
     pip install -r site/requirements.txt
-    python3 site/build.py            # → dist/index.html, dist/services/<id>/index.html
+    python3 site/build.py            # → dist/index.html, dist/services/<id>/index.html, dist/search/
 
 Astro で本格的なサイトにするまでのつなぎ。読み込むのは services/ 以下だけで、
 リポジトリのファイル形式(service.yaml / snapshots/*.md)はそのまま使う。
@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import datetime as dt
 import html
+import json
 import re
 import shutil
 import subprocess
@@ -19,6 +20,8 @@ from pathlib import Path
 
 import markdown
 import yaml
+
+import search_index  # 同じ site/ にある検索用データの生成
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "dist"
@@ -114,7 +117,7 @@ def page(title: str, body: str, *, depth: int) -> str:
 <link rel="stylesheet" href="{base}style.css">
 </head>
 <body>
-<header class="site"><a href="{base}">インフラ構成図辞書</a></header>
+<header class="site"><a href="{base}">インフラ構成図辞書</a> <nav><a href="{base}search/">検索・絞り込み</a></nav></header>
 <main>
 {body}
 </main>
@@ -141,7 +144,7 @@ def index_page(services: list[dict]) -> str:
         )
     body = f"""<h1>インフラ構成図辞書</h1>
 <p>有名Webサービスのインフラ構成を、公開されている技術記事をもとにサービス別・年度別に整理しています。インフラ初学者向けです。</p>
-<p>{len(services)} サービス / {sum(len(s["snapshots"]) for s in services)} スナップショット</p>
+<p>{len(services)} サービス / {sum(len(s["snapshots"]) for s in services)} スナップショット · <a href="search/">クラウド・使っている製品・定番パターンなどで探す</a></p>
 <table class="services">
 <thead><tr><th>サービス</th><th>カテゴリ</th><th>スナップショット</th><th>クラウド(推移)</th><th>概要</th></tr></thead>
 <tbody>
@@ -151,14 +154,21 @@ def index_page(services: list[dict]) -> str:
     return page("インフラ構成図辞書", body, depth=0)
 
 
-def snapshot_section(snap: dict) -> str:
+def snapshot_section(snap: dict, patterns: dict) -> str:
     fm = snap["fm"]
+    pattern_links = "".join(
+        f'<a class="tag pattern" href="../../search/?pattern={e(p)}">{e(patterns[p]["name"])}</a>'
+        for p in fm.get("patterns", [])
+        if p in patterns
+    )
     parts = [
         f'<section class="snapshot" id="{e(snap["id"])}">',
         f'<h2><span class="year">{e(str(fm["as_of"]))}</span> {e(fm["title"])}</h2>',
         f'<p class="meta">クラウド: {e(clouds(fm))} · 確度: {e(CONFIDENCE_LABELS.get(fm["confidence"], fm["confidence"]))}</p>',
         f'<p>{e(fm["summary"].strip())}</p>',
     ]
+    if pattern_links:
+        parts.append(f'<p class="tags">定番パターン: {pattern_links}</p>')
     if fm.get("scale"):
         rows = "".join(f"<tr><th>{e(str(k))}</th><td>{e(str(v))}</td></tr>" for k, v in fm["scale"].items())
         parts.append(f'<details open><summary>規模</summary><table class="kv">{rows}</table></details>')
@@ -197,7 +207,7 @@ def snapshot_section(snap: dict) -> str:
     return "\n".join(parts)
 
 
-def service_page(svc: dict) -> str:
+def service_page(svc: dict, patterns: dict) -> str:
     snap_ids = {s["id"] for s in svc["snapshots"]}
     tl_rows = []
     for t in svc.get("timeline", []):
@@ -220,12 +230,36 @@ def service_page(svc: dict) -> str:
 <h2>年表</h2>
 <table class="timeline"><tbody>{"".join(tl_rows)}</tbody></table>
 <nav class="years">スナップショット: {nav}</nav>
-{chr(10).join(snapshot_section(s) for s in svc["snapshots"])}"""
+{chr(10).join(snapshot_section(s, patterns) for s in svc["snapshots"])}"""
     return page(f'{svc["name"]} - インフラ構成図辞書', body, depth=2)
+
+
+def search_page() -> str:
+    selects = "".join(
+        f'<label>{label}<select id="{fid}"><option value="">すべて</option></select></label>'
+        for fid, label in [("cloud", "クラウド"), ("genre", "ジャンル"), ("pattern", "定番パターン"),
+                           ("component", "部品の種類"), ("product", "使っている製品")]
+    )
+    body = f"""<p class="crumb"><a href="../">トップ</a> › 検索・絞り込み</p>
+<h1>検索・絞り込み</h1>
+<p>クラウド・ジャンル・定番パターン・部品の種類・使っている製品で、収録しているスナップショット(その年の構成)を絞り込めます。条件は組み合わせられます。結果のタグを押すと、その条件で絞り込みます。</p>
+<form class="search" onsubmit="return false">
+<label class="q">キーワード<input id="q" type="search" placeholder="サービス名・タイトル・製品名など"></label>
+{selects}
+<button type="button" id="reset">条件をクリア</button>
+</form>
+<p id="pattern-note" class="note" hidden></p>
+<p id="count" class="meta">読み込み中…</p>
+<ul id="results" class="results"></ul>
+<noscript>この検索には JavaScript が必要です。<a href="../">トップの一覧</a>からも見られます。</noscript>
+<p class="meta">定番パターンの解説の一覧は <a href="{REPO_URL}/blob/main/docs/patterns.md">docs/patterns.md</a> にもあります。</p>
+<script type="module" src="search.js"></script>"""
+    return page("検索・絞り込み - インフラ構成図辞書", body, depth=1)
 
 
 def main() -> None:
     services = load_services()
+    tax = search_index.load_taxonomy()
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
@@ -237,11 +271,24 @@ def main() -> None:
         for snap in svc["snapshots"]:
             if snap["d2"] and compile_d2(snap["d2"], d / f'{snap["id"]}.svg'):
                 snap["svg"] = f'{snap["id"]}.svg'
-        (d / "index.html").write_text(service_page(svc), encoding="utf-8")
+        (d / "index.html").write_text(service_page(svc, tax["patterns"]), encoding="utf-8")
+    # 検索ページ: search-index.json をブラウザで読んで絞り込む
+    svcs, snaps = search_index.load_data()
+    errors = search_index.validate(tax, svcs, snaps)
+    if errors:
+        sys.exit("検索用タグにエラーがあります:\n" + "\n".join(errors))
+    (OUT / "search-index.json").write_text(
+        json.dumps(search_index.build_index(tax, svcs, snaps), ensure_ascii=False, separators=(",", ":"), default=str),
+        encoding="utf-8",
+    )
+    (OUT / "search").mkdir()
+    shutil.copy(Path(__file__).parent / "search.js", OUT / "search" / "search.js")
+    (OUT / "search" / "index.html").write_text(search_page(), encoding="utf-8")
     (OUT / "404.html").write_text(
         page("ページが見つかりません", '<h1>ページが見つかりません</h1><p><a href="/">トップへ</a></p>', depth=0)
         .replace('href="style.css"', 'href="/style.css"')
-        .replace('<a href="">', '<a href="/">'),
+        .replace('<a href="">', '<a href="/">')
+        .replace('href="search/"', 'href="/search/"'),
         encoding="utf-8",
     )
     print(f"{len(services)} services → {OUT}")
