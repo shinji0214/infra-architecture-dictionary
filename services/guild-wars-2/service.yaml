@@ -1,0 +1,18 @@
+id: guild-wars-2
+name: Guild Wars 2
+category: game
+genres: [game, mmo, rpg]
+summary: >
+  ArenaNet の MMORPG。2012年に買った機材で動かしていた自社データセンター(ダラス・フランクフルト)から、
+  2017年9月の拡張 Path of Fire に合わせたハイブリッド期間を経て、すべてのサービスを AWS へ止めずに移した例。
+  記事は「AWS で初めての Windows ベースの all-in の MMO」と紹介している。
+timeline:
+  - year: 2012
+    event: 自社データセンター(ダラス・フランクフルト)の機材を購入
+  - year: 2017
+    month: 9
+    event: 拡張 Path of Fire に合わせて、マップを先に AWS へ移すハイブリッド構成で運用を始める
+    snapshot: "2017"
+  - year: 2020
+    event: 残りのマイクロサービスとデータベースも AWS へ移り終えた状態(記事時点)
+    snapshot: "2020"
