@@ -7,7 +7,7 @@
 
 | パターン | 概要 | 例の数 |
 |---|---|---|
-| [専用ゲームサーバー型](#dedicated-game-server) | 試合や部屋ごとにサーバー側でゲームを動かし、プレイヤーはそこにつなぐ。 | 12 |
+| [専用ゲームサーバー型](#dedicated-game-server) | 試合や部屋ごとにサーバー側でゲームを動かし、プレイヤーはそこにつなぐ。 | 13 |
 | [マッチメイキング+セッション割り当て型](#matchmaking-session) | マッチメイカーがプレイヤーを組み合わせ、空いているゲームサーバー(またはP2Pの部屋)へ振り分ける。 | 8 |
 | [P2P+中継サーバー型](#p2p-relay) | プレイヤー同士を直接(P2P)つなぎ、つながらないときだけ中継サーバーを通す。 | 2 |
 | [サーバーレス・PaaS の API 型](#managed-api-backend) | 常駐サーバーを自分で管理せず、API Gateway+Lambda や App Engine などのマネージドサービスで API を作る。 | 6 |
@@ -19,7 +19,7 @@
 | [書き込み1台+読み取りレプリカ型](#primary-read-replicas) | 書き込みはプライマリ1台に集め、読み取りは複製(リードレプリカ)に分散する。 | 5 |
 | [DB の自動フェイルオーバー型](#db-failover) | DB の障害を検知して、待機系に自動で切り替える。 | 2 |
 | [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 6 |
-| [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 7 |
+| [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 8 |
 | [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 16 |
 | [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 8 |
 | [モノリス型](#monolith) | 1つの大きなアプリケーションが、ほぼすべての機能を受け持つ。 | 6 |
@@ -46,6 +46,7 @@
 - [Apex Legends 2025](../services/apex-legends/snapshots/2025.md): ゲームサーバーを Amazon GameLift Servers へ
 - [Chaos Agents 2025](../services/chaos-agents/snapshots/2025.md): ゲームの計算をすべてサーバーで行い、Azure へ移行
 - [Crucible 2020](../services/crucible/snapshots/2020.md): サーバーレスのバックエンドと GameLift のゲームサーバー
+- [Dead by Daylight 2019](../services/dead-by-daylight/snapshots/2019.md): Amazon GameLift の専用サーバーと、自前のバックエンド・データ基盤へ
 - [Fortnite 2018](../services/fortnite/snapshots/2018.md): 同時接続340万人のときのバックエンド
 - [Ghostbusters: Rise of the Ghost Lord 2024](../services/ghostbusters-rise-of-the-ghost-lord/snapshots/2024.md): GameLift と Lambda のバックエンドを Fargate のヘッドレスクライアントで負荷試験
 - [Hot Wheels Unleashed 2023](../services/hot-wheels-unleashed/snapshots/2023.md): Amazon GameLift のゲームサーバーと FlexMatch のマッチメイキング
@@ -257,6 +258,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 **収録済みの例**:
 
 - [Call of Duty League 2021](../services/call-of-duty-league/snapshots/2021.md): 試合の統計を BigQuery で集計し、実況者のダッシュボードへ(ActivStat)
+- [Dead by Daylight 2019](../services/dead-by-daylight/snapshots/2019.md): Amazon GameLift の専用サーバーと、自前のバックエンド・データ基盤へ
 - [ドラゴンボール レジェンズ 2018](../services/dragon-ball-legends/snapshots/2018.md): Spanner と P2P/中継の対戦、リアルタイム分析
 - [初音ミク -TAP WONDER- 2020](../services/miku-tap-wonder/snapshots/2020.md): GKE のゲームサーバーと Cloud Spanner、全世界で同じビルド
 - [Monster Train 2 2025](../services/monster-train-2/snapshots/2025.md): 少人数のスタジオが AWS のマネージドサービスを組み合わせたバックエンド

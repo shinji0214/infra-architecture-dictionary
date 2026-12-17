@@ -23,6 +23,7 @@ products:
   amazon-ecr: { name: Amazon ECR, provider: aws, components: [container-registry] }
   amazon-ecs: { name: Amazon ECS, provider: aws, components: [container-orchestration] }
   amazon-elasticache: { name: Amazon ElastiCache, provider: aws, components: [cache] }
+  aws-glue: { name: AWS Glue, provider: aws, components: [data-pipeline] }
   amazon-gamelift-flexmatch: { name: Amazon GameLift FlexMatch, provider: aws, components: [matchmaking] }
   amazon-gamelift: { name: Amazon GameLift(Servers), provider: aws, components: [game-server-hosting] }
   amazon-kinesis-data-streams: { name: Amazon Kinesis Data Streams, provider: aws, components: [event-streaming] }
@@ -177,6 +178,8 @@ products:
   cloudsmith: { name: Cloudsmith, provider: vendor, components: [artifact-repository] }
   datadog: { name: Datadog, provider: vendor, components: [monitoring, tracing] }
   edgecast: { name: EdgeCast, provider: vendor, components: [cdn] }
+  steam: { name: Steam(Steamworks), provider: vendor, components: [game-backend, matchmaking] }
+  unreal-engine: { name: Unreal Engine, provider: vendor, components: [game-engine] }
   epic-online-services: { name: Epic Online Services, provider: vendor, components: [game-backend] }
   fortinet-firewall: { name: Fortinet のファイアウォール, provider: vendor, components: [network-hardware] }
   github-platform: { name: GitHub, provider: vendor, components: [version-control] }

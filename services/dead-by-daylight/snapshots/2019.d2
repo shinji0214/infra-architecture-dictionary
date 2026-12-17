@@ -1,0 +1,25 @@
+# dead-by-daylight 2019 の構成図(サイト表示用)。中身は同じフォルダの 2019.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  backend: "自前のバックエンド\nプロフィール・マッチメイキング\nアプリ内課金・チート対策の検証" {class: svc-changed; icon: ../../../site/diagram/icons/generic/server.svg; width: 207}
+  gl: "Amazon GameLift\n専用サーバー\n平均 ping 60ms 未満" {class: svc-changed; icon: ../../../site/diagram/icons/aws/gamelift.svg; width: 141}
+  fh: "Amazon Kinesis Firehose" {class: svc-changed; icon: ../../../site/diagram/icons/aws/data-firehose.svg; width: 175}
+  s3: "Amazon S3" {class: svc-changed; icon: ../../../site/diagram/icons/aws/s3.svg; width: 75}
+  tr: "変換\nAWS Glue・AWS Lambda・Amazon Athena" {class: svc-changed; icon: ../../../site/diagram/icons/aws/athena.svg; width: 220}
+  rs: "Amazon Redshift\nデータウェアハウス" {class: svc-changed; icon: ../../../site/diagram/icons/aws/redshift.svg; width: 129}
+}
+player: "プレイヤー\nPC・コンソール" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 104}
+
+player -> aws.backend: "(記事に記載なし)" {class: unknown-edge}
+player -> aws.gl: "ゲームの通信 (記事に記載なし)" {class: unknown-edge}
+aws.backend -> aws.gl: "(記事に記載なし)" {class: unknown-edge}
+aws.backend -> aws.fh: "イベント" {class: flow}
+aws.fh -> aws.s3: {class: flow}
+aws.s3 -> aws.tr: {class: flow}
+aws.tr -> aws.rs: {class: flow}

@@ -91,3 +91,4 @@
 | [ChatGPT](services/chatgpt/service.yaml) | 生成AI(OpenAI) | 2026 | Azure |
 | [GitHub Copilot](services/github-copilot/service.yaml) | 生成AI(GitHub) | 2025 | 不明 |
 | [Character.AI](services/character-ai/service.yaml) | 生成AI(Character.AI) | 2024 | Google Cloud |
+| [Dead by Daylight](services/dead-by-daylight/service.yaml) | ゲーム(Behaviour Interactive) | 2016 / 2019 | 不明 → AWS |
