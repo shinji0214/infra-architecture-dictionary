@@ -78,6 +78,7 @@ products:
   # --- Microsoft Azure
   azcopy: { name: AzCopy, provider: azure, components: [migration-tool] }
   azure-blob-storage: { name: Azure Blob Storage, provider: azure, components: [object-storage] }
+  azure-cache-for-redis: { name: Azure Cache for Redis, provider: azure, components: [cache] }
   azure-cloud-services-worker-role: { name: Azure Cloud Services(Worker Role), provider: azure, components: [paas] }
   azure-cosmos-db: { name: Azure Cosmos DB, provider: azure, components: [document-db] }
   azure-database-for-mysql: { name: Azure Database for MySQL, provider: azure, components: [relational-db] }
@@ -91,6 +92,7 @@ products:
   azure-playfab: { name: Azure PlayFab, provider: azure, components: [game-backend, matchmaking] }
   azure-playfab-multiplayer-servers: { name: Azure PlayFab Multiplayer Servers, provider: azure, components: [game-server-hosting] }
   azure-service-bus: { name: Azure Service Bus, provider: azure, components: [message-queue] }
+  azure-storage: { name: Azure Storage(ストレージアカウント), provider: azure, components: [object-storage] }
   azure-table-storage: { name: Azure Table Storage, provider: azure, components: [key-value-store] }
   azure-vmss: { name: Azure Virtual Machine Scale Sets, provider: azure, components: [vm] }
   # --- Alibaba Cloud

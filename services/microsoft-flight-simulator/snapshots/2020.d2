@@ -1,0 +1,29 @@
+# microsoft-flight-simulator 2020 の構成図(サイト表示用)。中身は同じフォルダの 2020.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+azure: "Microsoft Azure" {
+  class: cloud
+  label.near: top-center
+  pre: "前処理" {class: node}
+  ml: "Azure Compute\n木を見つける機械学習\n数百〜数万のジョブ" {class: node}
+  wx: "Azure Compute\n天気の処理" {class: node}
+  st: "Azure Storage\n前処理したデータ・木のメタデータ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 220}
+  pf: "Azure PlayFab\nマーケットプレイス" {class: node}
+}
+bing: "Bing Maps のデータ 2.5PB 超\n航空写真・フォトグラメトリー\nベクター地図・木や環境のマスク" {class: node}
+meteo: "meteoblue\n天気" {class: node}
+fa: "FlightAware\nリアルタイムの航空交通" {class: node}
+device: "プレイヤーの PC" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 111}
+ai: "クラウドの AI サービス\n航空管制の声\n製品名は記事に記載なし" {class: unknown}
+
+bing -> azure.pre: {class: flow}
+azure.pre -> azure.st: {class: flow}
+azure.ml -> azure.st: "木のメタデータ" {class: flow}
+meteo -> azure.wx: {class: flow}
+azure.st -> device: "ストリーミング" {class: flow}
+azure.wx -> device: "天気を重ねてストリーミング" {class: flow}
+fa -> device: "(記事に記載なし)" {class: unknown-edge}
+ai -> device: "(記事に記載なし)" {class: unknown-edge}
+device -> azure.pf: "追加コンテンツ (記事に記載なし)" {class: unknown-edge}
