@@ -94,5 +94,5 @@
 | [Dead by Daylight](services/dead-by-daylight/service.yaml) | ゲーム(Behaviour Interactive) | 2016 / 2019 | 不明 → AWS |
 | [Microsoft Flight Simulator](services/microsoft-flight-simulator/service.yaml) | ゲーム(Asobo Studio / Xbox Game Studios) | 2020 | Azure |
 | [Forza Horizon 5](services/forza-horizon-5/service.yaml) | ゲーム(Playground Games / Xbox Game Studios) | 2021 | Azure |
-| [Guild Wars 2](services/guild-wars-2/service.yaml) | ゲーム(ArenaNet) | 2017 / 2020 | オンプレミス + AWS → AWS |
+| [Guild Wars 2](services/guild-wars-2/service.yaml) | ゲーム(ArenaNet) | 2017 / 2020 | 自社DC + AWS → AWS |
 | [信長の野望 出陣](services/nobunaga-shutsujin/service.yaml) | ゲーム(コーエーテクモゲームス) | 2026 | AWS |
