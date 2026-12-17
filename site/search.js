@@ -1,6 +1,6 @@
 // 検索ページ(dist/search/index.html)の絞り込み。search-index.json を読み、ブラウザだけで絞り込む。
 // 条件は URL のクエリ(?pattern=...&cloud=...)にも反映するので、条件付きのリンクを作れる。
-const FIELDS = ["cloud", "genre", "pattern", "component", "product"];
+const FIELDS = ["era", "cloud", "genre", "pattern", "component", "product"];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -8,7 +8,9 @@ const res = await fetch("../search-index.json");
 const data = await res.json();
 const tax = data.taxonomy;
 const snaps = data.snapshots;
+const eraOf = (s) => data.eras.filter((e) => e.from <= parseInt(s.as_of, 10) && parseInt(s.as_of, 10) <= e.to).map((e) => e.id);
 const valuesOf = {
+  era: eraOf,
   cloud: (s) => s.cloud_providers,
   genre: (s) => s.genres,
   pattern: (s) => s.patterns,
@@ -16,6 +18,7 @@ const valuesOf = {
   product: (s) => s.products,
 };
 const labelOf = {
+  era: (id) => data.eras.find((e) => e.id === id)?.name ?? id,
   cloud: (id) => tax.clouds[id] ?? id,
   genre: (id) => tax.genres[id]?.name ?? id,
   pattern: (id) => tax.patterns[id]?.name ?? id,
@@ -35,7 +38,7 @@ function option(field, id, n) {
 
 // 選択肢: 収録データに出てくるものだけ、件数つきで出す
 function fillSelects() {
-  const simple = { cloud: Object.keys(tax.clouds), genre: Object.keys(tax.genres), pattern: Object.keys(tax.patterns) };
+  const simple = { era: data.eras.map((e) => e.id), cloud: Object.keys(tax.clouds), genre: Object.keys(tax.genres), pattern: Object.keys(tax.patterns) };
   for (const [field, ids] of Object.entries(simple)) {
     const c = count(field);
     $(field).insertAdjacentHTML("beforeend", ids.filter((id) => c[id]).map((id) => option(field, id, c[id])).join(""));
