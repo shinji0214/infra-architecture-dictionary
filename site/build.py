@@ -135,7 +135,7 @@ mermaid.initialize({{ startOnLoad: true, securityLevel: "strict" }});
 def index_page(services: list[dict]) -> str:
     rows = []
     for s in services:
-        years = " / ".join(e(x["id"]) for x in s["snapshots"])
+        years = " ".join(f'<span class="nowrap">{e(x["id"])}</span>' for x in s["snapshots"])
         trend = " → ".join(dict.fromkeys(clouds(x["fm"]) for x in s["snapshots"]))
         rows.append(
             f'<tr><td><a href="services/{e(s["id"])}/">{e(s["name"])}</a></td>'
@@ -215,7 +215,7 @@ def service_page(svc: dict, patterns: dict) -> str:
         link = ""
         if t.get("snapshot") in snap_ids:
             link = f'<a href="#{e(t["snapshot"])}">構成を見る</a>'
-        tl_rows.append(f"<tr><td>{when}</td><td>{e(t['event'])}</td><td>{link}</td></tr>")
+        tl_rows.append(f'<tr><td class="nowrap">{when}</td><td>{e(t["event"])}</td><td class="nowrap">{link}</td></tr>')
     links = []
     if svc.get("website"):
         links.append(f'<a href="{e(svc["website"])}" rel="noopener">公式サイト</a>')
@@ -269,7 +269,7 @@ def era_of(snap: dict, eras: list[dict]) -> str:
 def trend_matrix(kind: str, ids: list[str], label, groups: dict, eras: list[dict], values) -> str:
     """行=パターンなど、列=年代。セルは「その年代のスナップショットのうち何%に出てくるか」。"""
     head = "".join(
-        f'<th>{e(x["name"])}<br><span class="meta">{len(groups[x["id"]])}件{"・少" if len(groups[x["id"]]) < FEW else ""}</span></th>'
+        f'<th class="nowrap"><span class="full">{e(x["name"])}</span><span class="short">{e(x["short"])}</span><br><span class="meta">{len(groups[x["id"]])}件{"・少" if len(groups[x["id"]]) < FEW else ""}</span></th>'
         for x in eras
     )
     rows = []
@@ -282,12 +282,15 @@ def trend_matrix(kind: str, ids: list[str], label, groups: dict, eras: list[dict
             if n:
                 href = f'../search/?era={e(x["id"])}&amp;{kind}={e(i)}'
                 cells.append(
-                    f'<td class="heat" style="--p:{pct}%"><a href="{href}">{pct}%</a> <span class="meta">({n})</span></td>'
+                    f'<td class="heat" style="--p:{pct}%"><a href="{href}">{pct}%</a><span class="meta n"> ({n})</span></td>'
                 )
             else:
                 cells.append('<td class="heat"><span class="meta">-</span></td>')
         rows.append(f"<tr><th>{e(label(i))}</th>{''.join(cells)}</tr>")
-    return f'<table class="trend"><thead><tr><th></th>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table>'
+    return (
+        '<div class="scroll"><table class="trend">'
+        f'<thead><tr><th></th>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+    )
 
 
 def trend_block(snaps: list[dict], tax: dict, eras: list[dict]) -> str:

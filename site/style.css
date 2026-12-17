@@ -19,7 +19,7 @@ details { margin: 8px 0; }
 summary { cursor: pointer; font-weight: bold; }
 pre.mermaid { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 12px; overflow-x: auto; text-align: center; }
 pre:not(.mermaid) { background: var(--bg-soft); padding: 12px; overflow-x: auto; }
-@media (max-width: 700px) { td.summary, th:last-child { display: none; } }
+@media (max-width: 700px) { td.summary, table.services th:last-child { display: none; } }
 figure.diagram { margin: 12px 0; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; }
 figure.diagram img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 details.mermaid-alt summary { font-weight: normal; color: var(--muted); font-size: 0.9em; }
@@ -53,3 +53,32 @@ table.trend thead th { text-align: center; font-weight: normal; }
 table.trend tbody th { font-weight: normal; background: #fff; }
 ul.trend-top li { margin-bottom: 6px; }
 details > summary + h3 { margin-top: 8px; }
+.nowrap { white-space: nowrap; }
+div.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0 16px; }
+div.scroll > table { margin: 0; }
+table.trend tbody th { min-width: 10em; }
+@media (max-width: 700px) {
+  main { padding: 8px 12px; }
+  header.site, footer.site { padding: 10px 12px; }
+  header.site nav { display: block; margin: 2px 0 0; }
+  h1 { font-size: 1.6em; line-height: 1.3; }
+  table { font-size: 0.88em; }
+  th, td { padding: 4px 6px; }
+  table.services td:nth-child(2), table.services th:nth-child(2) { display: none; }
+  table.services td span.nowrap { display: inline-block; margin-right: 4px; }
+  table.trend { font-size: 0.8em; }
+  table.trend tbody th { min-width: 7.5em; position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 var(--line); }
+  table.trend thead th:first-child { position: sticky; left: 0; z-index: 2; background: var(--bg-soft); }
+  table.trend .n { display: none; }
+  form.search { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 8px; }
+  form.search label { min-width: 0; }
+  form.search select, form.search input { width: 100%; }
+  li.hit .tags .tag { font-size: 0.75em; }
+}
+table.trend .short { display: none; }
+@media (max-width: 700px) {
+  table.trend .full { display: none; }
+  table.trend .short { display: inline; }
+  table.trend tbody th { min-width: 0; width: 38%; }
+  table.trend td.heat { padding: 4px; }
+}
