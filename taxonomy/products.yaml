@@ -150,6 +150,7 @@ products:
   orchestrator: { name: orchestrator, provider: oss, components: [db-failover] }
   orleans: { name: Orleans, provider: oss, components: [actor-runtime] }
   pgbouncer: { name: PgBouncer, provider: oss, components: [db-proxy] }
+  phalcon: { name: Phalcon, provider: oss, components: [web-framework] }
   pgq: { name: PgQ, provider: oss, components: [message-queue] }
   lang-php: { name: PHP, provider: oss, components: [language] }
   postgresql: { name: PostgreSQL, provider: oss, components: [relational-db] }

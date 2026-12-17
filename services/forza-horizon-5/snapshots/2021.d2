@@ -1,0 +1,24 @@
+# forza-horizon-5 2021 の構成図(サイト表示用)。中身は同じフォルダの 2021.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+azure: "Microsoft Azure" {
+  class: cloud
+  label.near: top-center
+  aks: "Azure Kubernetes Service\nWindows コンテナ・.NET Framework・IIS" {
+    class: group
+    agg: "aggregator\nすべてのリクエストの入口\nオートスケール" {class: svc-changed; icon: ../../../site/diagram/icons/generic/generic-application.svg; width: 170}
+    svc: "ほかの16のマイクロサービス\nleaderboard・UGC\nauction house・analytics など" {class: svc-changed; icon: ../../../site/diagram/icons/generic/servers.svg; width: 212}
+  }
+  redis: "Azure Cache for Redis" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 159}
+  storage: "Azure Storage\n複数のアカウントに分けられる" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 194}
+  pf: "Azure PlayFab\n専用のマルチプレイサーバー\n全リージョンで増減" {class: svc-changed; icon: ../../../site/diagram/icons/generic/server.svg; width: 181}
+}
+client: "プレイヤーのゲーム" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 142}
+
+client -> azure.aks.agg: "リクエスト" {class: flow}
+azure.aks.agg -> azure.aks.svc: "やりとり" {class: flow}
+azure.aks.agg -> azure.redis: {class: flow}
+azure.aks.svc -> azure.storage: "(記事に記載なし)" {class: unknown-edge}
+client -> azure.pf: "マルチプレイ (記事に記載なし)" {class: unknown-edge}

@@ -93,3 +93,4 @@
 | [Character.AI](services/character-ai/service.yaml) | 生成AI(Character.AI) | 2024 | Google Cloud |
 | [Dead by Daylight](services/dead-by-daylight/service.yaml) | ゲーム(Behaviour Interactive) | 2016 / 2019 | 不明 → AWS |
 | [Microsoft Flight Simulator](services/microsoft-flight-simulator/service.yaml) | ゲーム(Asobo Studio / Xbox Game Studios) | 2020 | Azure |
+| [Forza Horizon 5](services/forza-horizon-5/service.yaml) | ゲーム(Playground Games / Xbox Game Studios) | 2021 | Azure |
