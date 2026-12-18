@@ -37,6 +37,7 @@ terraform/                      # サイトの S3 + CloudFront(バージョン�
 - 本文: 「構成のポイント」→「構成図」(Mermaid、基本は `flowchart LR`)→ 前のスナップショットとの比較表(2つ目以降)→「初学者向けメモ」。
 - `cloud_providers` には、その時点でアプリやデータを主に動かしている基盤を付ける(値と判定基準は docs/CONTRIBUTING.md の「クラウドタグ」)。出典に書かれていなければ推測せず `[unknown]`。
 - `ci_cd` には、出典に書かれた CI/CD・デプロイの仕組み(ビルド・テスト・デプロイ方法・IaC など)を書く。書かれていなければ `summary: 不明`(docs/CONTRIBUTING.md の「CI/CD・デプロイ」)。
+- `logging` には、出典に書かれたログの集め方・貯め方・使い方(収集・転送・保存先・保存期間・分析や監視)を書く。書かれていなければ `summary: 不明`(docs/CONTRIBUTING.md の「ログの集め方・貯め方」)。
 - 検索用のタグを付ける(docs/CONTRIBUTING.md の「検索用のタグ」): `technologies` の各行に `products`(taxonomy/products.yaml の id。製品名がなければ `components`)、スナップショットに `patterns`(taxonomy/patterns.yaml の id、なければ `[]`)、新しいサービスの `service.yaml` に `genres`(と分かれば `platforms`)。辞書にない製品は taxonomy/products.yaml に足す。
 - その年に変わった要素には `:::changed`(または `class ... changed`)で色を付ける。
 - 新しいスナップショットを足したら、`service.yaml` の `timeline` にも対応する項目(`snapshot: "<as_of>"`)を足す。
