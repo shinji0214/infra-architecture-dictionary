@@ -83,6 +83,16 @@
         "tools": { "type": "array", "items": { "type": "string" }, "description": "出典に名前が出てくるツール・サービス" }
       }
     },
+    "logging": {
+      "type": "object",
+      "description": "出典に書かれたログの集め方・貯め方・使い方(収集、転送、保存先、保存期間、分析・監視)。新しいスナップショットでは必ず書き、書かれていなければ summary を「不明」にする",
+      "required": ["summary"],
+      "additionalProperties": false,
+      "properties": {
+        "summary": { "type": "string" },
+        "tools": { "type": "array", "items": { "type": "string" }, "description": "出典に名前が出てくるツール・サービス" }
+      }
+    },
     "patterns": {
       "type": "array",
       "uniqueItems": true,
