@@ -1,0 +1,13 @@
+id: forza-horizon-5
+name: Forza Horizon 5
+category: game
+genres: [game, racing]
+platforms: [console]
+summary: >
+  Xbox Game Studios(Playground Games・Turn 10 Studios)のオープンワールドのレースゲーム。
+  .NET Framework と IIS で作られた17のマイクロサービスを、ほぼコードを変えずに Windows コンテナにして
+  Azure Kubernetes Service(AKS)に載せ、発売1週目に同時1,000万人超のプレイヤーを迎えた例。
+timeline:
+  - year: 2021
+    event: 発売。17のマイクロサービスを AKS 上の Windows コンテナで動かす
+    snapshot: "2021"

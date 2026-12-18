@@ -1,0 +1,15 @@
+# dead-by-daylight 2016 の構成図(サイト表示用)。中身は同じフォルダの 2016.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+steam: "Steam" {
+  class: group
+  mm: "Steam のマッチメイキング" {class: node}
+}
+killer: "殺人鬼の PC\nホスト listen server\nUnreal Engine" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 149}
+s1: "生存者の PC × 4\nクライアント" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 113}
+
+s1 -> steam.mm: "組み合わせを探す" {class: flow}
+killer -> steam.mm: "組み合わせを探す" {class: flow}
+s1 -> killer: "ゲームの通信 平均 ping 約120ms" {class: flow}

@@ -1,0 +1,25 @@
+# guild-wars-2 2017 の構成図(サイト表示用)。中身は同じフォルダの 2017.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+idc: "自社データセンター ダラス・フランクフルト\n2012年購入の機材" {
+  class: group
+  ms: "マイクロサービス" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 116}
+  db: "データベース" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 90}
+}
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  r53: "Amazon Route 53\n移行前から利用" {class: svc; icon: ../../../site/diagram/icons/aws/route53.svg; width: 117}
+  cf: "Amazon CloudFront\n移行前から利用" {class: svc; icon: ../../../site/diagram/icons/aws/cloudfront.svg; width: 131}
+  map: "マップのサーバー\n数週間動き続けることがある" {class: svc-changed; icon: ../../../site/diagram/icons/generic/server.svg; width: 181}
+}
+player: "プレイヤー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 77}
+
+player -> aws.r53: "(記事に記載なし)" {class: unknown-edge}
+player -> aws.cf: "(記事に記載なし)" {class: unknown-edge}
+player -> aws.map: "(記事に記載なし)" {class: unknown-edge}
+aws.map -> idc.ms: "(記事に記載なし)" {class: unknown-edge}
+idc.ms -> idc.db: "(記事に記載なし)" {class: unknown-edge}

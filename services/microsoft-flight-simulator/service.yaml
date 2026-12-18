@@ -1,0 +1,13 @@
+id: microsoft-flight-simulator
+name: Microsoft Flight Simulator
+category: game
+genres: [game]
+platforms: [pc]
+summary: >
+  Asobo Studio と Xbox Game Studios が作った、地球全体を飛べるフライトシミュレーター(2020年版)。
+  Bing Maps の2.5PB を超えるデータや機械学習で見つけた木の情報を Azure で前処理・保存し、
+  リアルタイムの天気と合わせてプレイヤーの端末へストリーミングする例。
+timeline:
+  - year: 2020
+    event: 発売(シリーズで2006年以来の大型リリース)。まず高性能な PC 向け
+    snapshot: "2020"

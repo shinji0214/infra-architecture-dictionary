@@ -1,0 +1,20 @@
+# nobunaga-shutsujin 2026 の構成図(サイト表示用)。中身は同じフォルダの 2026.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  api: "API サーバー Amazon EC2\nc8g Graviton4\nPHP-FPM・Phalcon・Amazon Linux 2023" {class: svc-changed; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 220}
+  aurora: "Amazon Aurora\nGraviton" {class: svc; icon: ../../../site/diagram/icons/aws/rds.svg; width: 103}
+  cache: "Amazon ElastiCache\nGraviton" {class: svc; icon: ../../../site/diagram/icons/aws/elasticache.svg; width: 138}
+  batch: "バッチサーバー\nまだ Graviton ではない" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 160}
+}
+app: "iOS・Android のアプリ" {class: svc; icon: ../../../site/diagram/icons/generic/mobile-client.svg; width: 154}
+
+app -> aws.api: "API" {class: flow}
+aws.api -> aws.aurora: "DB 接続" {class: flow}
+aws.api -> aws.cache: "(記事に記載なし)" {class: unknown-edge}
+aws.batch -> aws.aurora: "(記事に記載なし)" {class: unknown-edge}

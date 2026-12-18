@@ -1,0 +1,16 @@
+id: dead-by-daylight
+name: Dead by Daylight
+category: game
+genres: [game]
+platforms: [pc, console]
+summary: >
+  Behaviour Interactive の非対称対戦ホラー(殺人鬼1人対生存者4人)。2016年は殺人鬼側の PC がホストになる
+  listen server 方式で、バックエンドもなかった。コンソールへの展開と成長に合わせて、Amazon GameLift の専用サーバーと
+  自前のバックエンド・データ基盤に移った例。
+timeline:
+  - year: 2016
+    event: PC(Steam)で発売。バックエンドなし、殺人鬼の PC がホスト
+    snapshot: "2016"
+  - year: 2019
+    event: 専用サーバーを Amazon GameLift に置き、自前のバックエンドとデータ基盤を AWS で動かす(記事時点。移った時期は記事に記載なし)
+    snapshot: "2019"

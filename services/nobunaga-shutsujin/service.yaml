@@ -1,0 +1,15 @@
+id: nobunaga-shutsujin
+name: 信長の野望 出陣
+category: game
+genres: [game, location-based]
+platforms: [mobile]
+summary: >
+  コーエーテクモゲームスの位置情報ゲーム(2023年8月開始)。PHP の API サーバーを Amazon EC2 の Intel(c6i)から
+  Graviton2(c6g)、さらに Graviton4(c8g)へ移し、本番で新旧を並べて比べてから切り替えた例。
+timeline:
+  - year: 2023
+    month: 8
+    event: サービス開始
+  - year: 2026
+    event: API サーバーを Graviton4(c8g)へ全面移行(記事は2026年11月)
+    snapshot: "2026"
