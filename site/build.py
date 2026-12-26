@@ -190,6 +190,12 @@ def snapshot_section(snap: dict, patterns: dict) -> str:
         if ci.get("tools"):
             tools = "<p>ツール: " + "、".join(e(t) for t in ci["tools"]) + "</p>"
         parts.append(f'<details open><summary>CI/CD・デプロイ</summary><p>{e(ci["summary"].strip())}</p>{tools}</details>')
+    if fm.get("logging"):
+        lg = fm["logging"]
+        tools = ""
+        if lg.get("tools"):
+            tools = "<p>ツール: " + "、".join(e(t) for t in lg["tools"]) + "</p>"
+        parts.append(f'<details open><summary>ログの集め方・貯め方</summary><p>{e(lg["summary"].strip())}</p>{tools}</details>')
     body_html = render_markdown(snap["body"])
     if snap.get("svg"):
         body_html = with_diagram(body_html, snap["svg"], f'{fm["as_of"]}年の構成図: {fm["title"]}')

@@ -83,6 +83,22 @@ ci_cd:
 - `tools` には出典に名前が出てくるものだけを書きます。
 - 既存のスナップショットには、まだ `ci_cd` がないものもあります(任意項目として扱い、追記は歓迎)。見本: `services/deadhaus-sonata/snapshots/2020.md`。
 
+## 7.5 ログの集め方・貯め方(logging)
+
+アプリやサーバーのログ・イベントを、どう集めて、どこに貯め、何に使っているかを記録します。CI/CD と同じく、スナップショットのフロントマターに書きます。
+
+```yaml
+logging:
+  summary: バックエンドのイベントを Kinesis Data Firehose で S3 に貯め、Glue・Lambda・Athena で変換して Redshift で分析する。
+  tools: [Amazon Kinesis Data Firehose, Amazon S3, AWS Glue, Amazon Redshift]
+```
+
+- **新しいスナップショットでは必ず書きます。** 出典に書かれていなければ `summary: 不明` とし、`tools` は省きます。推測で埋めません。
+- 判定は `sources` に書かれていることだけで行います。
+- 対象: ログ・イベント・メトリクスの収集(エージェント、SDK)、転送(キュー・ストリーム)、保存先(オブジェクトストレージ、DWH、検索エンジン)、保存期間、分析・監視・アラートへの使い方。
+- 構成図にすでに描かれている分析基盤も、ここに要約して構いません(検索や比較のため)。
+- 既存のスナップショットには、まだ `logging` がないものもあります(任意項目)。見本: `services/dead-by-daylight/snapshots/2019.md`。
+
 ## 8. 検索用のタグ(products・components・patterns・genres)
 
 将来のサイトで「DynamoDB を使っているサービス」「Google Cloud のゲーム」「マッチメイキングの型」のように横断して探せるよう、検索用のタグを付けます。簡易サイトの「検索・絞り込み」ページ(`/search/`)もこのタグで絞り込みます。語彙は `taxonomy/` にまとめ、データからは id で参照します。
