@@ -157,6 +157,7 @@ products:
   pgq: { name: PgQ, provider: oss, components: [message-queue] }
   lang-php: { name: PHP, provider: oss, components: [language] }
   postgresql: { name: PostgreSQL, provider: oss, components: [relational-db] }
+  prometheus: { name: Prometheus, provider: oss, components: [monitoring] }
   proxysql: { name: ProxySQL, provider: oss, components: [db-proxy] }
   lang-python: { name: Python, provider: oss, components: [language] }
   rabbitmq: { name: RabbitMQ, provider: oss, components: [message-queue] }
@@ -172,6 +173,7 @@ products:
   spinnaker: { name: Spinnaker, provider: oss, components: [ci-cd] }
   telegraf: { name: Telegraf, provider: oss, components: [monitoring] }
   lang-typescript: { name: TypeScript, provider: oss, components: [language] }
+  thanos: { name: Thanos, provider: oss, components: [monitoring] }
   unicorn: { name: Unicorn, provider: oss, components: [app-server] }
   vitess: { name: Vitess, provider: oss, components: [db-proxy, sharding] }
   websocket: { name: WebSocket, provider: oss, components: [realtime-protocol] }

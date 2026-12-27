@@ -1,0 +1,40 @@
+# dragon-quest-tact 2021 の構成図(サイト表示用)。中身は同じフォルダの 2021.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+gcp: "Google Cloud" {
+  class: cloud
+  label.near: top-center
+  gke: "Google Kubernetes Engine" {
+    class: group
+    icon: ../../../site/diagram/icons/gcp/gke.svg
+    api: "API の Pod" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 81}
+    rank: "ランキングの Cronjob" {class: node}
+    prom: "Prometheus の Pod" {class: node}
+    thanos: "Thanos の Pod" {class: node}
+  }
+  gce: "Compute Engine" {
+    class: group
+    icon: ../../../site/diagram/icons/gcp/compute-engine.svg
+    mysql: "MySQL Master・Slave" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 144}
+    redis: "Redis Cluster・Redis" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 151}
+    grafana: "Grafana" {class: node}
+  }
+  lb: "Cloud Load Balancing" {class: node}
+  ms: "Memorystore" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 89}
+  gcs: "Cloud Storage" {class: svc; icon: ../../../site/diagram/icons/gcp/cloud-storage.svg; width: 103}
+  logging: "Cloud Logging" {class: node}
+  bq: "BigQuery\nKPI の分析基盤" {class: svc; icon: ../../../site/diagram/icons/gcp/bigquery.svg; width: 105}
+}
+device: "スマートフォン" {class: svc; icon: ../../../site/diagram/icons/generic/mobile-client.svg; width: 103}
+
+device -> gcp.lb: "※図のみ" {class: flow}
+gcp.lb -> gcp.gke.api: "※図のみ" {class: flow}
+gcp.gke.api -> gcp.gce.redis: "※図のみ" {class: flow}
+gcp.gke.api -> gcp.ms: "※図のみ" {class: flow}
+gcp.gke.rank -> gcp.gce.mysql: "※図のみ" {class: flow}
+gcp.gke.api -> gcp.gce.mysql: "(記事に記載なし・図の線は交差していて判別できず)" {class: unknown-edge}
+gcp.gke.thanos -> gcp.gcs: "※図のみ" {class: flow}
+gcp.gke -> gcp.logging: "ログ ※図のみ GKE の枠から" {class: flow}
+gcp.logging -> gcp.bq: "※図のみ" {class: flow}

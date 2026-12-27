@@ -16,11 +16,11 @@
 | [DB の機能別分割(垂直分割)型](#db-vertical-partitioning) | 関係の強いテーブル群ごとに別のDB(クラスタ)へ移し、1台への集中を減らす。 | 2 |
 | [分散SQL(NewSQL)一本化型](#distributed-sql) | Spanner などの分散SQL DB を使い、アプリ側でシャーディングせずに書き込みを伸ばす。 | 7 |
 | [NoSQL で水平に伸ばす型](#nosql-scale-out) | Cassandra や ScyllaDB などの NoSQL にデータを分散させ、ノードを足して容量を増やす。 | 5 |
-| [書き込み1台+読み取りレプリカ型](#primary-read-replicas) | 書き込みはプライマリ1台に集め、読み取りは複製(リードレプリカ)に分散する。 | 5 |
+| [書き込み1台+読み取りレプリカ型](#primary-read-replicas) | 書き込みはプライマリ1台に集め、読み取りは複製(リードレプリカ)に分散する。 | 6 |
 | [DB の自動フェイルオーバー型](#db-failover) | DB の障害を検知して、待機系に自動で切り替える。 | 2 |
 | [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 7 |
-| [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 9 |
-| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 18 |
+| [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 10 |
+| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 19 |
 | [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 9 |
 | [モノリス型](#monolith) | 1つの大きなアプリケーションが、ほぼすべての機能を受け持つ。 | 6 |
 | [セル(Pod)分割型](#cell-architecture) | サーバー群を独立した小さな単位(セル・Pod)に分け、障害の影響をその単位に閉じ込める。 | 3 |
@@ -214,6 +214,7 @@ Cassandra や ScyllaDB などの NoSQL にデータを分散させ、ノード�
 
 - [Character.AI 2024](../services/character-ai/snapshots/2024.md): Django の一枚岩と Go のチャット、AlloyDB・Spanner・Redis Cluster
 - [ChatGPT 2026](../services/chatgpt/snapshots/2026.md): primary 1台と読み取りレプリカ約50台の PostgreSQL
+- [ドラゴンクエストタクト 2021](../services/dragon-quest-tact/snapshots/2021.md): リクエストは GKE、MySQL と Redis は Compute Engine
 - [Figma 2020](../services/figma/snapshots/2020.md): 1台の大きな RDS Postgres が限界に
 - [Instagram 2015](../services/instagram/snapshots/2015.md): 1か所から3か所のデータセンターへ
 - [Pinterest 2011](../services/pinterest/snapshots/2011.md): AWS へ移り、NoSQL を含む多数の技術を併用
@@ -265,6 +266,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [Call of Duty League 2021](../services/call-of-duty-league/snapshots/2021.md): 試合の統計を BigQuery で集計し、実況者のダッシュボードへ(ActivStat)
 - [Dead by Daylight 2019](../services/dead-by-daylight/snapshots/2019.md): Amazon GameLift の専用サーバーと、自前のバックエンド・データ基盤へ
 - [ドラゴンボール レジェンズ 2018](../services/dragon-ball-legends/snapshots/2018.md): Spanner と P2P/中継の対戦、リアルタイム分析
+- [ドラゴンクエストタクト 2021](../services/dragon-quest-tact/snapshots/2021.md): リクエストは GKE、MySQL と Redis は Compute Engine
 - [初音ミク -TAP WONDER- 2020](../services/miku-tap-wonder/snapshots/2020.md): GKE のゲームサーバーと Cloud Spanner、全世界で同じビルド
 - [Monster Train 2 2025](../services/monster-train-2/snapshots/2025.md): 少人数のスタジオが AWS のマネージドサービスを組み合わせたバックエンド
 - [New World 2021](../services/new-world/snapshots/2021.md): 格子に分けた世界を EC2 のハブでシミュレーション
@@ -284,6 +286,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 **収録済みの例**:
 
 - [Airbnb 2022](../services/airbnb/snapshots/2022.md): ほぼすべてのオンラインサービスを Kubernetes へ
+- [ドラゴンクエストタクト 2021](../services/dragon-quest-tact/snapshots/2021.md): リクエストは GKE、MySQL と Redis は Compute Engine
 - [Fall Guys 2020](../services/fall-guys/snapshots/2020.md): AKS と Cosmos DB で急成長を受け止める
 - [Forza Horizon 5 2021](../services/forza-horizon-5/snapshots/2021.md): 17のマイクロサービスを Windows コンテナにして AKS へ
 - [GitHub 2017](../services/github/snapshots/2017.md): Rails アプリを Kubernetes へ

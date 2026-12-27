@@ -99,3 +99,4 @@
 | [Shadowverse: Worlds Beyond](services/shadowverse-worlds-beyond/service.yaml) | ゲーム(Cygames) | 2025 | 不明 |
 | [Shadowverse](services/shadowverse/service.yaml) | ゲーム(Cygames) | 2017 | AWS + Google Cloud |
 | [プロジェクトセカイ カラフルステージ！ feat. 初音ミク](services/project-sekai/service.yaml) | ゲーム(Colorful Palette) | 2020 | Google Cloud |
+| [ドラゴンクエストタクト](services/dragon-quest-tact/service.yaml) | ゲーム(スクウェア・エニックス / Aiming) | 2021 | Google Cloud |
