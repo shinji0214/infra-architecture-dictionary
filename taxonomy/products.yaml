@@ -22,6 +22,7 @@ products:
   amazon-ec2: { name: Amazon EC2, provider: aws, components: [vm] }
   amazon-ecr: { name: Amazon ECR, provider: aws, components: [container-registry] }
   amazon-ecs: { name: Amazon ECS, provider: aws, components: [container-orchestration] }
+  amazon-eks: { name: Amazon EKS, provider: aws, components: [container-orchestration] }
   amazon-elasticache: { name: Amazon ElastiCache, provider: aws, components: [cache] }
   aws-glue: { name: AWS Glue, provider: aws, components: [data-pipeline] }
   amazon-gamelift-flexmatch: { name: Amazon GameLift FlexMatch, provider: aws, components: [matchmaking] }
@@ -133,6 +134,7 @@ products:
   lang-java: { name: Java, provider: oss, components: [language] }
   jenkins: { name: Jenkins, provider: oss, components: [ci-cd] }
   kibana: { name: Kibana, provider: oss, components: [logging] }
+  karpenter: { name: Karpenter, provider: oss, components: [autoscaling] }
   kops: { name: kops, provider: oss, components: [iac] }
   kubernetes: { name: Kubernetes, provider: oss, components: [container-orchestration] }
   locust: { name: Locust, provider: oss, components: [load-testing] }
@@ -214,6 +216,7 @@ products:
   snowflake: { name: Snowflake, provider: vendor, components: [data-warehouse] }
   sql-server: { name: SQL Server, provider: vendor, components: [relational-db] }
   ibm-storwize-v5000: { name: Storwize V5000, provider: vendor, components: [storage-appliance] }
+  tidb-cloud: { name: TiDB Cloud, provider: vendor, components: [distributed-sql] }
   terraform: { name: Terraform, provider: vendor, components: [iac] }
   texas-memory-systems-ramsan: { name: Texas Memory Systems RamSan, provider: vendor, components: [storage-appliance] }
   # --- 自社製(各サービスの会社が作ったもの)

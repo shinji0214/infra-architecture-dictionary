@@ -1,0 +1,24 @@
+# monster-hunter-wilds 2025-07 の構成図(サイト表示用)。中身は同じフォルダの 2025-07.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  eks: "Amazon EKS" {
+    class: group
+    lobby: "ロビー・集会所の同期通信\nKarpenter でノードに展開\n東京・アジア・米国・ヨーロッパ" {class: svc-changed; icon: ../../../site/diagram/icons/generic/servers.svg; width: 207}
+  }
+  api: "API サーバー AWS Fargate\n非同期通信 約500 Pod" {class: svc-changed; icon: ../../../site/diagram/icons/generic/server.svg; width: 176}
+  ddb: "Amazon DynamoDB\nユーザーデータの大半" {class: svc-changed; icon: ../../../site/diagram/icons/aws/dynamodb.svg; width: 142}
+}
+player: "プレイヤー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 77}
+tidb: "TiDB Cloud Dedicated\n救難信号のクエスト検索\nTTL 約1時間" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 155}
+
+player -> aws.eks.lobby: "自分の地域につなぐ\n資源が足りないときは別の地域へ" {class: flow}
+player -> aws.api: "(記事に記載なし)" {class: unknown-edge}
+aws.api -> tidb: "検索" {class: flow}
+aws.api -> aws.ddb: "(記事に記載なし)" {class: unknown-edge}
+aws.eks.lobby -> aws.ddb: "(記事に記載なし)" {class: unknown-edge}
