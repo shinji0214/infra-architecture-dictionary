@@ -20,14 +20,14 @@
 | [DB の自動フェイルオーバー型](#db-failover) | DB の障害を検知して、待機系に自動で切り替える。 | 2 |
 | [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 7 |
 | [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 9 |
-| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 17 |
+| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 18 |
 | [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 9 |
 | [モノリス型](#monolith) | 1つの大きなアプリケーションが、ほぼすべての機能を受け持つ。 | 6 |
 | [セル(Pod)分割型](#cell-architecture) | サーバー群を独立した小さな単位(セル・Pod)に分け、障害の影響をその単位に閉じ込める。 | 3 |
 | [複数リージョン(複数拠点)で提供する型](#multi-region) | 同じ構成を複数のリージョンやデータセンターに置き、ユーザーの近くから提供したり負荷を分けたりする。 | 9 |
 | [待機系データセンター(DR)型](#active-standby-dr) | 本番とは別の拠点に待機系を置き、災害や大障害のときに切り替える。 | 3 |
 | [少数の高性能サーバー(スケールアップ)型](#scale-up) | 台数を増やすより、1台のサーバーを大きく速くして処理を受け止める。 | 7 |
-| [常時接続のリアルタイム配信型](#realtime-push) | クライアントと WebSocket などでつなぎっぱなしにし、サーバーから変化をすぐに送る。 | 8 |
+| [常時接続のリアルタイム配信型](#realtime-push) | クライアントと WebSocket などでつなぎっぱなしにし、サーバーから変化をすぐに送る。 | 9 |
 | [状態をメモリに持つサービス型](#stateful-service) | ドキュメントやチャンネルなどの単位を特定のサーバー(プロセス・アクター)に専属させ、状態をメモリに持って処理する。 | 4 |
 | [メタデータとファイル本体の分離型](#metadata-blob-split) | ファイルの中身はオブジェクトストレージなどに、名前・場所などのメタデータはDBに分けて持つ。 | 4 |
 | [入口のゲートウェイ・振り分け層型](#gateway-layer) | クライアントと後段のサービスの間に層を置き、認証・レート制限・振り分けをまとめて行う。 | 6 |
@@ -296,6 +296,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [PlayStation Network 2021](../services/playstation-network/snapshots/2021.md): PS5 のアクティビティ機能をイベント駆動の約40サービスで
 - [Pokémon GO 2016](../services/pokemon-go/snapshots/2016.md): 配信直後、想定の50倍を GKE と Cloud Datastore で受ける
 - [Pokémon GO 2021](../services/pokemon-go/snapshots/2021.md): DB を Spanner に、ログと分析のパイプライン
+- [プロジェクトセカイ カラフルステージ！ feat. 初音ミク 2020](../services/project-sekai/snapshots/2020.md): バーチャルライブのリアルタイム通信を GKE 上の Diarkis へ
 - [Roblox 2023](../services/roblox/snapshots/2023.md): 2つのデータセンターと約1,400台ずつのセル
 - [Shopify 2018](../services/shopify/snapshots/2018.md): Google Cloud と Kubernetes へ
 - [Stack Overflow 2025](../services/stack-overflow/snapshots/2025.md): 公開サイトを Google Cloud の Kubernetes へ
@@ -425,6 +426,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [Figma 2016](../services/figma/snapshots/2016.md): TypeScript 製のマルチプレイヤーサーバー
 - [Figma 2018](../services/figma/snapshots/2018.md): 性能が必要な部分を Rust の子プロセスへ
 - [Fortnite 2018](../services/fortnite/snapshots/2018.md): 同時接続340万人のときのバックエンド
+- [プロジェクトセカイ カラフルステージ！ feat. 初音ミク 2020](../services/project-sekai/snapshots/2020.md): バーチャルライブのリアルタイム通信を GKE 上の Diarkis へ
 - [Shadowverse 2017](../services/shadowverse/snapshots/2017.md): 対戦は Nginx と Lua でルームごとに振り分け、ログは自作エージェントで S3 へ
 - [Shadowverse: Worlds Beyond 2025](../services/shadowverse-worlds-beyond/snapshots/2025.md): パークとバトルを MagicOnion のリアルタイムサーバーで動かす
 - [Slack 2016](../services/slack/snapshots/2016.md): PHP モノリスとチーム単位でシャーディングした MySQL

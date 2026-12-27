@@ -1,0 +1,25 @@
+# project-sekai 2020 の構成図(サイト表示用)。中身は同じフォルダの 2020.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+gcp: "Google Cloud" {
+  class: cloud
+  label.near: top-center
+  diarkis: "Diarkis のクラスタ GKE・Compute Engine" {
+    class: group
+    icon: ../../../site/diagram/icons/gcp/gke.svg
+    udp: "udp の Pod" {class: changed}
+    http: "http の Pod" {class: changed}
+    mesh: "mesh の Pod" {class: changed}
+  }
+  lb: "Cloud Load Balancing" {class: node}
+  spin: "Spinnaker のクラスタ\nGKE・Compute Engine" {class: svc; icon: ../../../site/diagram/icons/gcp/gke.svg; width: 147}
+  load: "負荷試験のクラスタ\nlocust master・worker\nGKE・Compute Engine" {class: svc; icon: ../../../site/diagram/icons/gcp/gke.svg; width: 158}
+  mon: "監視サービス\nStackdriver・Monitoring・Logging" {class: node}
+}
+client: "クライアントアプリ\nUnity・Diarkis" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 129}
+
+client -> gcp.lb: "※図のみ" {class: flow}
+gcp.lb -> gcp.diarkis: "※図のみ" {class: flow}
+gcp.spin -> gcp.diarkis: "Deploy ※図のみ" {class: flow}

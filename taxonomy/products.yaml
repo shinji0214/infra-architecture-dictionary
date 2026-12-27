@@ -169,6 +169,7 @@ products:
   lang-rust: { name: Rust, provider: oss, components: [language] }
   lang-scala: { name: Scala, provider: oss, components: [language] }
   scylladb: { name: ScyllaDB, provider: oss, components: [wide-column-db] }
+  spinnaker: { name: Spinnaker, provider: oss, components: [ci-cd] }
   telegraf: { name: Telegraf, provider: oss, components: [monitoring] }
   lang-typescript: { name: TypeScript, provider: oss, components: [language] }
   unicorn: { name: Unicorn, provider: oss, components: [app-server] }
@@ -183,6 +184,7 @@ products:
   cloudflare: { name: Cloudflare, provider: vendor, components: [cdn, security-edge] }
   cloudsmith: { name: Cloudsmith, provider: vendor, components: [artifact-repository] }
   datadog: { name: Datadog, provider: vendor, components: [monitoring, tracing] }
+  diarkis: { name: Diarkis, provider: vendor, components: [realtime-protocol] }
   edgecast: { name: EdgeCast, provider: vendor, components: [cdn] }
   steam: { name: Steam(Steamworks), provider: vendor, components: [game-backend, matchmaking] }
   unreal-engine: { name: Unreal Engine, provider: vendor, components: [game-engine] }
