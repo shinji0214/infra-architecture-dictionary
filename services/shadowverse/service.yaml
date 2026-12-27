@@ -1,0 +1,12 @@
+id: shadowverse
+name: Shadowverse
+category: game
+genres: [game, card]
+summary: >
+  Cygames のデジタルカードゲーム(2016年開始)。AWS 上で、対戦の WebSocket を Nginx と Lua で作ったロードバランサーでルームごとに振り分け、
+  ログは自作の転送エージェントで S3 に集めて Athena・Redshift・BigQuery などで分析していた。
+  後継作は別のサービス Shadowverse: Worlds Beyond として載せている。
+timeline:
+  - year: 2017
+    event: DAU 100万人を超えたころの構成(AWS Summit Tokyo 2017 の講演)
+    snapshot: "2017"

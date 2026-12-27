@@ -97,3 +97,4 @@
 | [Guild Wars 2](services/guild-wars-2/service.yaml) | ゲーム(ArenaNet) | 2017 / 2020 | 自社DC + AWS → AWS |
 | [信長の野望 出陣](services/nobunaga-shutsujin/service.yaml) | ゲーム(コーエーテクモゲームス) | 2026 | AWS |
 | [Shadowverse: Worlds Beyond](services/shadowverse-worlds-beyond/service.yaml) | ゲーム(Cygames) | 2025 | 不明 |
+| [Shadowverse](services/shadowverse/service.yaml) | ゲーム(Cygames) | 2017 | AWS + Google Cloud |

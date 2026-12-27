@@ -101,6 +101,7 @@ products:
   # --- オープンソース
   agones: { name: Agones, provider: oss, components: [game-server-hosting] }
   apache-cassandra: { name: Apache Cassandra, provider: oss, components: [wide-column-db] }
+  apache-http-server: { name: Apache HTTP Server, provider: oss, components: [app-server] }
   apache-kafka: { name: Apache Kafka, provider: oss, components: [event-streaming] }
   apache-mesos: { name: Apache Mesos, provider: oss, components: [container-orchestration] }
   apache-solr: { name: Apache Solr, provider: oss, components: [search-engine] }
@@ -198,6 +199,7 @@ products:
   lenovo-x880: { name: Lenovo x880, provider: vendor, components: [bare-metal] }
   level3-cdn: { name: Level 3(CDN), provider: vendor, components: [cdn] }
   lightstep: { name: Lightstep, provider: vendor, components: [tracing] }
+  mackerel: { name: Mackerel, provider: vendor, components: [monitoring] }
   octopus-deploy: { name: Octopus Deploy, provider: vendor, components: [ci-cd] }
   openai-llm: { name: OpenAI のモデル, provider: vendor, components: [llm] }
   pagerduty: { name: PagerDuty, provider: vendor, components: [alerting] }
@@ -211,6 +213,8 @@ products:
   terraform: { name: Terraform, provider: vendor, components: [iac] }
   texas-memory-systems-ramsan: { name: Texas Memory Systems RamSan, provider: vendor, components: [storage-appliance] }
   # --- 自社製(各サービスの会社が作ったもの)
+  cygames-porter: { name: Porter(Cygames), provider: in-house, components: [logging] }
+  cygames-stalker: { name: Stalker(Cygames), provider: in-house, components: [logging] }
   riot-admiral: { name: Admiral(Riot Games), provider: in-house, components: [container-orchestration] }
   riot-analytics-platform: { name: Analytics Platform(Riot Games), provider: in-house, components: [data-warehouse] }
   chaos-agents-server: { name: Chaos Agents Server Application, provider: in-house, components: [game-server] }
