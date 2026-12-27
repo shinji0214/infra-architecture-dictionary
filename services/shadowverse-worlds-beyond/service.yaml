@@ -1,0 +1,13 @@
+id: shadowverse-worlds-beyond
+name: "Shadowverse: Worlds Beyond"
+category: game
+genres: [game, card]
+platforms: [mobile, pc]
+summary: >
+  Cygames のデジタルカードゲーム(2025年6月開始)。前作 Shadowverse でクライアントと Node.js のサーバーが分け持っていた
+  バトルの処理を C# の MagicOnion のサーバーへ移し、プレイヤーが集まって交流する「パーク」もリアルタイムサーバーで動かす例。
+timeline:
+  - year: 2025
+    month: 6
+    event: サービス開始。パークとバトルを MagicOnion のリアルタイムサーバーで動かす
+    snapshot: "2025"

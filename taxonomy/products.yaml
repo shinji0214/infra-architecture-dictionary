@@ -116,6 +116,7 @@ products:
   dapper: { name: Dapper, provider: oss, components: [orm] }
   django: { name: Django, provider: oss, components: [web-framework] }
   docker: { name: Docker, provider: oss, components: [container] }
+  dframe: { name: DFrame, provider: oss, components: [load-testing] }
   drbd: { name: DRBD, provider: oss, components: [replicated-storage] }
   dropwizard: { name: Dropwizard, provider: oss, components: [web-framework] }
   elasticsearch: { name: Elasticsearch, provider: oss, components: [search-engine] }
@@ -136,6 +137,7 @@ products:
   locust: { name: Locust, provider: oss, components: [load-testing] }
   lang-lua: { name: Lua, provider: oss, components: [language] }
   lxc: { name: LXC, provider: oss, components: [container] }
+  magiconion: { name: MagicOnion, provider: oss, components: [rpc, realtime-protocol] }
   membase: { name: Membase, provider: oss, components: [key-value-store] }
   memcached: { name: Memcached, provider: oss, components: [cache] }
   mongodb: { name: MongoDB, provider: oss, components: [document-db] }
@@ -183,6 +185,7 @@ products:
   edgecast: { name: EdgeCast, provider: vendor, components: [cdn] }
   steam: { name: Steam(Steamworks), provider: vendor, components: [game-backend, matchmaking] }
   unreal-engine: { name: Unreal Engine, provider: vendor, components: [game-engine] }
+  unity: { name: Unity, provider: vendor, components: [game-engine] }
   epic-online-services: { name: Epic Online Services, provider: vendor, components: [game-backend] }
   fortinet-firewall: { name: Fortinet のファイアウォール, provider: vendor, components: [network-hardware] }
   github-platform: { name: GitHub, provider: vendor, components: [version-control] }
