@@ -84,7 +84,7 @@
 | [Domino Adventures](services/domino-adventures/service.yaml) | ゲーム(Harmony Games) | 2024 | AWS |
 | [Deadhaus Sonata](services/deadhaus-sonata/service.yaml) | ゲーム(Apocalypse Studios) | 2020 | AWS |
 | [原神(Genshin Impact)](services/genshin-impact/service.yaml) | ゲーム(miHoYo) | 2020 | Alibaba Cloud |
-| [モンスターハンターワイルズ](services/monster-hunter-wilds/service.yaml) | ゲーム(カプコン) | 2025 | Azure |
+| [モンスターハンターワイルズ](services/monster-hunter-wilds/service.yaml) | ゲーム(カプコン) | 2025 / 2025-07 | Azure + AWS |
 | [Call of Duty League](services/call-of-duty-league/service.yaml) | ゲーム(Activision Blizzard) | 2021 | Google Cloud |
 | [Minecraft Realms](services/minecraft-realms/service.yaml) | ゲーム(Mojang / Microsoft) | 2014 / 2020 | AWS → Azure |
 | [スーパーマリオラン](services/super-mario-run/service.yaml) | ゲーム(任天堂 / DeNA) | 2016 | Google Cloud |
@@ -96,3 +96,7 @@
 | [Forza Horizon 5](services/forza-horizon-5/service.yaml) | ゲーム(Playground Games / Xbox Game Studios) | 2021 | Azure |
 | [Guild Wars 2](services/guild-wars-2/service.yaml) | ゲーム(ArenaNet) | 2017 / 2020 | 自社DC + AWS → AWS |
 | [信長の野望 出陣](services/nobunaga-shutsujin/service.yaml) | ゲーム(コーエーテクモゲームス) | 2026 | AWS |
+| [Shadowverse: Worlds Beyond](services/shadowverse-worlds-beyond/service.yaml) | ゲーム(Cygames) | 2025 | 不明 |
+| [Shadowverse](services/shadowverse/service.yaml) | ゲーム(Cygames) | 2017 | AWS + Google Cloud |
+| [プロジェクトセカイ カラフルステージ！ feat. 初音ミク](services/project-sekai/service.yaml) | ゲーム(Colorful Palette) | 2020 | Google Cloud |
+| [ドラゴンクエストタクト](services/dragon-quest-tact/service.yaml) | ゲーム(スクウェア・エニックス / Aiming) | 2021 | Google Cloud |

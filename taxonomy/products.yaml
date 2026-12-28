@@ -22,6 +22,7 @@ products:
   amazon-ec2: { name: Amazon EC2, provider: aws, components: [vm] }
   amazon-ecr: { name: Amazon ECR, provider: aws, components: [container-registry] }
   amazon-ecs: { name: Amazon ECS, provider: aws, components: [container-orchestration] }
+  amazon-eks: { name: Amazon EKS, provider: aws, components: [container-orchestration] }
   amazon-elasticache: { name: Amazon ElastiCache, provider: aws, components: [cache] }
   aws-glue: { name: AWS Glue, provider: aws, components: [data-pipeline] }
   amazon-gamelift-flexmatch: { name: Amazon GameLift FlexMatch, provider: aws, components: [matchmaking] }
@@ -101,6 +102,7 @@ products:
   # --- オープンソース
   agones: { name: Agones, provider: oss, components: [game-server-hosting] }
   apache-cassandra: { name: Apache Cassandra, provider: oss, components: [wide-column-db] }
+  apache-http-server: { name: Apache HTTP Server, provider: oss, components: [app-server] }
   apache-kafka: { name: Apache Kafka, provider: oss, components: [event-streaming] }
   apache-mesos: { name: Apache Mesos, provider: oss, components: [container-orchestration] }
   apache-solr: { name: Apache Solr, provider: oss, components: [search-engine] }
@@ -116,6 +118,7 @@ products:
   dapper: { name: Dapper, provider: oss, components: [orm] }
   django: { name: Django, provider: oss, components: [web-framework] }
   docker: { name: Docker, provider: oss, components: [container] }
+  dframe: { name: DFrame, provider: oss, components: [load-testing] }
   drbd: { name: DRBD, provider: oss, components: [replicated-storage] }
   dropwizard: { name: Dropwizard, provider: oss, components: [web-framework] }
   elasticsearch: { name: Elasticsearch, provider: oss, components: [search-engine] }
@@ -131,11 +134,13 @@ products:
   lang-java: { name: Java, provider: oss, components: [language] }
   jenkins: { name: Jenkins, provider: oss, components: [ci-cd] }
   kibana: { name: Kibana, provider: oss, components: [logging] }
+  karpenter: { name: Karpenter, provider: oss, components: [autoscaling] }
   kops: { name: kops, provider: oss, components: [iac] }
   kubernetes: { name: Kubernetes, provider: oss, components: [container-orchestration] }
   locust: { name: Locust, provider: oss, components: [load-testing] }
   lang-lua: { name: Lua, provider: oss, components: [language] }
   lxc: { name: LXC, provider: oss, components: [container] }
+  magiconion: { name: MagicOnion, provider: oss, components: [rpc, realtime-protocol] }
   membase: { name: Membase, provider: oss, components: [key-value-store] }
   memcached: { name: Memcached, provider: oss, components: [cache] }
   mongodb: { name: MongoDB, provider: oss, components: [document-db] }
@@ -154,6 +159,7 @@ products:
   pgq: { name: PgQ, provider: oss, components: [message-queue] }
   lang-php: { name: PHP, provider: oss, components: [language] }
   postgresql: { name: PostgreSQL, provider: oss, components: [relational-db] }
+  prometheus: { name: Prometheus, provider: oss, components: [monitoring] }
   proxysql: { name: ProxySQL, provider: oss, components: [db-proxy] }
   lang-python: { name: Python, provider: oss, components: [language] }
   rabbitmq: { name: RabbitMQ, provider: oss, components: [message-queue] }
@@ -166,8 +172,10 @@ products:
   lang-rust: { name: Rust, provider: oss, components: [language] }
   lang-scala: { name: Scala, provider: oss, components: [language] }
   scylladb: { name: ScyllaDB, provider: oss, components: [wide-column-db] }
+  spinnaker: { name: Spinnaker, provider: oss, components: [ci-cd] }
   telegraf: { name: Telegraf, provider: oss, components: [monitoring] }
   lang-typescript: { name: TypeScript, provider: oss, components: [language] }
+  thanos: { name: Thanos, provider: oss, components: [monitoring] }
   unicorn: { name: Unicorn, provider: oss, components: [app-server] }
   vitess: { name: Vitess, provider: oss, components: [db-proxy, sharding] }
   websocket: { name: WebSocket, provider: oss, components: [realtime-protocol] }
@@ -180,9 +188,11 @@ products:
   cloudflare: { name: Cloudflare, provider: vendor, components: [cdn, security-edge] }
   cloudsmith: { name: Cloudsmith, provider: vendor, components: [artifact-repository] }
   datadog: { name: Datadog, provider: vendor, components: [monitoring, tracing] }
+  diarkis: { name: Diarkis, provider: vendor, components: [realtime-protocol] }
   edgecast: { name: EdgeCast, provider: vendor, components: [cdn] }
   steam: { name: Steam(Steamworks), provider: vendor, components: [game-backend, matchmaking] }
   unreal-engine: { name: Unreal Engine, provider: vendor, components: [game-engine] }
+  unity: { name: Unity, provider: vendor, components: [game-engine] }
   epic-online-services: { name: Epic Online Services, provider: vendor, components: [game-backend] }
   fortinet-firewall: { name: Fortinet のファイアウォール, provider: vendor, components: [network-hardware] }
   github-platform: { name: GitHub, provider: vendor, components: [version-control] }
@@ -195,6 +205,7 @@ products:
   lenovo-x880: { name: Lenovo x880, provider: vendor, components: [bare-metal] }
   level3-cdn: { name: Level 3(CDN), provider: vendor, components: [cdn] }
   lightstep: { name: Lightstep, provider: vendor, components: [tracing] }
+  mackerel: { name: Mackerel, provider: vendor, components: [monitoring] }
   octopus-deploy: { name: Octopus Deploy, provider: vendor, components: [ci-cd] }
   openai-llm: { name: OpenAI のモデル, provider: vendor, components: [llm] }
   pagerduty: { name: PagerDuty, provider: vendor, components: [alerting] }
@@ -205,9 +216,12 @@ products:
   snowflake: { name: Snowflake, provider: vendor, components: [data-warehouse] }
   sql-server: { name: SQL Server, provider: vendor, components: [relational-db] }
   ibm-storwize-v5000: { name: Storwize V5000, provider: vendor, components: [storage-appliance] }
+  tidb-cloud: { name: TiDB Cloud, provider: vendor, components: [distributed-sql] }
   terraform: { name: Terraform, provider: vendor, components: [iac] }
   texas-memory-systems-ramsan: { name: Texas Memory Systems RamSan, provider: vendor, components: [storage-appliance] }
   # --- 自社製(各サービスの会社が作ったもの)
+  cygames-porter: { name: Porter(Cygames), provider: in-house, components: [logging] }
+  cygames-stalker: { name: Stalker(Cygames), provider: in-house, components: [logging] }
   riot-admiral: { name: Admiral(Riot Games), provider: in-house, components: [container-orchestration] }
   riot-analytics-platform: { name: Analytics Platform(Riot Games), provider: in-house, components: [data-warehouse] }
   chaos-agents-server: { name: Chaos Agents Server Application, provider: in-house, components: [game-server] }

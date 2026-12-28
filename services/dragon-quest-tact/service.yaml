@@ -1,0 +1,17 @@
+id: dragon-quest-tact
+name: ドラゴンクエストタクト
+category: game
+genres: [game, rpg]
+platforms: [mobile]
+summary: >
+  スクウェア・エニックスと Aiming のタクティカル RPG(2020年7月開始、グローバル版は2021年1月)。
+  ユーザーのリクエストは GKE、MySQL や Redis のようなステートフルなサーバーは Compute Engine で動かし、
+  想定の約5倍の初日の負荷を受け止めた例。グローバル版は米国リージョンから各地へ配信する。
+timeline:
+  - year: 2020
+    month: 7
+    event: 国内でサービス開始
+  - year: 2021
+    month: 1
+    event: グローバル版の正式リリース。記事(2021年6月)時点の構成
+    snapshot: "2021"

@@ -1,0 +1,49 @@
+# shadowverse 2017 の構成図(サイト表示用)。中身は同じフォルダの 2017.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  elb: "Elastic Load Balancing\nLayer 4" {class: svc; icon: ../../../site/diagram/icons/aws/elb.svg; width: 166}
+  lua: "Nginx と Lua の\nロードバランサー\nルーム ID で振り分け" {class: node}
+  node: "Node.js\n対戦の WebSocket" {class: node}
+  web: "Apache と PHP\nHTTPS" {class: node}
+  mysql: "MySQL" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg}
+  cache: "Memcached・Redis" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 123}
+  sqs: "Amazon SQS" {class: svc; icon: ../../../site/diagram/icons/aws/sqs.svg; width: 82}
+  worker: "PHP の Worker サーバー\nリプレイ" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 161}
+  proxy: "Log Proxy" {class: node}
+  agent: "Stalker・Porter\n自作のログ転送" {class: node}
+  s3: "Amazon S3\nリプレイ・ログ" {class: svc; icon: ../../../site/diagram/icons/aws/s3.svg; width: 103}
+  proc: "AWS Lambda・Amazon ECS\nログの処理" {class: svc; icon: ../../../site/diagram/icons/aws/lambda.svg; width: 165}
+  athena: "Amazon Athena" {class: svc; icon: ../../../site/diagram/icons/aws/athena.svg; width: 103}
+  agg: "Aurora・Redshift\nログの集計" {class: svc; icon: ../../../site/diagram/icons/aws/redshift.svg; width: 123}
+}
+gcp: "Google Cloud" {
+  class: cloud
+  label.near: top-center
+  bq: "Cloud Storage・BigQuery" {class: svc; icon: ../../../site/diagram/icons/gcp/bigquery.svg; width: 172}
+}
+client: "クライアント" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 90}
+viz: "Kibana・Mackerel" {class: node}
+
+client -> aws.elb: "(資料から読み取れず)" {class: unknown-edge}
+aws.elb -> aws.lua: "(資料から読み取れず)" {class: unknown-edge}
+aws.lua -> aws.node: "ルーム ID で振り分け" {class: flow}
+aws.elb -> aws.web: "(資料から読み取れず)" {class: unknown-edge}
+aws.web -> aws.mysql: "(資料から読み取れず)" {class: unknown-edge}
+aws.web -> aws.cache: "(資料から読み取れず)" {class: unknown-edge}
+aws.web -> aws.sqs: "リプレイ (順番は読み取れず)" {class: unknown-edge}
+aws.sqs -> aws.worker: "(資料から読み取れず)" {class: unknown-edge}
+aws.worker -> aws.s3: "対戦データ (資料から読み取れず)" {class: unknown-edge}
+aws.web -> aws.proxy: "ログ" {class: flow}
+aws.proxy -> aws.agent: "(資料から読み取れず)" {class: unknown-edge}
+aws.agent -> aws.s3: "ログを送る" {class: flow}
+aws.s3 -> aws.proc: "(資料から読み取れず)" {class: unknown-edge}
+aws.athena -> aws.s3: "SQL で分析" {class: flow}
+aws.proc -> aws.agg: "(資料から読み取れず)" {class: unknown-edge}
+aws.proc -> gcp.bq: "(資料から読み取れず)" {class: unknown-edge}
+aws.agg -> viz: "(資料から読み取れず)" {class: unknown-edge}

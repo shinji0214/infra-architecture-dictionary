@@ -5,7 +5,12 @@ genres: [game, action, coop]
 summary: >
   カプコンのハンティングアクション(2025年2月発売)。シリーズ初のクロスプレイで、プレイヤーをつないで4人のパーティーにまとめる部分を
   Azure PlayFab に任せ、P2P でつなぎ、つながらないときは中継や再試行で補う例。
+  サーバー側は主に AWS で、EKS・Fargate・DynamoDB・TiDB を使い、ロビーのサーバーを4つの地域に置いている。
 timeline:
   - year: 2025
     event: 2月に発売。Azure PlayFab で4人のパーティーを作り P2P でつなぐ。発売直後の同時接続は100万超
     snapshot: "2025"
+  - year: 2025
+    month: 7
+    event: AWS 側のバックエンド(EKS・Fargate・DynamoDB・TiDB、4地域のロビー)を紹介した記事の時点
+    snapshot: "2025-07"

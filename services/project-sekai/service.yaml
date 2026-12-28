@@ -1,0 +1,16 @@
+id: project-sekai
+name: プロジェクトセカイ カラフルステージ！ feat. 初音ミク
+category: game
+genres: [game, rhythm]
+platforms: [mobile]
+summary: >
+  Colorful Palette のリズムゲーム(2020年9月開始)。バーチャルライブのリアルタイム通信を、一般的な SaaS 型のエンジンから
+  GKE 上で動くリアルタイム通信エンジン Diarkis に切り替え、カウントダウンライブで約10万人に迫る同時接続を受け止めた例。
+timeline:
+  - year: 2020
+    month: 9
+    event: サービス開始(リアルタイム通信は一般的な SaaS 型のエンジン)
+  - year: 2020
+    month: 10
+    event: GKE 上の Diarkis への切り替えを始める(年内に完成させる計画)
+    snapshot: "2020"
