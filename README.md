@@ -96,7 +96,7 @@
 | [Forza Horizon 5](services/forza-horizon-5/service.yaml) | ゲーム(Playground Games / Xbox Game Studios) | 2021 | Azure |
 | [Guild Wars 2](services/guild-wars-2/service.yaml) | ゲーム(ArenaNet) | 2017 / 2020 | 自社DC + AWS → AWS |
 | [信長の野望 出陣](services/nobunaga-shutsujin/service.yaml) | ゲーム(コーエーテクモゲームス) | 2026 | AWS |
-| [Shadowverse: Worlds Beyond](services/shadowverse-worlds-beyond/service.yaml) | ゲーム(Cygames) | 2025 | 不明 |
+| [Shadowverse: Worlds Beyond](services/shadowverse-worlds-beyond/service.yaml) | ゲーム(Cygames) | 2025 | AWS |
 | [Shadowverse](services/shadowverse/service.yaml) | ゲーム(Cygames) | 2017 | AWS + Google Cloud |
 | [プロジェクトセカイ カラフルステージ！ feat. 初音ミク](services/project-sekai/service.yaml) | ゲーム(Colorful Palette) | 2020 | Google Cloud |
 | [ドラゴンクエストタクト](services/dragon-quest-tact/service.yaml) | ゲーム(スクウェア・エニックス / Aiming) | 2021 | Google Cloud |

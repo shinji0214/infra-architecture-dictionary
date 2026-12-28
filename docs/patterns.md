@@ -20,7 +20,7 @@
 | [DB の自動フェイルオーバー型](#db-failover) | DB の障害を検知して、待機系に自動で切り替える。 | 2 |
 | [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 7 |
 | [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 10 |
-| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 20 |
+| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 21 |
 | [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 9 |
 | [モノリス型](#monolith) | 1つの大きなアプリケーションが、ほぼすべての機能を受け持つ。 | 6 |
 | [セル(Pod)分割型](#cell-architecture) | サーバー群を独立した小さな単位(セル・Pod)に分け、障害の影響をその単位に閉じ込める。 | 3 |
@@ -57,7 +57,7 @@
 - [Minecraft Realms 2020](../services/minecraft-realms/snapshots/2020.md): ゲームサーバーを PlayFab へ、データとサービスを Azure へ
 - [New World 2021](../services/new-world/snapshots/2021.md): 格子に分けた世界を EC2 のハブでシミュレーション
 - [Predecessor 2024](../services/predecessor/snapshots/2024.md): Pragma のバックエンドと Amazon GameLift の4リージョン
-- [Shadowverse: Worlds Beyond 2025](../services/shadowverse-worlds-beyond/snapshots/2025.md): パークとバトルを MagicOnion のリアルタイムサーバーで動かす
+- [Shadowverse: Worlds Beyond 2025](../services/shadowverse-worlds-beyond/snapshots/2025.md): パークとバトルを MagicOnion のリアルタイムサーバーで、永続データは TiDB Cloud に
 - [Sky: Children of the Light 2023](../services/sky-children-of-the-light/snapshots/2023.md): 8人ずつの部屋を共有させて、1台のサーバーに1万人のコンサート
 - [VALORANT 2020](../services/valorant/snapshots/2020.md): 1台のホストに108試合を目標に128ティックの試合を詰め込む
 
@@ -302,6 +302,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [Pokémon GO 2021](../services/pokemon-go/snapshots/2021.md): DB を Spanner に、ログと分析のパイプライン
 - [プロジェクトセカイ カラフルステージ！ feat. 初音ミク 2020](../services/project-sekai/snapshots/2020.md): バーチャルライブのリアルタイム通信を GKE 上の Diarkis へ
 - [Roblox 2023](../services/roblox/snapshots/2023.md): 2つのデータセンターと約1,400台ずつのセル
+- [Shadowverse: Worlds Beyond 2025](../services/shadowverse-worlds-beyond/snapshots/2025.md): パークとバトルを MagicOnion のリアルタイムサーバーで、永続データは TiDB Cloud に
 - [Shopify 2018](../services/shopify/snapshots/2018.md): Google Cloud と Kubernetes へ
 - [Stack Overflow 2025](../services/stack-overflow/snapshots/2025.md): 公開サイトを Google Cloud の Kubernetes へ
 - [ストリートファイター6 2023](../services/street-fighter-6/snapshots/2023.md): 4リージョンの GKE をメッシュでつなぎ、DB は Spanner 1か所
@@ -433,7 +434,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [Fortnite 2018](../services/fortnite/snapshots/2018.md): 同時接続340万人のときのバックエンド
 - [プロジェクトセカイ カラフルステージ！ feat. 初音ミク 2020](../services/project-sekai/snapshots/2020.md): バーチャルライブのリアルタイム通信を GKE 上の Diarkis へ
 - [Shadowverse 2017](../services/shadowverse/snapshots/2017.md): 対戦は Nginx と Lua でルームごとに振り分け、ログは自作エージェントで S3 へ
-- [Shadowverse: Worlds Beyond 2025](../services/shadowverse-worlds-beyond/snapshots/2025.md): パークとバトルを MagicOnion のリアルタイムサーバーで動かす
+- [Shadowverse: Worlds Beyond 2025](../services/shadowverse-worlds-beyond/snapshots/2025.md): パークとバトルを MagicOnion のリアルタイムサーバーで、永続データは TiDB Cloud に
 - [Slack 2016](../services/slack/snapshots/2016.md): PHP モノリスとチーム単位でシャーディングした MySQL
 - [Slack 2023](../services/slack/snapshots/2023.md): Channel Server 群のリアルタイム層と AZ 単位のセル構成
 

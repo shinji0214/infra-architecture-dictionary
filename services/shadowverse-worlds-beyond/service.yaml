@@ -6,6 +6,7 @@ platforms: [mobile, pc]
 summary: >
   Cygames のデジタルカードゲーム(2025年6月開始)。前作 Shadowverse でクライアントと Node.js のサーバーが分け持っていた
   バトルの処理を C# の MagicOnion のサーバーへ移し、プレイヤーが集まって交流する「パーク」もリアルタイムサーバーで動かす例。
+  サーバーの基盤は AWS の Fargate(API サーバー)と EC2(リアルタイム通信サーバー)で、永続データは TiDB Cloud に置く。
 timeline:
   - year: 2025
     month: 6
