@@ -1,22 +1,39 @@
 # shadowverse-worlds-beyond 2025 の構成図(サイト表示用)。中身は同じフォルダの 2025.md の「構成図」と同じにする。
 # site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
 ...@../../../site/diagram/style
-direction: right
+direction: down
 
-rt: "リアルタイムサーバー MagicOnion" {
-  class: group
-  park: "パークのサーバー群\n1台で複数の空間を並列\n1空間に最大100人" {class: svc-changed; icon: ../../../site/diagram/icons/generic/servers.svg; width: 149}
-  relay: "中継サーバー" {class: svc-changed; icon: ../../../site/diagram/icons/generic/server.svg; width: 90}
-  battle: "バトルのサーバー群\nカードの能力を計算" {class: svc-changed; icon: ../../../site/diagram/icons/generic/servers.svg; width: 129}
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  rt: "リアルタイム通信サーバー Amazon EC2\nMagicOnion・コンテンツごとにクラスター" {
+    class: group
+    icon: ../../../site/diagram/icons/aws/ec2.svg
+    park: "パークのサーバー群\n1台で複数の空間を並列\n1空間に最大100人" {class: svc-changed; icon: ../../../site/diagram/icons/generic/servers.svg; width: 149}
+    relay: "中継サーバー" {class: svc-changed; icon: ../../../site/diagram/icons/generic/server.svg; width: 90}
+    battle: "バトルのサーバー群\nカードの能力を計算" {class: svc-changed; icon: ../../../site/diagram/icons/generic/servers.svg; width: 129}
+  }
+  alb: "ALB" {class: changed}
+  api: "API サーバー AWS Fargate\nREST API・PHP" {class: svc-changed; icon: ../../../site/diagram/icons/generic/server.svg; width: 176}
+  ialb: "内部用の ALB" {class: changed}
+  iapi: "内部用の API サーバー\nAWS Fargate" {class: svc-changed; icon: ../../../site/diagram/icons/generic/server.svg; width: 151}
+  cache: "Amazon ElastiCache" {class: svc-changed; icon: ../../../site/diagram/icons/aws/elasticache.svg; width: 138}
 }
 client: "クライアント\nスマートフォン・PC\nUnity" {class: svc; icon: ../../../site/diagram/icons/generic/mobile-client.svg; width: 130}
-api: "API サーバー\nリアルタイムでない通信" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 155}
+tidb: "TiDB Cloud\n永続データ" {class: svc-changed; icon: ../../../site/diagram/icons/generic/database.svg; width: 152}
 
-client -> api: "(資料に記載なし)" {class: unknown-edge}
-client -> rt.park: "キャラの座標をやりとり" {class: flow}
-rt.park -> rt.relay: "ルール・対戦相手の情報 HTTP" {class: flow}
-rt.relay -> rt.battle: "HTTP" {class: flow}
-rt.battle -> rt.park: "観戦用のバトルの情報" {class: flow}
-rt.park -> client: "観戦用のバトルの情報" {class: flow}
-client -> rt.battle: "カード操作 (経路は資料に記載なし)" {class: unknown-edge}
-rt.battle -> client: "演出の情報 (経路は資料に記載なし)" {class: unknown-edge}
+client -> aws.alb: "REST API" {class: flow}
+aws.alb -> aws.api: {class: flow}
+aws.ialb -> aws.iapi: {class: flow}
+aws.api -> aws.ialb: "(資料に記載なし)" {class: unknown-edge}
+aws.api -> aws.cache: "(資料に記載なし)" {class: unknown-edge}
+aws.api -> tidb: "VPC ピアリング" {class: flow}
+client -> aws.rt.park: "キャラの座標をやりとり" {class: flow}
+aws.rt.park -> aws.rt.relay: "ルール・対戦相手の情報 HTTP" {class: flow}
+aws.rt.relay -> aws.rt.battle: "HTTP" {class: flow}
+aws.rt.battle -> aws.rt.park: "観戦用のバトルの情報" {class: flow}
+aws.rt.park -> client: "観戦用のバトルの情報" {class: flow}
+client -> aws.rt.battle: "カード操作 (経路は資料に記載なし)" {class: unknown-edge}
+aws.rt.battle -> client: "演出の情報 (経路は資料に記載なし)" {class: unknown-edge}
+aws.rt.park -> tidb: "(資料に記載なし)" {class: unknown-edge}
