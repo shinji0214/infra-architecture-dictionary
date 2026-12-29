@@ -101,3 +101,4 @@
 | [プロジェクトセカイ カラフルステージ！ feat. 初音ミク](services/project-sekai/service.yaml) | ゲーム(Colorful Palette) | 2020 | Google Cloud |
 | [ドラゴンクエストタクト](services/dragon-quest-tact/service.yaml) | ゲーム(スクウェア・エニックス / Aiming) | 2021 | Google Cloud |
 | [グランブルーファンタジー](services/granblue-fantasy/service.yaml) | ゲーム(Cygames) | 2017 | 自社DC + AWS + Google Cloud |
+| [モンスターストライク](services/monster-strike/service.yaml) | ゲーム(MIXI) | 2026 | 自社DC + AWS(移行中) |

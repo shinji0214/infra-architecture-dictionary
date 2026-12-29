@@ -101,6 +101,7 @@ products:
   polardb: { name: PolarDB, provider: alibaba-cloud, components: [relational-db] }
   # --- オープンソース
   agones: { name: Agones, provider: oss, components: [game-server-hosting] }
+  activerecord: { name: Active Record, provider: oss, components: [orm] }
   apache-cassandra: { name: Apache Cassandra, provider: oss, components: [wide-column-db] }
   apache-http-server: { name: Apache HTTP Server, provider: oss, components: [app-server] }
   apache-kafka: { name: Apache Kafka, provider: oss, components: [event-streaming] }
@@ -142,6 +143,7 @@ products:
   lxc: { name: LXC, provider: oss, components: [container] }
   magiconion: { name: MagicOnion, provider: oss, components: [rpc, realtime-protocol] }
   mha: { name: MHA for MySQL, provider: oss, components: [db-failover] }
+  mariadb: { name: MariaDB, provider: oss, components: [relational-db] }
   membase: { name: Membase, provider: oss, components: [key-value-store] }
   memcached: { name: Memcached, provider: oss, components: [cache] }
   mongodb: { name: MongoDB, provider: oss, components: [document-db] }
@@ -155,6 +157,7 @@ products:
   opentracing: { name: OpenTracing, provider: oss, components: [tracing] }
   orchestrator: { name: orchestrator, provider: oss, components: [db-failover] }
   orleans: { name: Orleans, provider: oss, components: [actor-runtime] }
+  padrino: { name: Padrino, provider: oss, components: [web-framework] }
   pgbouncer: { name: PgBouncer, provider: oss, components: [db-proxy] }
   phalcon: { name: Phalcon, provider: oss, components: [web-framework] }
   pgq: { name: PgQ, provider: oss, components: [message-queue] }
@@ -211,6 +214,7 @@ products:
   lightstep: { name: Lightstep, provider: vendor, components: [tracing] }
   mackerel: { name: Mackerel, provider: vendor, components: [monitoring] }
   netezza: { name: Netezza, provider: vendor, components: [data-warehouse] }
+  new-relic: { name: New Relic, provider: vendor, components: [monitoring] }
   octopus-deploy: { name: Octopus Deploy, provider: vendor, components: [ci-cd] }
   openai-llm: { name: OpenAI のモデル, provider: vendor, components: [llm] }
   pagerduty: { name: PagerDuty, provider: vendor, components: [alerting] }

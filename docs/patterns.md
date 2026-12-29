@@ -12,17 +12,17 @@
 | [P2P+中継サーバー型](#p2p-relay) | プレイヤー同士を直接(P2P)つなぎ、つながらないときだけ中継サーバーを通す。 | 2 |
 | [サーバーレス・PaaS の API 型](#managed-api-backend) | 常駐サーバーを自分で管理せず、API Gateway+Lambda や App Engine などのマネージドサービスで API を作る。 | 6 |
 | [CDN+静的配信型](#cdn-static-delivery) | 画像・動画・ゲームのアセットなどの静的ファイルをストレージに置き、CDN でユーザーの近くから配る。 | 5 |
-| [DB の水平シャーディング型](#db-horizontal-sharding) | ユーザーやチームなどの ID で行を分け、同じ形のテーブルを持つ複数のDBに振り分ける。 | 11 |
-| [DB の機能別分割(垂直分割)型](#db-vertical-partitioning) | 関係の強いテーブル群ごとに別のDB(クラスタ)へ移し、1台への集中を減らす。 | 2 |
+| [DB の水平シャーディング型](#db-horizontal-sharding) | ユーザーやチームなどの ID で行を分け、同じ形のテーブルを持つ複数のDBに振り分ける。 | 12 |
+| [DB の機能別分割(垂直分割)型](#db-vertical-partitioning) | 関係の強いテーブル群ごとに別のDB(クラスタ)へ移し、1台への集中を減らす。 | 3 |
 | [分散SQL(NewSQL)一本化型](#distributed-sql) | Spanner などの分散SQL DB を使い、アプリ側でシャーディングせずに書き込みを伸ばす。 | 7 |
 | [NoSQL で水平に伸ばす型](#nosql-scale-out) | Cassandra や ScyllaDB などの NoSQL にデータを分散させ、ノードを足して容量を増やす。 | 5 |
-| [書き込み1台+読み取りレプリカ型](#primary-read-replicas) | 書き込みはプライマリ1台に集め、読み取りは複製(リードレプリカ)に分散する。 | 6 |
+| [書き込み1台+読み取りレプリカ型](#primary-read-replicas) | 書き込みはプライマリ1台に集め、読み取りは複製(リードレプリカ)に分散する。 | 7 |
 | [DB の自動フェイルオーバー型](#db-failover) | DB の障害を検知して、待機系に自動で切り替える。 | 3 |
 | [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 8 |
 | [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 11 |
 | [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 21 |
 | [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 9 |
-| [モノリス型](#monolith) | 1つの大きなアプリケーションが、ほぼすべての機能を受け持つ。 | 6 |
+| [モノリス型](#monolith) | 1つの大きなアプリケーションが、ほぼすべての機能を受け持つ。 | 7 |
 | [セル(Pod)分割型](#cell-architecture) | サーバー群を独立した小さな単位(セル・Pod)に分け、障害の影響をその単位に閉じ込める。 | 3 |
 | [複数リージョン(複数拠点)で提供する型](#multi-region) | 同じ構成を複数のリージョンやデータセンターに置き、ユーザーの近くから提供したり負荷を分けたりする。 | 10 |
 | [待機系データセンター(DR)型](#active-standby-dr) | 本番とは別の拠点に待機系を置き、災害や大障害のときに切り替える。 | 3 |
@@ -146,6 +146,7 @@
 - [Fortnite 2018](../services/fortnite/snapshots/2018.md): 同時接続340万人のときのバックエンド
 - [グランブルーファンタジー 2017](../services/granblue-fantasy/snapshots/2017.md): オンプレミスのゲーム本体と、S3 に集めるログ基盤
 - [Instagram 2011](../services/instagram/snapshots/2011.md): AWS 上の Django とシャーディングした PostgreSQL
+- [モンスターストライク 2026](../services/monster-strike/snapshots/2026.md): オンプレミスの Ruby モノリスと、進行中の AWS 移行
 - [Pinterest 2012](../services/pinterest/snapshots/2012.md): MySQL の ID シャーディングに単純化
 - [Shopify 2015](../services/shopify/snapshots/2015.md): シャーディングした DB とバックアップデータセンター
 - [Shopify 2016](../services/shopify/snapshots/2016.md): ショップ群ごとに隔離した Pod と Sorting Hat
@@ -166,6 +167,7 @@
 
 - [Figma 2022](../services/figma/snapshots/2022.md): テーブル群ごとの垂直分割
 - [GitHub 2021](../services/github/snapshots/2021.md): mysql1 をスキーマドメインごとに分割
+- [モンスターストライク 2026](../services/monster-strike/snapshots/2026.md): オンプレミスの Ruby モノリスと、進行中の AWS 移行
 
 <a id="distributed-sql"></a>
 ## 分散SQL(NewSQL)一本化型(`distributed-sql`)
@@ -219,6 +221,7 @@ Cassandra や ScyllaDB などの NoSQL にデータを分散させ、ノード�
 - [ドラゴンクエストタクト 2021](../services/dragon-quest-tact/snapshots/2021.md): リクエストは GKE、MySQL と Redis は Compute Engine
 - [Figma 2020](../services/figma/snapshots/2020.md): 1台の大きな RDS Postgres が限界に
 - [Instagram 2015](../services/instagram/snapshots/2015.md): 1か所から3か所のデータセンターへ
+- [モンスターストライク 2026](../services/monster-strike/snapshots/2026.md): オンプレミスの Ruby モノリスと、進行中の AWS 移行
 - [Pinterest 2011](../services/pinterest/snapshots/2011.md): AWS へ移り、NoSQL を含む多数の技術を併用
 
 <a id="db-failover"></a>
@@ -346,6 +349,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 
 - [Character.AI 2024](../services/character-ai/snapshots/2024.md): Django の一枚岩と Go のチャット、AlloyDB・Spanner・Redis Cluster
 - [Discord 2023](../services/discord/snapshots/2023.md): ScyllaDB と Rust 製データサービスで兆単位のメッセージを保存
+- [モンスターストライク 2026](../services/monster-strike/snapshots/2026.md): オンプレミスの Ruby モノリスと、進行中の AWS 移行
 - [Netflix 2008](../services/netflix/snapshots/2008.md): 自社データセンター上のモノリスとリレーショナルDB
 - [Shopify 2018](../services/shopify/snapshots/2018.md): Google Cloud と Kubernetes へ
 - [Slack 2016](../services/slack/snapshots/2016.md): PHP モノリスとチーム単位でシャーディングした MySQL

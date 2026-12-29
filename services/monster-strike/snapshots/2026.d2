@@ -1,0 +1,28 @@
+# monster-strike 2026 の構成図(サイト表示用)。中身は同じフォルダの 2026.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+onp: "自社のサーバー オンプレミス" {
+  class: group
+  app: "App\nRuby のモノリス\nPadrino・Active Record" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 165}
+  mc: "Memcached\n2系統のプールに二重書き込み" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 188}
+  db: "MariaDB 複数の DB\n縦と横に分割・一部は Read Replica\nPrimary 1台・Standby 2台" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 177}
+  worker: "Worker" {class: node}
+}
+aws: "AWS クラウド 移行中・移行先" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  aurora: "Amazon Aurora\nDB の移行先" {class: svc; icon: ../../../site/diagram/icons/aws/rds.svg; width: 103}
+  moved: "先に移した一部の部品\n(資料に記載なし)" {class: node}
+}
+client: "スマートフォンのアプリ" {class: svc; icon: ../../../site/diagram/icons/generic/mobile-client.svg; width: 155}
+tools: "管理・運用のツール\nクラウド" {class: node}
+
+client -> onp.app: "(資料に記載なし)" {class: unknown-edge}
+onp.app -> onp.mc: "Cache-Aside" {class: flow}
+onp.app -> onp.db: {class: flow}
+onp.worker -> onp.db: "(資料に記載なし)" {class: unknown-edge}
+onp.db -> aws.aurora: "移行予定 MariaDB から Aurora" {class: unknown-edge}
+onp -> aws.moved: "全サーバーを移行中 リフト&シフト" {class: unknown-edge}
