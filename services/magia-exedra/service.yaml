@@ -1,0 +1,12 @@
+id: magia-exedra
+name: 魔法少女まどか☆マギカ Magia Exedra
+category: game
+genres: [game, rpg]
+platforms: [mobile]
+summary: >
+  2025年配信の RPG。Google Cloud の GKE にゲームの API サーバーを置き、DB は Cloud Spanner、ゲームのログは Fluentd で BigQuery に送る。
+  リリース前に 40,000 RPS を目標にした負荷試験で、デプロイ中の遅延やログの欠損まで確かめて直した例。
+timeline:
+  - year: 2025
+    event: リリース前の負荷試験の時点の構成(CEDEC 2025 の講演)
+    snapshot: "2025"

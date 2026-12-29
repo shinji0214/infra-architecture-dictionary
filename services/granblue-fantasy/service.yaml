@@ -1,0 +1,12 @@
+id: granblue-fantasy
+name: グランブルーファンタジー
+category: game
+genres: [game, rpg]
+summary: >
+  Cygames の RPG(2014年開始)。ゲーム本体は自社のサーバー(オンプレミス)で Apache+PHP と MySQL のシャーディングを動かし、
+  1日約5TB のログは自作のエージェントで Amazon S3 に集める。マルチバトルの WebSocket は、Nginx と Lua で作ったルーム対応の
+  ロードバランサーで振り分ける。
+timeline:
+  - year: 2017
+    event: Developers Summit 2017 の講演時点の構成
+    snapshot: "2017"

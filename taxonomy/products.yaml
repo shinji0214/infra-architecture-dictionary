@@ -101,6 +101,7 @@ products:
   polardb: { name: PolarDB, provider: alibaba-cloud, components: [relational-db] }
   # --- オープンソース
   agones: { name: Agones, provider: oss, components: [game-server-hosting] }
+  activerecord: { name: Active Record, provider: oss, components: [orm] }
   apache-cassandra: { name: Apache Cassandra, provider: oss, components: [wide-column-db] }
   apache-http-server: { name: Apache HTTP Server, provider: oss, components: [app-server] }
   apache-kafka: { name: Apache Kafka, provider: oss, components: [event-streaming] }
@@ -126,6 +127,7 @@ products:
   fluentd: { name: Fluentd, provider: oss, components: [logging] }
   gearman: { name: Gearman, provider: oss, components: [message-queue] }
   git: { name: Git, provider: oss, components: [version-control] }
+  lang-csharp: { name: C#, provider: oss, components: [language] }
   lang-go: { name: Go, provider: oss, components: [language] }
   grafana: { name: Grafana, provider: oss, components: [monitoring] }
   grpc: { name: gRPC, provider: oss, components: [rpc] }
@@ -141,6 +143,8 @@ products:
   lang-lua: { name: Lua, provider: oss, components: [language] }
   lxc: { name: LXC, provider: oss, components: [container] }
   magiconion: { name: MagicOnion, provider: oss, components: [rpc, realtime-protocol] }
+  mha: { name: MHA for MySQL, provider: oss, components: [db-failover] }
+  mariadb: { name: MariaDB, provider: oss, components: [relational-db] }
   membase: { name: Membase, provider: oss, components: [key-value-store] }
   memcached: { name: Memcached, provider: oss, components: [cache] }
   mongodb: { name: MongoDB, provider: oss, components: [document-db] }
@@ -154,6 +158,7 @@ products:
   opentracing: { name: OpenTracing, provider: oss, components: [tracing] }
   orchestrator: { name: orchestrator, provider: oss, components: [db-failover] }
   orleans: { name: Orleans, provider: oss, components: [actor-runtime] }
+  padrino: { name: Padrino, provider: oss, components: [web-framework] }
   pgbouncer: { name: PgBouncer, provider: oss, components: [db-proxy] }
   phalcon: { name: Phalcon, provider: oss, components: [web-framework] }
   pgq: { name: PgQ, provider: oss, components: [message-queue] }
@@ -162,6 +167,7 @@ products:
   prometheus: { name: Prometheus, provider: oss, components: [monitoring] }
   proxysql: { name: ProxySQL, provider: oss, components: [db-proxy] }
   lang-python: { name: Python, provider: oss, components: [language] }
+  rundeck: { name: Rundeck, provider: oss, components: [config-management] }
   rabbitmq: { name: RabbitMQ, provider: oss, components: [message-queue] }
   react: { name: React / Redux, provider: oss, components: [frontend-framework] }
   redis: { name: Redis, provider: oss, components: [cache, key-value-store] }
@@ -176,6 +182,7 @@ products:
   telegraf: { name: Telegraf, provider: oss, components: [monitoring] }
   lang-typescript: { name: TypeScript, provider: oss, components: [language] }
   thanos: { name: Thanos, provider: oss, components: [monitoring] }
+  twemproxy: { name: twemproxy, provider: oss, components: [db-proxy] }
   unicorn: { name: Unicorn, provider: oss, components: [app-server] }
   vitess: { name: Vitess, provider: oss, components: [db-proxy, sharding] }
   websocket: { name: WebSocket, provider: oss, components: [realtime-protocol] }
@@ -186,6 +193,7 @@ products:
   aspnet: { name: ASP.NET MVC / .NET, provider: vendor, components: [web-framework] }
   cisco-network: { name: Cisco のネットワーク機器, provider: vendor, components: [network-hardware] }
   cloudflare: { name: Cloudflare, provider: vendor, components: [cdn, security-edge] }
+  circleci: { name: CircleCI, provider: vendor, components: [ci-cd] }
   cloudsmith: { name: Cloudsmith, provider: vendor, components: [artifact-repository] }
   datadog: { name: Datadog, provider: vendor, components: [monitoring, tracing] }
   diarkis: { name: Diarkis, provider: vendor, components: [realtime-protocol] }
@@ -194,6 +202,7 @@ products:
   unreal-engine: { name: Unreal Engine, provider: vendor, components: [game-engine] }
   unity: { name: Unity, provider: vendor, components: [game-engine] }
   epic-online-services: { name: Epic Online Services, provider: vendor, components: [game-backend] }
+  f5-big-ip: { name: F5 BIG-IP, provider: vendor, components: [load-balancer] }
   fortinet-firewall: { name: Fortinet のファイアウォール, provider: vendor, components: [network-hardware] }
   github-platform: { name: GitHub, provider: vendor, components: [version-control] }
   github-actions: { name: GitHub Actions, provider: vendor, components: [ci-cd] }
@@ -206,6 +215,8 @@ products:
   level3-cdn: { name: Level 3(CDN), provider: vendor, components: [cdn] }
   lightstep: { name: Lightstep, provider: vendor, components: [tracing] }
   mackerel: { name: Mackerel, provider: vendor, components: [monitoring] }
+  netezza: { name: Netezza, provider: vendor, components: [data-warehouse] }
+  new-relic: { name: New Relic, provider: vendor, components: [monitoring] }
   octopus-deploy: { name: Octopus Deploy, provider: vendor, components: [ci-cd] }
   openai-llm: { name: OpenAI のモデル, provider: vendor, components: [llm] }
   pagerduty: { name: PagerDuty, provider: vendor, components: [alerting] }

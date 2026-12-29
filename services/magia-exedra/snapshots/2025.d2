@@ -1,0 +1,31 @@
+# magia-exedra 2025 の構成図(サイト表示用)。中身は同じフォルダの 2025.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+gcp: "Google Cloud asia-northeast1" {
+  class: cloud
+  label.near: top-center
+  gke: "Google Kubernetes Engine" {
+    class: group
+    icon: ../../../site/diagram/icons/gcp/gke.svg
+    api: "ゲームの API サーバー\nApache・Fluentd" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 151}
+  }
+  lb: "Cloud Load Balancing\nCloud Armor" {class: node}
+  cdn: "CDN\nアセット" {class: node}
+  spanner: "Cloud Spanner\n国内・海外" {class: svc; icon: ../../../site/diagram/icons/gcp/spanner.svg; width: 103}
+  cache: "Memorystore\nMemcached・Redis" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 123}
+  gcs: "Cloud Storage\nゲームアセット" {class: svc; icon: ../../../site/diagram/icons/gcp/cloud-storage.svg; width: 103}
+  bq: "BigQuery\nゲームのログ" {class: svc; icon: ../../../site/diagram/icons/gcp/bigquery.svg; width: 90}
+}
+client: "スマートフォンのアプリ" {class: svc; icon: ../../../site/diagram/icons/generic/mobile-client.svg; width: 155}
+ext: "GREE の共通基盤\n課金管理サーバー 国内・海外" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 188}
+
+client -> gcp.lb: {class: flow}
+gcp.lb -> gcp.gke.api: {class: flow}
+client -> gcp.cdn: "アセット" {class: flow}
+gcp.cdn -> gcp.gcs: "(資料に記載なし)" {class: unknown-edge}
+gcp.gke.api -> gcp.spanner: "マスターデータ・トランザクション" {class: flow}
+gcp.gke.api -> gcp.cache: "Memcached の接続" {class: flow}
+gcp.gke.api -> gcp.bq: "ゲームのログ Fluentd (経路は資料に記載なし)" {class: unknown-edge}
+gcp.gke.api -> ext: "(資料に記載なし)" {class: unknown-edge}

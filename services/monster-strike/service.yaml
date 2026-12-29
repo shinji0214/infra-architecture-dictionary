@@ -1,0 +1,12 @@
+id: monster-strike
+name: モンスターストライク
+category: game
+genres: [game, rpg]
+platforms: [mobile]
+summary: >
+  MIXI のひっぱりハンティング RPG(2013年開始)。Ruby の大きなモノリスと、分割した MariaDB、2系統の Memcached を
+  オンプレミスで動かしている。オンプレミスの全サーバーを AWS へ移す「フルクラウド化」を進めている途中の例。
+timeline:
+  - year: 2026
+    event: CEDEC 2026 の講演時点。オンプレミスが中心で、AWS への移行を進めている
+    snapshot: "2026"

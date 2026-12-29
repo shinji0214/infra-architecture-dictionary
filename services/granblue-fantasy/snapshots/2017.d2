@@ -1,0 +1,53 @@
+# granblue-fantasy 2017 の構成図(サイト表示用)。中身は同じフォルダの 2017.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+onp: "自社のサーバー オンプレミス" {
+  class: group
+  bigip: "BIG-IP\nL4 のロードバランサー" {class: node}
+  nginx: "Nginx と Lua\nL7 のロードバランサー\nルーム ID で振り分け" {class: node}
+  web: "Apache と mod_php" {class: node}
+  node: "Node.js\nWebSocket" {class: node}
+  mc: "twemproxy と memcached" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 165}
+  redis: "Redis" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg}
+  mysql: "MySQL MHA クラスタ\n水平にシャーディング" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 142}
+  agent: "Stalker・Porter\n自作のログ転送" {class: node}
+}
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  s3: "Amazon S3\nログの集約" {class: svc; icon: ../../../site/diagram/icons/aws/s3.svg; width: 77}
+  sqs: "Amazon SQS" {class: svc; icon: ../../../site/diagram/icons/aws/sqs.svg; width: 82}
+  loader: "TSV Loader Amazon EC2" {class: svc; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 159}
+  aurora: "Amazon Aurora" {class: svc; icon: ../../../site/diagram/icons/aws/rds.svg; width: 103}
+  rs: "Amazon Redshift" {class: svc; icon: ../../../site/diagram/icons/aws/redshift.svg; width: 117}
+}
+gcp: "Google Cloud" {
+  class: cloud
+  label.near: top-center
+  bq: "BigQuery" {class: svc; icon: ../../../site/diagram/icons/gcp/bigquery.svg; width: 68}
+}
+client: "クライアント" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 90}
+akamai: "Akamai CDN\n静的なデータ" {class: node}
+netezza: "Netezza" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 61}
+viz: "Kibana・Mackerel" {class: node}
+
+client -> akamai: "静的なデータ (資料から読み取れず)" {class: unknown-edge}
+client -> onp.bigip: "(資料から読み取れず)" {class: unknown-edge}
+onp.bigip -> onp.nginx: "(資料から読み取れず)" {class: unknown-edge}
+onp.nginx -> onp.web: "(資料から読み取れず)" {class: unknown-edge}
+onp.nginx -> onp.node: "ルーム ID で振り分け" {class: flow}
+onp.web -> onp.mc: "(資料から読み取れず)" {class: unknown-edge}
+onp.web -> onp.mysql: "(資料から読み取れず)" {class: unknown-edge}
+onp.node -> onp.redis: "Pub/Sub 初期の方式 (資料から読み取れず)" {class: unknown-edge}
+onp.web -> onp.agent: "ログ (資料から読み取れず)" {class: unknown-edge}
+onp.agent -> aws.s3: "ログを送る" {class: flow}
+onp.agent -> aws.sqs: "Porter のメッセージ" {class: flow}
+aws.sqs -> aws.loader: {class: flow}
+aws.loader -> aws.aurora: "INSERT" {class: flow}
+aws.s3 -> gcp.bq: "(資料から読み取れず)" {class: unknown-edge}
+aws.s3 -> aws.rs: "(資料から読み取れず)" {class: unknown-edge}
+aws.s3 -> netezza: "(資料から読み取れず)" {class: unknown-edge}
+aws.s3 -> viz: "(資料から読み取れず)" {class: unknown-edge}

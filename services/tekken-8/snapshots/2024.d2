@@ -1,0 +1,17 @@
+# tekken-8 2024 の構成図(サイト表示用)。中身は同じフォルダの 2024.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+gcp: "Google Cloud 安全なネットワーク" {
+  class: cloud
+  label.near: top-center
+  gke: "Google Kubernetes Engine\n自動スケーリング\n近くの接続先のサーバーを見つける" {class: svc; icon: ../../../site/diagram/icons/gcp/gke.svg; width: 220}
+  spanner: "Spanner\n自動スケーリング" {class: svc; icon: ../../../site/diagram/icons/gcp/spanner.svg; width: 116}
+  diarkis: "Diarkis のマッチング\n独自のアルゴリズム" {class: node}
+}
+player: "プレイヤー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 77}
+
+player -> gcp.gke: "近くのサーバーへ (つなぎ方は記事に記載なし)" {class: unknown-edge}
+player -> gcp.diarkis: "対戦相手を探す (記事に記載なし)" {class: unknown-edge}
+gcp.gke -> gcp.spanner: "(記事に記載なし)" {class: unknown-edge}
