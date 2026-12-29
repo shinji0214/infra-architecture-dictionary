@@ -104,3 +104,4 @@
 | [モンスターストライク](services/monster-strike/service.yaml) | ゲーム(MIXI) | 2026 | 自社DC + AWS(移行中) |
 | [Fate/Grand Order](services/fate-grand-order/service.yaml) | ゲーム(ディライトワークス) | 2019 | AWS |
 | [鉄拳8](services/tekken-8/service.yaml) | ゲーム(バンダイナムコ) | 2024 | Google Cloud |
+| [魔法少女まどか☆マギカ Magia Exedra](services/magia-exedra/service.yaml) | ゲーム(WFS) | 2025 | Google Cloud |

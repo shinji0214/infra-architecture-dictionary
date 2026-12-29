@@ -11,7 +11,7 @@
 | [マッチメイキング+セッション割り当て型](#matchmaking-session) | マッチメイカーがプレイヤーを組み合わせ、空いているゲームサーバー(またはP2Pの部屋)へ振り分ける。 | 9 |
 | [P2P+中継サーバー型](#p2p-relay) | プレイヤー同士を直接(P2P)つなぎ、つながらないときだけ中継サーバーを通す。 | 2 |
 | [サーバーレス・PaaS の API 型](#managed-api-backend) | 常駐サーバーを自分で管理せず、API Gateway+Lambda や App Engine などのマネージドサービスで API を作る。 | 6 |
-| [CDN+静的配信型](#cdn-static-delivery) | 画像・動画・ゲームのアセットなどの静的ファイルをストレージに置き、CDN でユーザーの近くから配る。 | 6 |
+| [CDN+静的配信型](#cdn-static-delivery) | 画像・動画・ゲームのアセットなどの静的ファイルをストレージに置き、CDN でユーザーの近くから配る。 | 7 |
 | [DB の水平シャーディング型](#db-horizontal-sharding) | ユーザーやチームなどの ID で行を分け、同じ形のテーブルを持つ複数のDBに振り分ける。 | 13 |
 | [DB の機能別分割(垂直分割)型](#db-vertical-partitioning) | 関係の強いテーブル群ごとに別のDB(クラスタ)へ移し、1台への集中を減らす。 | 4 |
 | [分散SQL(NewSQL)一本化型](#distributed-sql) | Spanner などの分散SQL DB を使い、アプリ側でシャーディングせずに書き込みを伸ばす。 | 7 |
@@ -19,8 +19,8 @@
 | [書き込み1台+読み取りレプリカ型](#primary-read-replicas) | 書き込みはプライマリ1台に集め、読み取りは複製(リードレプリカ)に分散する。 | 8 |
 | [DB の自動フェイルオーバー型](#db-failover) | DB の障害を検知して、待機系に自動で切り替える。 | 3 |
 | [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 8 |
-| [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 11 |
-| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 22 |
+| [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 12 |
+| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 23 |
 | [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 9 |
 | [モノリス型](#monolith) | 1つの大きなアプリケーションが、ほぼすべての機能を受け持つ。 | 7 |
 | [セル(Pod)分割型](#cell-architecture) | サーバー群を独立した小さな単位(セル・Pod)に分け、障害の影響をその単位に閉じ込める。 | 3 |
@@ -129,6 +129,7 @@
 - [グランブルーファンタジー 2017](../services/granblue-fantasy/snapshots/2017.md): オンプレミスのゲーム本体と、S3 に集めるログ基盤
 - [ヘブンバーンズレッド 2022](../services/heaven-burns-red/snapshots/2022.md): GKE と Cloud Spanner で無停止でスケールする、東京リージョンだけの構成
 - [Instagram 2011](../services/instagram/snapshots/2011.md): AWS 上の Django とシャーディングした PostgreSQL
+- [魔法少女まどか☆マギカ Magia Exedra 2025](../services/magia-exedra/snapshots/2025.md): GKE のゲーム API と Cloud Spanner、Fluentd で BigQuery へ送るゲームログ
 - [Netflix 2016](../services/netflix/snapshots/2016.md): AWS 複数リージョン上のマイクロサービスと Open Connect CDN
 - [Pokémon GO 2021](../services/pokemon-go/snapshots/2021.md): DB を Spanner に、ログと分析のパイプライン
 
@@ -280,6 +281,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [ドラゴンボール レジェンズ 2018](../services/dragon-ball-legends/snapshots/2018.md): Spanner と P2P/中継の対戦、リアルタイム分析
 - [ドラゴンクエストタクト 2021](../services/dragon-quest-tact/snapshots/2021.md): リクエストは GKE、MySQL と Redis は Compute Engine
 - [グランブルーファンタジー 2017](../services/granblue-fantasy/snapshots/2017.md): オンプレミスのゲーム本体と、S3 に集めるログ基盤
+- [魔法少女まどか☆マギカ Magia Exedra 2025](../services/magia-exedra/snapshots/2025.md): GKE のゲーム API と Cloud Spanner、Fluentd で BigQuery へ送るゲームログ
 - [初音ミク -TAP WONDER- 2020](../services/miku-tap-wonder/snapshots/2020.md): GKE のゲームサーバーと Cloud Spanner、全世界で同じビルド
 - [Monster Train 2 2025](../services/monster-train-2/snapshots/2025.md): 少人数のスタジオが AWS のマネージドサービスを組み合わせたバックエンド
 - [New World 2021](../services/new-world/snapshots/2021.md): 格子に分けた世界を EC2 のハブでシミュレーション
@@ -306,6 +308,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [ヘブンバーンズレッド 2022](../services/heaven-burns-red/snapshots/2022.md): GKE と Cloud Spanner で無停止でスケールする、東京リージョンだけの構成
 - [Instagram 2014](../services/instagram/snapshots/2014.md): AWS から Facebook のデータセンターへ移設
 - [League of Legends 2016](../services/league-of-legends/snapshots/2016.md): Docker と SDN の社内コンテナ基盤 rCluster
+- [魔法少女まどか☆マギカ Magia Exedra 2025](../services/magia-exedra/snapshots/2025.md): GKE のゲーム API と Cloud Spanner、Fluentd で BigQuery へ送るゲームログ
 - [初音ミク -TAP WONDER- 2020](../services/miku-tap-wonder/snapshots/2020.md): GKE のゲームサーバーと Cloud Spanner、全世界で同じビルド
 - [モンスターハンターワイルズ 2025-07](../services/monster-hunter-wilds/snapshots/2025-07.md): AWS のバックエンド(EKS・Fargate・DynamoDB・TiDB、4地域のロビー)
 - [NPLN(任天堂 Nintendo Switch 向け汎用ゲームサーバー) 2021](../services/nintendo-npln/snapshots/2021.md): マイクロサービスとマルチテナントの汎用ゲームサーバー
