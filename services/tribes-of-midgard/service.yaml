@@ -1,0 +1,18 @@
+id: tribes-of-midgard
+name: Tribes of Midgard
+category: game
+genres: [game, coop]
+platforms: [pc, console]
+summary: >
+  Norsfell のゲーム(2021年7月に全世界で発売)。外部のマネージドなバックエンドから、Amazon API Gateway・AWS Lambda・Amazon GameLift で組んだ
+  自前のバックエンドに移り、専用サーバーの EC2 をオンデマンドとスポットで動かす例。
+timeline:
+  - year: 2019
+    month: 3
+    event: アルファ版の前に API Gateway・Lambda・GameLift のバックエンドを採用
+  - year: 2021
+    month: 7
+    event: 全世界で発売
+  - year: 2023
+    event: AWS の記事の時点(3年で19回のアップデート)
+    snapshot: "2023"

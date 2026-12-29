@@ -1,0 +1,23 @@
+# tribes-of-midgard 2023 の構成図(サイト表示用)。中身は同じフォルダの 2023.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  api: "Amazon API Gateway" {class: svc; icon: ../../../site/diagram/icons/aws/api-gateway.svg; width: 138}
+  lambda: "AWS Lambda" {class: svc; icon: ../../../site/diagram/icons/aws/lambda.svg; width: 82}
+  gl: "Amazon GameLift\n専用サーバーの管理\n新旧バージョンの切り替え" {class: svc; icon: ../../../site/diagram/icons/aws/gamelift.svg; width: 168}
+  ec2: "Amazon EC2 のフリート\nオンデマンド・スポット c4.large・c5.large" {class: svc; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 220}
+  cw: "Amazon CloudWatch\nfirst placement fulfilled" {class: node}
+}
+player: "プレイヤー\nPC・コンソール\nUnreal Engine" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 104}
+
+player -> aws.api: "(記事に記載なし)" {class: unknown-edge}
+aws.api -> aws.lambda: "(記事に記載なし)" {class: unknown-edge}
+aws.lambda -> aws.gl: "(記事に記載なし)" {class: unknown-edge}
+aws.gl -> aws.ec2: "管理・増減" {class: flow}
+player -> aws.ec2: "ゲームの通信 (つなぎ方は記事に記載なし)" {class: unknown-edge}
+aws.gl -> aws.cw: "メトリクス" {class: flow}
