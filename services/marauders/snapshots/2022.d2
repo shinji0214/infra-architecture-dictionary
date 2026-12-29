@@ -1,0 +1,19 @@
+# marauders 2022 の構成図(サイト表示用)。中身は同じフォルダの 2022.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  gl: "Amazon GameLift\n専用のゲームサーバー" {class: svc; icon: ../../../site/diagram/icons/aws/gamelift.svg; width: 142}
+  appsync: "AWS AppSync\nGraphQL と Pub/Sub の API" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 185}
+  ddb: "Amazon DynamoDB\n持ち越す装備" {class: svc; icon: ../../../site/diagram/icons/aws/dynamodb.svg; width: 117}
+  qs: "Amazon QuickSight\nデータの分析" {class: node}
+}
+player: "プレイヤー\nSteam" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 77}
+
+player -> aws.gl: "ゲームの通信 (つなぎ方は記事に記載なし)" {class: unknown-edge}
+player -> aws.appsync: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+aws.appsync -> aws.ddb: "(記事に記載なし)" {class: unknown-edge}
