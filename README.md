@@ -111,3 +111,4 @@
 | [Tribes of Midgard](services/tribes-of-midgard/service.yaml) | ゲーム(Norsfell) | 2023 | AWS |
 | [IDOLY PRIDE](services/idoly-pride/service.yaml) | ゲーム(QualiArts) | 2022 | Google Cloud |
 | [Dawn of Titans](services/dawn-of-titans/service.yaml) | ゲーム(NaturalMotion) | 2021 | AWS |
+| [EA app のパッチ配信](services/ea-app-patching/service.yaml) | ゲーム基盤(Electronic Arts) | 2024 | AWS |

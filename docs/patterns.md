@@ -18,9 +18,9 @@
 | [NoSQL で水平に伸ばす型](#nosql-scale-out) | Cassandra や ScyllaDB などの NoSQL にデータを分散させ、ノードを足して容量を増やす。 | 7 |
 | [書き込み1台+読み取りレプリカ型](#primary-read-replicas) | 書き込みはプライマリ1台に集め、読み取りは複製(リードレプリカ)に分散する。 | 8 |
 | [DB の自動フェイルオーバー型](#db-failover) | DB の障害を検知して、待機系に自動で切り替える。 | 3 |
-| [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 8 |
+| [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 9 |
 | [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 13 |
-| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 26 |
+| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 27 |
 | [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 11 |
 | [モノリス型](#monolith) | 1つの大きなアプリケーションが、ほぼすべての機能を受け持つ。 | 7 |
 | [セル(Pod)分割型](#cell-architecture) | サーバー群を独立した小さな単位(セル・Pod)に分け、障害の影響をその単位に閉じ込める。 | 3 |
@@ -261,6 +261,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 
 **収録済みの例**:
 
+- [EA app のパッチ配信(Known Version Patching) 2024](../services/ea-app-patching/snapshots/2024.md): MSK の通知で EKS のジョブを並列に動かし、EFS にビルドを置いて差分パッチを作る
 - [グランブルーファンタジー 2017](../services/granblue-fantasy/snapshots/2017.md): オンプレミスのゲーム本体と、S3 に集めるログ基盤
 - [Instagram 2011](../services/instagram/snapshots/2011.md): AWS 上の Django とシャーディングした PostgreSQL
 - [Instagram 2016](../services/instagram/snapshots/2016.md): Django+PostgreSQL / Cassandra のマルチリージョン構成
@@ -309,6 +310,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [Airbnb 2022](../services/airbnb/snapshots/2022.md): ほぼすべてのオンラインサービスを Kubernetes へ
 - [Dawn of Titans 2021](../services/dawn-of-titans/snapshots/2021.md): EC2 のコンテナから Amazon EKS へ、本番の通信を8週間で移す
 - [ドラゴンクエストタクト 2021](../services/dragon-quest-tact/snapshots/2021.md): リクエストは GKE、MySQL と Redis は Compute Engine
+- [EA app のパッチ配信(Known Version Patching) 2024](../services/ea-app-patching/snapshots/2024.md): MSK の通知で EKS のジョブを並列に動かし、EFS にビルドを置いて差分パッチを作る
 - [Fall Guys 2020](../services/fall-guys/snapshots/2020.md): AKS と Cosmos DB で急成長を受け止める
 - [Forza Horizon 5 2021](../services/forza-horizon-5/snapshots/2021.md): 17のマイクロサービスを Windows コンテナにして AKS へ
 - [GitHub 2017](../services/github/snapshots/2017.md): Rails アプリを Kubernetes へ

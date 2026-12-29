@@ -1,0 +1,29 @@
+# ea-app-patching 2024 の構成図(サイト表示用)。中身は同じフォルダの 2024.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  eks: "Amazon EKS Cluster Autoscaler" {
+    class: group
+    jobs: "並列のジョブ ゲームバージョンごと\nハッシュ計算・prepare・plan" {class: node}
+  }
+  msk: "Amazon MSK\n新しいパッチの通知" {class: node}
+  coord: "KVP のコーディネーター\n常に動くマイクロサービス\n動く場所は記事に記載なし" {class: unknown}
+  efs: "Amazon EFS\nゲームのビルドの共有キャッシュ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 207}
+}
+src: "新しいパッチの通知を出す側\n(記事に記載なし)" {class: unknown}
+down: "下流の EA のシステム" {class: node}
+cdn: "CDN\n製品名は記事に記載なし" {class: unknown}
+app: "プレイヤー\nEA app" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 77}
+
+src -> aws.msk: "(記事に記載なし)" {class: unknown-edge}
+aws.msk -> aws.coord: "通知" {class: flow}
+aws.coord -> aws.eks.jobs: "Kubernetes API で起動" {class: flow}
+aws.eks.jobs -> aws.efs: "ダウンロード・展開・ハッシュ" {class: flow}
+aws.eks.jobs -> cdn: "差分パッチを上げる (上げる側は記事に記載なし)" {class: unknown-edge}
+aws.coord -> down: "新しいパッチを知らせる" {class: flow}
+app -> cdn: "ダウンロード" {class: flow}

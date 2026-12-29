@@ -22,6 +22,7 @@ products:
   amazon-ec2: { name: Amazon EC2, provider: aws, components: [vm] }
   amazon-ecr: { name: Amazon ECR, provider: aws, components: [container-registry] }
   amazon-ecs: { name: Amazon ECS, provider: aws, components: [container-orchestration] }
+  amazon-efs: { name: Amazon EFS, provider: aws, components: [file-storage] }
   amazon-eks: { name: Amazon EKS, provider: aws, components: [container-orchestration] }
   amazon-elasticache: { name: Amazon ElastiCache, provider: aws, components: [cache] }
   aws-glue: { name: AWS Glue, provider: aws, components: [data-pipeline] }
@@ -29,6 +30,7 @@ products:
   amazon-gamelift: { name: Amazon GameLift(Servers), provider: aws, components: [game-server-hosting] }
   amazon-kinesis-data-streams: { name: Amazon Kinesis Data Streams, provider: aws, components: [event-streaming] }
   amazon-lumberyard: { name: Amazon Lumberyard, provider: aws, components: [game-engine] }
+  amazon-msk: { name: Amazon MSK, provider: aws, components: [event-streaming] }
   amazon-opensearch-service: { name: Amazon OpenSearch Service, provider: aws, components: [search-engine] }
   amazon-rds: { name: Amazon RDS, provider: aws, components: [relational-db] }
   amazon-redshift: { name: Amazon Redshift, provider: aws, components: [data-warehouse] }

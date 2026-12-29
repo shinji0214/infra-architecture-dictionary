@@ -70,6 +70,7 @@ components:
   # --- ストレージ
   object-storage: { name: オブジェクトストレージ, group: storage }
   block-storage: { name: ブロックストレージ, group: storage }
+  file-storage: { name: ファイルストレージ(共有), group: storage }
   replicated-storage: { name: 複製ストレージ, group: storage }
   storage-appliance: { name: ストレージ装置, group: storage }
   artifact-repository: { name: 成果物リポジトリ, group: storage }
