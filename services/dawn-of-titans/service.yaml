@@ -1,0 +1,19 @@
+id: dawn-of-titans
+name: Dawn of Titans
+category: game
+genres: [game, action, strategy]
+platforms: [mobile]
+summary: >
+  NaturalMotion のモバイルのアクション戦略ゲーム(2016年配信)。配信から EC2 で動かしていたコンテナを、マネージドの Amazon EKS へ
+  8週間かけて本番の通信ごと移した例。
+timeline:
+  - year: 2016
+    event: 配信開始。中心のサービスは Amazon EC2
+  - year: 2018
+    event: このころまでにゲームといくつかのマイクロサービスをコンテナ化
+  - year: 2020
+    month: 5
+    event: quay.io の障害で一部の Pod がイメージを取れず、数時間 約85% の可用性に。イメージを Amazon ECR にミラーするように
+  - year: 2021
+    event: AWS の記事(2021年9月)の時点。EKS で約2年問題なく動いている
+    snapshot: "2021"
