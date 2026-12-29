@@ -11,12 +11,12 @@
 | [マッチメイキング+セッション割り当て型](#matchmaking-session) | マッチメイカーがプレイヤーを組み合わせ、空いているゲームサーバー(またはP2Pの部屋)へ振り分ける。 | 8 |
 | [P2P+中継サーバー型](#p2p-relay) | プレイヤー同士を直接(P2P)つなぎ、つながらないときだけ中継サーバーを通す。 | 2 |
 | [サーバーレス・PaaS の API 型](#managed-api-backend) | 常駐サーバーを自分で管理せず、API Gateway+Lambda や App Engine などのマネージドサービスで API を作る。 | 6 |
-| [CDN+静的配信型](#cdn-static-delivery) | 画像・動画・ゲームのアセットなどの静的ファイルをストレージに置き、CDN でユーザーの近くから配る。 | 5 |
-| [DB の水平シャーディング型](#db-horizontal-sharding) | ユーザーやチームなどの ID で行を分け、同じ形のテーブルを持つ複数のDBに振り分ける。 | 12 |
-| [DB の機能別分割(垂直分割)型](#db-vertical-partitioning) | 関係の強いテーブル群ごとに別のDB(クラスタ)へ移し、1台への集中を減らす。 | 3 |
+| [CDN+静的配信型](#cdn-static-delivery) | 画像・動画・ゲームのアセットなどの静的ファイルをストレージに置き、CDN でユーザーの近くから配る。 | 6 |
+| [DB の水平シャーディング型](#db-horizontal-sharding) | ユーザーやチームなどの ID で行を分け、同じ形のテーブルを持つ複数のDBに振り分ける。 | 13 |
+| [DB の機能別分割(垂直分割)型](#db-vertical-partitioning) | 関係の強いテーブル群ごとに別のDB(クラスタ)へ移し、1台への集中を減らす。 | 4 |
 | [分散SQL(NewSQL)一本化型](#distributed-sql) | Spanner などの分散SQL DB を使い、アプリ側でシャーディングせずに書き込みを伸ばす。 | 7 |
 | [NoSQL で水平に伸ばす型](#nosql-scale-out) | Cassandra や ScyllaDB などの NoSQL にデータを分散させ、ノードを足して容量を増やす。 | 5 |
-| [書き込み1台+読み取りレプリカ型](#primary-read-replicas) | 書き込みはプライマリ1台に集め、読み取りは複製(リードレプリカ)に分散する。 | 7 |
+| [書き込み1台+読み取りレプリカ型](#primary-read-replicas) | 書き込みはプライマリ1台に集め、読み取りは複製(リードレプリカ)に分散する。 | 8 |
 | [DB の自動フェイルオーバー型](#db-failover) | DB の障害を検知して、待機系に自動で切り替える。 | 3 |
 | [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 8 |
 | [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 11 |
@@ -124,6 +124,7 @@
 
 **収録済みの例**:
 
+- [Fate/Grand Order 2019](../services/fate-grand-order/snapshots/2019.md): AWS 上の C# のゲームサーバー約70台と、分割した Aurora・RDS for MySQL
 - [グランブルーファンタジー 2017](../services/granblue-fantasy/snapshots/2017.md): オンプレミスのゲーム本体と、S3 に集めるログ基盤
 - [ヘブンバーンズレッド 2022](../services/heaven-burns-red/snapshots/2022.md): GKE と Cloud Spanner で無停止でスケールする、東京リージョンだけの構成
 - [Instagram 2011](../services/instagram/snapshots/2011.md): AWS 上の Django とシャーディングした PostgreSQL
@@ -142,6 +143,7 @@
 **収録済みの例**:
 
 - [Dropbox 2022](../services/dropbox/snapshots/2022.md): メタデータ層に KV ストア Panda を追加
+- [Fate/Grand Order 2019](../services/fate-grand-order/snapshots/2019.md): AWS 上の C# のゲームサーバー約70台と、分割した Aurora・RDS for MySQL
 - [Figma 2023](../services/figma/snapshots/2023.md): DBProxy による水平シャーディング
 - [Fortnite 2018](../services/fortnite/snapshots/2018.md): 同時接続340万人のときのバックエンド
 - [グランブルーファンタジー 2017](../services/granblue-fantasy/snapshots/2017.md): オンプレミスのゲーム本体と、S3 に集めるログ基盤
@@ -165,6 +167,7 @@
 
 **収録済みの例**:
 
+- [Fate/Grand Order 2019](../services/fate-grand-order/snapshots/2019.md): AWS 上の C# のゲームサーバー約70台と、分割した Aurora・RDS for MySQL
 - [Figma 2022](../services/figma/snapshots/2022.md): テーブル群ごとの垂直分割
 - [GitHub 2021](../services/github/snapshots/2021.md): mysql1 をスキーマドメインごとに分割
 - [モンスターストライク 2026](../services/monster-strike/snapshots/2026.md): オンプレミスの Ruby モノリスと、進行中の AWS 移行
@@ -219,6 +222,7 @@ Cassandra や ScyllaDB などの NoSQL にデータを分散させ、ノード�
 - [Character.AI 2024](../services/character-ai/snapshots/2024.md): Django の一枚岩と Go のチャット、AlloyDB・Spanner・Redis Cluster
 - [ChatGPT 2026](../services/chatgpt/snapshots/2026.md): primary 1台と読み取りレプリカ約50台の PostgreSQL
 - [ドラゴンクエストタクト 2021](../services/dragon-quest-tact/snapshots/2021.md): リクエストは GKE、MySQL と Redis は Compute Engine
+- [Fate/Grand Order 2019](../services/fate-grand-order/snapshots/2019.md): AWS 上の C# のゲームサーバー約70台と、分割した Aurora・RDS for MySQL
 - [Figma 2020](../services/figma/snapshots/2020.md): 1台の大きな RDS Postgres が限界に
 - [Instagram 2015](../services/instagram/snapshots/2015.md): 1か所から3か所のデータセンターへ
 - [モンスターストライク 2026](../services/monster-strike/snapshots/2026.md): オンプレミスの Ruby モノリスと、進行中の AWS 移行

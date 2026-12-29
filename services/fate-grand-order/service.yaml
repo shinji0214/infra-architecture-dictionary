@@ -1,0 +1,12 @@
+id: fate-grand-order
+name: Fate/Grand Order
+category: game
+genres: [game, rpg]
+platforms: [mobile]
+summary: >
+  ディライトワークスが開発・運用していた RPG(2015年開始)。AWS 上で C#(.NET Framework)のゲームサーバー約70台と、
+  分割した Aurora・RDS for MySQL を動かし、マスターデータは複数の CDN から配る例。
+timeline:
+  - year: 2019
+    event: CEDEC+KYUSHU 2019 の講演時点の構成
+    snapshot: "2019"

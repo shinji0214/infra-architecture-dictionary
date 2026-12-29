@@ -127,6 +127,7 @@ products:
   fluentd: { name: Fluentd, provider: oss, components: [logging] }
   gearman: { name: Gearman, provider: oss, components: [message-queue] }
   git: { name: Git, provider: oss, components: [version-control] }
+  lang-csharp: { name: C#, provider: oss, components: [language] }
   lang-go: { name: Go, provider: oss, components: [language] }
   grafana: { name: Grafana, provider: oss, components: [monitoring] }
   grpc: { name: gRPC, provider: oss, components: [rpc] }
@@ -192,6 +193,7 @@ products:
   aspnet: { name: ASP.NET MVC / .NET, provider: vendor, components: [web-framework] }
   cisco-network: { name: Cisco のネットワーク機器, provider: vendor, components: [network-hardware] }
   cloudflare: { name: Cloudflare, provider: vendor, components: [cdn, security-edge] }
+  circleci: { name: CircleCI, provider: vendor, components: [ci-cd] }
   cloudsmith: { name: Cloudsmith, provider: vendor, components: [artifact-repository] }
   datadog: { name: Datadog, provider: vendor, components: [monitoring, tracing] }
   diarkis: { name: Diarkis, provider: vendor, components: [realtime-protocol] }
