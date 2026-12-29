@@ -65,6 +65,7 @@ products:
   cloud-load-balancing: { name: Cloud Load Balancing, provider: gcp, components: [load-balancer] }
   cloud-logging: { name: Cloud Logging, provider: gcp, components: [logging] }
   cloud-monitoring: { name: Cloud Monitoring, provider: gcp, components: [monitoring] }
+  cloud-run: { name: Cloud Run, provider: gcp, components: [container, paas] }
   cloud-sql: { name: Cloud SQL, provider: gcp, components: [relational-db] }
   cloud-storage: { name: Cloud Storage, provider: gcp, components: [object-storage] }
   cloud-trace: { name: Cloud Trace, provider: gcp, components: [tracing] }
@@ -197,6 +198,7 @@ products:
   # --- 製品・SaaS(上記以外の企業)
   akamai: { name: Akamai, provider: vendor, components: [cdn] }
   artifactory: { name: Artifactory, provider: vendor, components: [artifact-repository] }
+  adjust: { name: Adjust, provider: vendor, components: [analytics-bi] }
   aspnet: { name: ASP.NET MVC / .NET, provider: vendor, components: [web-framework] }
   cisco-network: { name: Cisco のネットワーク機器, provider: vendor, components: [network-hardware] }
   cloudflare: { name: Cloudflare, provider: vendor, components: [cdn, security-edge] }
@@ -208,6 +210,7 @@ products:
   steam: { name: Steam(Steamworks), provider: vendor, components: [game-backend, matchmaking] }
   unreal-engine: { name: Unreal Engine, provider: vendor, components: [game-engine] }
   unity: { name: Unity, provider: vendor, components: [game-engine] }
+  elastic-cloud: { name: Elastic Cloud, provider: vendor, components: [search-engine] }
   epic-online-services: { name: Epic Online Services, provider: vendor, components: [game-backend] }
   f5-big-ip: { name: F5 BIG-IP, provider: vendor, components: [load-balancer] }
   fortinet-firewall: { name: Fortinet のファイアウォール, provider: vendor, components: [network-hardware] }

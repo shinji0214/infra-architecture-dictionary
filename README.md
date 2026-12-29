@@ -109,3 +109,4 @@
 | [Palia](services/palia/service.yaml) | ゲーム(Singularity 6) | 2023 | AWS |
 | [Goose Goose Duck](services/goose-goose-duck/service.yaml) | ゲーム(Gaggle Studios) | 2024 | AWS |
 | [Tribes of Midgard](services/tribes-of-midgard/service.yaml) | ゲーム(Norsfell) | 2023 | AWS |
+| [IDOLY PRIDE](services/idoly-pride/service.yaml) | ゲーム(QualiArts) | 2022 | Google Cloud |

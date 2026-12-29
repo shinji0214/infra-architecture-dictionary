@@ -1,0 +1,43 @@
+# idoly-pride 2022 の構成図(サイト表示用)。中身は同じフォルダの 2022.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+gcp: "Google Cloud 本番は別の GCP プロジェクト" {
+  class: cloud
+  label.near: top-center
+  gke: "GKE 環境ごとにクラスター" {
+    class: group
+    icon: ../../../site/diagram/icons/gcp/gke.svg
+    api: "ゲーム API\nGo・gRPC\nプリエンプティブル VM" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 150}
+    tools: "管理ツール・バッチ・CD ツール\n標準の VM" {class: node}
+  }
+  auth: "Firebase Authentication" {class: node}
+  spanner: "Cloud Spanner\nトランザクションデータ" {class: svc; icon: ../../../site/diagram/icons/gcp/spanner.svg; width: 155}
+  sql: "Cloud SQL\nマスターデータの登録先" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 155}
+  gcs: "Cloud Storage\nマスターのバイナリ" {class: svc; icon: ../../../site/diagram/icons/gcp/cloud-storage.svg; width: 129}
+  redis: "Memorystore\nランキングなどのキャッシュ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 181}
+  pubsub: "Pub/Sub" {class: node}
+  dataflow: "Dataflow\nカスタムテンプレート" {class: node}
+  bq: "BigQuery" {class: svc; icon: ../../../site/diagram/icons/gcp/bigquery.svg; width: 68}
+  fn: "Cloud Functions\nAdjust のコールバック・名前の変更" {class: node}
+  run: "Cloud Run\nキャンペーンコード・お問い合わせ" {class: node}
+}
+player: "プレイヤー\nスマートフォン" {class: svc; icon: ../../../site/diagram/icons/generic/mobile-client.svg; width: 103}
+adjust: "Adjust\nモバイルの計測 SaaS" {class: svc; icon: ../../../site/diagram/icons/generic/mobile-client.svg; width: 138}
+elastic: "Elastic Cloud\nユーザー名の検索 カスタマーサービス向け" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 220}
+
+player -> gcp.auth: "認証 (つなぎ方は資料に記載なし)" {class: unknown-edge}
+player -> gcp.gke.api: "(資料に記載なし。gRPC は概要に名前だけ)" {class: unknown-edge}
+gcp.gke.api -> gcp.spanner: "トランザクション" {class: flow}
+gcp.gke.api -> gcp.redis: "キャッシュ" {class: flow}
+gcp.sql -> gcp.gcs: "バイナリに変換" {class: flow}
+gcp.gcs -> gcp.gke.api: "読んでメモリにキャッシュ" {class: flow}
+gcp.gke.api -> gcp.pubsub: "ゲームのログ (送る側は資料に記載なし)" {class: unknown-edge}
+adjust -> gcp.fn: "リアルタイムのコールバック" {class: flow}
+gcp.fn -> gcp.pubsub: "Adjust のログ" {class: flow}
+gcp.pubsub -> gcp.dataflow: "ログ" {class: flow}
+gcp.dataflow -> gcp.bq: {class: flow}
+gcp.pubsub -> gcp.fn: "名前の変更" {class: flow}
+gcp.fn -> elastic: "名前の変更" {class: flow}
+player -> gcp.run: "(つなぎ方は資料に記載なし)" {class: unknown-edge}
