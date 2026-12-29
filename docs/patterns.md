@@ -11,15 +11,15 @@
 | [マッチメイキング+セッション割り当て型](#matchmaking-session) | マッチメイカーがプレイヤーを組み合わせ、空いているゲームサーバー(またはP2Pの部屋)へ振り分ける。 | 8 |
 | [P2P+中継サーバー型](#p2p-relay) | プレイヤー同士を直接(P2P)つなぎ、つながらないときだけ中継サーバーを通す。 | 2 |
 | [サーバーレス・PaaS の API 型](#managed-api-backend) | 常駐サーバーを自分で管理せず、API Gateway+Lambda や App Engine などのマネージドサービスで API を作る。 | 6 |
-| [CDN+静的配信型](#cdn-static-delivery) | 画像・動画・ゲームのアセットなどの静的ファイルをストレージに置き、CDN でユーザーの近くから配る。 | 4 |
-| [DB の水平シャーディング型](#db-horizontal-sharding) | ユーザーやチームなどの ID で行を分け、同じ形のテーブルを持つ複数のDBに振り分ける。 | 10 |
+| [CDN+静的配信型](#cdn-static-delivery) | 画像・動画・ゲームのアセットなどの静的ファイルをストレージに置き、CDN でユーザーの近くから配る。 | 5 |
+| [DB の水平シャーディング型](#db-horizontal-sharding) | ユーザーやチームなどの ID で行を分け、同じ形のテーブルを持つ複数のDBに振り分ける。 | 11 |
 | [DB の機能別分割(垂直分割)型](#db-vertical-partitioning) | 関係の強いテーブル群ごとに別のDB(クラスタ)へ移し、1台への集中を減らす。 | 2 |
 | [分散SQL(NewSQL)一本化型](#distributed-sql) | Spanner などの分散SQL DB を使い、アプリ側でシャーディングせずに書き込みを伸ばす。 | 7 |
 | [NoSQL で水平に伸ばす型](#nosql-scale-out) | Cassandra や ScyllaDB などの NoSQL にデータを分散させ、ノードを足して容量を増やす。 | 5 |
 | [書き込み1台+読み取りレプリカ型](#primary-read-replicas) | 書き込みはプライマリ1台に集め、読み取りは複製(リードレプリカ)に分散する。 | 6 |
-| [DB の自動フェイルオーバー型](#db-failover) | DB の障害を検知して、待機系に自動で切り替える。 | 2 |
-| [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 7 |
-| [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 10 |
+| [DB の自動フェイルオーバー型](#db-failover) | DB の障害を検知して、待機系に自動で切り替える。 | 3 |
+| [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 8 |
+| [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 11 |
 | [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 21 |
 | [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 9 |
 | [モノリス型](#monolith) | 1つの大きなアプリケーションが、ほぼすべての機能を受け持つ。 | 6 |
@@ -27,10 +27,10 @@
 | [複数リージョン(複数拠点)で提供する型](#multi-region) | 同じ構成を複数のリージョンやデータセンターに置き、ユーザーの近くから提供したり負荷を分けたりする。 | 10 |
 | [待機系データセンター(DR)型](#active-standby-dr) | 本番とは別の拠点に待機系を置き、災害や大障害のときに切り替える。 | 3 |
 | [少数の高性能サーバー(スケールアップ)型](#scale-up) | 台数を増やすより、1台のサーバーを大きく速くして処理を受け止める。 | 7 |
-| [常時接続のリアルタイム配信型](#realtime-push) | クライアントと WebSocket などでつなぎっぱなしにし、サーバーから変化をすぐに送る。 | 9 |
+| [常時接続のリアルタイム配信型](#realtime-push) | クライアントと WebSocket などでつなぎっぱなしにし、サーバーから変化をすぐに送る。 | 10 |
 | [状態をメモリに持つサービス型](#stateful-service) | ドキュメントやチャンネルなどの単位を特定のサーバー(プロセス・アクター)に専属させ、状態をメモリに持って処理する。 | 4 |
 | [メタデータとファイル本体の分離型](#metadata-blob-split) | ファイルの中身はオブジェクトストレージなどに、名前・場所などのメタデータはDBに分けて持つ。 | 4 |
-| [入口のゲートウェイ・振り分け層型](#gateway-layer) | クライアントと後段のサービスの間に層を置き、認証・レート制限・振り分けをまとめて行う。 | 6 |
+| [入口のゲートウェイ・振り分け層型](#gateway-layer) | クライアントと後段のサービスの間に層を置き、認証・レート制限・振り分けをまとめて行う。 | 7 |
 
 <a id="dedicated-game-server"></a>
 ## 専用ゲームサーバー型(`dedicated-game-server`)
@@ -124,6 +124,7 @@
 
 **収録済みの例**:
 
+- [グランブルーファンタジー 2017](../services/granblue-fantasy/snapshots/2017.md): オンプレミスのゲーム本体と、S3 に集めるログ基盤
 - [ヘブンバーンズレッド 2022](../services/heaven-burns-red/snapshots/2022.md): GKE と Cloud Spanner で無停止でスケールする、東京リージョンだけの構成
 - [Instagram 2011](../services/instagram/snapshots/2011.md): AWS 上の Django とシャーディングした PostgreSQL
 - [Netflix 2016](../services/netflix/snapshots/2016.md): AWS 複数リージョン上のマイクロサービスと Open Connect CDN
@@ -143,6 +144,7 @@
 - [Dropbox 2022](../services/dropbox/snapshots/2022.md): メタデータ層に KV ストア Panda を追加
 - [Figma 2023](../services/figma/snapshots/2023.md): DBProxy による水平シャーディング
 - [Fortnite 2018](../services/fortnite/snapshots/2018.md): 同時接続340万人のときのバックエンド
+- [グランブルーファンタジー 2017](../services/granblue-fantasy/snapshots/2017.md): オンプレミスのゲーム本体と、S3 に集めるログ基盤
 - [Instagram 2011](../services/instagram/snapshots/2011.md): AWS 上の Django とシャーディングした PostgreSQL
 - [Pinterest 2012](../services/pinterest/snapshots/2012.md): MySQL の ID シャーディングに単純化
 - [Shopify 2015](../services/shopify/snapshots/2015.md): シャーディングした DB とバックアップデータセンター
@@ -232,6 +234,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 
 - [Airbnb 2010](../services/airbnb/snapshots/2010.md): EC2 上の1台の MySQL を Amazon RDS へ
 - [GitHub 2018](../services/github/snapshots/2018.md): MySQL の高可用化(orchestrator+Consul+GLB)
+- [グランブルーファンタジー 2017](../services/granblue-fantasy/snapshots/2017.md): オンプレミスのゲーム本体と、S3 に集めるログ基盤
 
 <a id="async-messaging"></a>
 ## キュー・イベント駆動の非同期処理型(`async-messaging`)
@@ -244,6 +247,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 
 **収録済みの例**:
 
+- [グランブルーファンタジー 2017](../services/granblue-fantasy/snapshots/2017.md): オンプレミスのゲーム本体と、S3 に集めるログ基盤
 - [Instagram 2011](../services/instagram/snapshots/2011.md): AWS 上の Django とシャーディングした PostgreSQL
 - [Instagram 2016](../services/instagram/snapshots/2016.md): Django+PostgreSQL / Cassandra のマルチリージョン構成
 - [Pinterest 2011](../services/pinterest/snapshots/2011.md): AWS へ移り、NoSQL を含む多数の技術を併用
@@ -267,6 +271,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [Dead by Daylight 2019](../services/dead-by-daylight/snapshots/2019.md): Amazon GameLift の専用サーバーと、自前のバックエンド・データ基盤へ
 - [ドラゴンボール レジェンズ 2018](../services/dragon-ball-legends/snapshots/2018.md): Spanner と P2P/中継の対戦、リアルタイム分析
 - [ドラゴンクエストタクト 2021](../services/dragon-quest-tact/snapshots/2021.md): リクエストは GKE、MySQL と Redis は Compute Engine
+- [グランブルーファンタジー 2017](../services/granblue-fantasy/snapshots/2017.md): オンプレミスのゲーム本体と、S3 に集めるログ基盤
 - [初音ミク -TAP WONDER- 2020](../services/miku-tap-wonder/snapshots/2020.md): GKE のゲームサーバーと Cloud Spanner、全世界で同じビルド
 - [Monster Train 2 2025](../services/monster-train-2/snapshots/2025.md): 少人数のスタジオが AWS のマネージドサービスを組み合わせたバックエンド
 - [New World 2021](../services/new-world/snapshots/2021.md): 格子に分けた世界を EC2 のハブでシミュレーション
@@ -432,6 +437,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [Figma 2016](../services/figma/snapshots/2016.md): TypeScript 製のマルチプレイヤーサーバー
 - [Figma 2018](../services/figma/snapshots/2018.md): 性能が必要な部分を Rust の子プロセスへ
 - [Fortnite 2018](../services/fortnite/snapshots/2018.md): 同時接続340万人のときのバックエンド
+- [グランブルーファンタジー 2017](../services/granblue-fantasy/snapshots/2017.md): オンプレミスのゲーム本体と、S3 に集めるログ基盤
 - [プロジェクトセカイ カラフルステージ！ feat. 初音ミク 2020](../services/project-sekai/snapshots/2020.md): バーチャルライブのリアルタイム通信を GKE 上の Diarkis へ
 - [Shadowverse 2017](../services/shadowverse/snapshots/2017.md): 対戦は Nginx と Lua でルームごとに振り分け、ログは自作エージェントで S3 へ
 - [Shadowverse: Worlds Beyond 2025](../services/shadowverse-worlds-beyond/snapshots/2025.md): パークとバトルを MagicOnion のリアルタイムサーバーで、永続データは TiDB Cloud に
@@ -484,6 +490,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [Apex Legends 2025](../services/apex-legends/snapshots/2025.md): ゲームサーバーを Amazon GameLift Servers へ
 - [Forza Horizon 5 2021](../services/forza-horizon-5/snapshots/2021.md): 17のマイクロサービスを Windows コンテナにして AKS へ
 - [GitHub Copilot 2025](../services/github-copilot/snapshots/2025.md): Copilot Chat のプロンプトの流れ(拡張 → プロキシ → LLM)
+- [グランブルーファンタジー 2017](../services/granblue-fantasy/snapshots/2017.md): オンプレミスのゲーム本体と、S3 に集めるログ基盤
 - [Shadowverse 2017](../services/shadowverse/snapshots/2017.md): 対戦は Nginx と Lua でルームごとに振り分け、ログは自作エージェントで S3 へ
 - [Shopify 2016](../services/shopify/snapshots/2016.md): ショップ群ごとに隔離した Pod と Sorting Hat
 - [Uber 2020](../services/uber/snapshots/2020.md): マイクロサービスをドメイン単位で束ねる DOMA
