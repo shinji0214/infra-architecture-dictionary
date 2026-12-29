@@ -1,0 +1,16 @@
+# goose-goose-duck 2024 の構成図(サイト表示用)。中身は同じフォルダの 2024.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  shield: "AWS Shield Advanced\nSRT の指紋と独自の緩和策" {class: node}
+  ec2: "Amazon EC2\nゲームの基盤" {class: svc; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 90}
+}
+player: "プレイヤー\nSteam・最大16人で1ゲーム\n音声とゲームの通信" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 172}
+
+player -> aws.shield: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+aws.shield -> aws.ec2: "守る" {class: flow}

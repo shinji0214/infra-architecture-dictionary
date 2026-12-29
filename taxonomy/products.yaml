@@ -47,6 +47,7 @@ products:
   aws-game-backend-framework: { name: AWS Game Backend Framework, provider: aws, components: [game-backend] }
   aws-lambda: { name: AWS Lambda, provider: aws, components: [serverless-function] }
   aws-secrets-manager: { name: AWS Secrets Manager, provider: aws, components: [secrets-management] }
+  aws-shield: { name: AWS Shield Advanced, provider: aws, components: [security-edge] }
   aws-step-functions: { name: AWS Step Functions, provider: aws, components: [workflow] }
   elastic-load-balancing: { name: Elastic Load Balancing(ELB/ALB), provider: aws, components: [load-balancer] }
   aws-game-server-wrapper: { name: Game Server Wrapper(GameLift), provider: aws, components: [game-server-hosting] }
@@ -64,6 +65,7 @@ products:
   cloud-load-balancing: { name: Cloud Load Balancing, provider: gcp, components: [load-balancer] }
   cloud-logging: { name: Cloud Logging, provider: gcp, components: [logging] }
   cloud-monitoring: { name: Cloud Monitoring, provider: gcp, components: [monitoring] }
+  cloud-run: { name: Cloud Run, provider: gcp, components: [container, paas] }
   cloud-sql: { name: Cloud SQL, provider: gcp, components: [relational-db] }
   cloud-storage: { name: Cloud Storage, provider: gcp, components: [object-storage] }
   cloud-trace: { name: Cloud Trace, provider: gcp, components: [tracing] }
@@ -102,6 +104,7 @@ products:
   # --- オープンソース
   agones: { name: Agones, provider: oss, components: [game-server-hosting] }
   activerecord: { name: Active Record, provider: oss, components: [orm] }
+  argo-cd: { name: Argo CD, provider: oss, components: [ci-cd] }
   apache-cassandra: { name: Apache Cassandra, provider: oss, components: [wide-column-db] }
   apache-http-server: { name: Apache HTTP Server, provider: oss, components: [app-server] }
   apache-kafka: { name: Apache Kafka, provider: oss, components: [event-streaming] }
@@ -133,12 +136,17 @@ products:
   grpc: { name: gRPC, provider: oss, components: [rpc] }
   lang-hack: { name: Hack / HHVM, provider: oss, components: [language] }
   haproxy: { name: HAProxy, provider: oss, components: [load-balancer] }
+  helm: { name: Helm, provider: oss, components: [config-management] }
   lang-java: { name: Java, provider: oss, components: [language] }
   jenkins: { name: Jenkins, provider: oss, components: [ci-cd] }
   kibana: { name: Kibana, provider: oss, components: [logging] }
   karpenter: { name: Karpenter, provider: oss, components: [autoscaling] }
+  kubecost: { name: Kubecost, provider: oss, components: [monitoring] }
+  kustomize: { name: Kustomize, provider: oss, components: [config-management] }
   kops: { name: kops, provider: oss, components: [iac] }
   kubernetes: { name: Kubernetes, provider: oss, components: [container-orchestration] }
+  linkerd: { name: Linkerd, provider: oss, components: [service-mesh] }
+  litmus: { name: LitmusChaos, provider: oss, components: [chaos-engineering] }
   locust: { name: Locust, provider: oss, components: [load-testing] }
   lang-lua: { name: Lua, provider: oss, components: [language] }
   lxc: { name: LXC, provider: oss, components: [container] }
@@ -190,6 +198,7 @@ products:
   # --- 製品・SaaS(上記以外の企業)
   akamai: { name: Akamai, provider: vendor, components: [cdn] }
   artifactory: { name: Artifactory, provider: vendor, components: [artifact-repository] }
+  adjust: { name: Adjust, provider: vendor, components: [analytics-bi] }
   aspnet: { name: ASP.NET MVC / .NET, provider: vendor, components: [web-framework] }
   cisco-network: { name: Cisco のネットワーク機器, provider: vendor, components: [network-hardware] }
   cloudflare: { name: Cloudflare, provider: vendor, components: [cdn, security-edge] }
@@ -201,6 +210,7 @@ products:
   steam: { name: Steam(Steamworks), provider: vendor, components: [game-backend, matchmaking] }
   unreal-engine: { name: Unreal Engine, provider: vendor, components: [game-engine] }
   unity: { name: Unity, provider: vendor, components: [game-engine] }
+  elastic-cloud: { name: Elastic Cloud, provider: vendor, components: [search-engine] }
   epic-online-services: { name: Epic Online Services, provider: vendor, components: [game-backend] }
   f5-big-ip: { name: F5 BIG-IP, provider: vendor, components: [load-balancer] }
   fortinet-firewall: { name: Fortinet のファイアウォール, provider: vendor, components: [network-hardware] }

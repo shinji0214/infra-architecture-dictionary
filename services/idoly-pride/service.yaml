@@ -1,0 +1,15 @@
+id: idoly-pride
+name: IDOLY PRIDE
+category: game
+genres: [game, rpg]
+platforms: [mobile]
+summary: >
+  QualiArts のアイドルマネジメント RPG(2021年6月24日リリース)。Go と gRPC のゲーム API を GKE で動かし、トランザクションは Cloud Spanner、
+  マスターデータは Cloud SQL と Cloud Storage、ゲームのログは Pub/Sub と Dataflow で BigQuery に送る。
+timeline:
+  - year: 2021
+    month: 6
+    event: リリース
+  - year: 2022
+    event: QualiArts の資料(2022年6月掲載)の時点。GKE・Spanner・BigQuery の構成
+    snapshot: "2022"

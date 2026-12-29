@@ -1,0 +1,13 @@
+id: monopoly-go
+name: MONOPOLY GO!
+category: game
+genres: [game, casual]
+platforms: [mobile]
+summary: >
+  Scopely のモバイルゲーム(2023年4月開始)。プレイヤーのアカウント・持ち物・フレンドリストなど、プレイヤー数に比例する状態を Amazon DynamoDB に置き、
+  想定の5倍を超えるアクセスと、イベントのときに同じ1秒へ書き込みが集中する問題に対処した例。
+timeline:
+  - year: 2023
+    month: 4
+    event: 開始。プレイヤーの状態を DynamoDB に置く
+    snapshot: "2023"
