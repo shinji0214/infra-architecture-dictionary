@@ -1,0 +1,33 @@
+# fortnite 2025 の構成図(サイト表示用)。中身は同じフォルダの 2025.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+gh: "GitHub" {
+  class: group
+  iac: "IaC\nIAM ロールの定義" {class: node}
+  wf: "必須のワークフロー\nIaC の PR を調べてコメント" {class: node}
+}
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  idc: "AWS IAM Identity Center\n標準のロールを配る" {class: node}
+  sfn: "AWS Step Functions\nベースラインを配る" {class: node}
+  eb: "Amazon EventBridge\n全アカウントのイベントを1か所に" {class: node}
+  accts: "各 AWS アカウント\nEC2 のバックエンド・ゲームサーバーのフリート\nRDS・ElastiCache は Graviton 必須" {class: svc; icon: ../../../site/diagram/icons/aws/elasticache.svg; width: 220}
+}
+dev: "開発者\n権限を申請" {class: node}
+okta: "Okta\nID とグループ" {class: node}
+sp: "SailPoint\nアカウントの責任者が承認・却下" {class: node}
+vendor: "統制のソリューションの事業者\n名前は記事に記載なし" {class: unknown}
+
+dev -> gh.iac: "申請" {class: flow}
+gh.iac -> okta: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+okta -> sp: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+sp -> aws.idc: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+aws.idc -> aws.accts: "標準の IAM ロール" {class: flow}
+aws.sfn -> aws.accts: "ベースライン" {class: flow}
+aws.accts -> aws.eb: "イベント" {class: flow}
+aws.eb -> vendor: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+gh.iac -> gh.wf: "(記事に記載なし)" {class: unknown-edge}

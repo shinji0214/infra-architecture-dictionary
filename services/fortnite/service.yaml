@@ -4,9 +4,15 @@ category: game
 genres: [game, battle-royale]
 summary: >
   Epic Games のバトルロイヤルゲーム。2018年2月に同時接続340万人に達した週末の障害の振り返りから、AWS 上のゲームサーバー、
-  MongoDB の9シャード、認証、XMPP のチャットなどのバックエンド構成がわかる例。
+  MongoDB の9シャード、認証、XMPP のチャットなどのバックエンド構成がわかる例。2025年の記事からは、AWS のアカウント群の権限・タグ・
+  ベースラインを統制する仕組みがわかる。
 timeline:
   - year: 2018
     month: 2
     event: 同時接続340万人(それまでのピークは6万)に達し、週末に障害が発生
     snapshot: "2018"
+  - year: 2022
+    event: クラウドの効率化とバックエンドの近代化を始める。Cloud Governance チームを作る
+  - year: 2025
+    event: AWS の記事(2025年3月)の時点。権限の申請、ベースラインの配布、タグとポリシーの強制でアカウント群を統制
+    snapshot: "2025"

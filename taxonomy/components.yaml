@@ -87,6 +87,8 @@ components:
   version-control: { name: バージョン管理, group: operations }
   coordination: { name: サービスディスカバリ・分散協調, group: operations }
   secrets-management: { name: シークレット管理, group: operations }
+  identity-access: { name: ID・権限の管理, group: operations }
+  cloud-governance: { name: クラウドの統制(タグ・ポリシー), group: operations }
   load-testing: { name: 負荷試験, group: operations }
   chaos-engineering: { name: カオスエンジニアリング, group: operations }
   fault-tolerance: { name: サーキットブレーカー等, group: operations }
