@@ -112,3 +112,4 @@
 | [IDOLY PRIDE](services/idoly-pride/service.yaml) | ゲーム(QualiArts) | 2022 | Google Cloud |
 | [Dawn of Titans](services/dawn-of-titans/service.yaml) | ゲーム(NaturalMotion) | 2021 | AWS |
 | [EA app のパッチ配信](services/ea-app-patching/service.yaml) | ゲーム基盤(Electronic Arts) | 2024 | AWS |
+| [LoL Esports の放送用統計](services/lol-esports-stats/service.yaml) | eスポーツ(Riot Games) | 2023, 2024 | AWS |

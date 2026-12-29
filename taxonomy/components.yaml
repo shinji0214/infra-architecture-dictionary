@@ -105,5 +105,6 @@ components:
   web-framework: { name: Web フレームワーク, group: app }
   frontend-framework: { name: フロントエンドのフレームワーク, group: app }
   llm: { name: 大規模言語モデル, group: app }
+  ml-platform: { name: 機械学習の基盤(学習・推論), group: app }
   ide-extension: { name: エディタ拡張, group: app }
   architecture-method: { name: 設計手法, group: app }

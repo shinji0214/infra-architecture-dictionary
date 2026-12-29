@@ -10,7 +10,7 @@
 | [専用ゲームサーバー型](#dedicated-game-server) | 試合や部屋ごとにサーバー側でゲームを動かし、プレイヤーはそこにつなぐ。 | 19 |
 | [マッチメイキング+セッション割り当て型](#matchmaking-session) | マッチメイカーがプレイヤーを組み合わせ、空いているゲームサーバー(またはP2Pの部屋)へ振り分ける。 | 9 |
 | [P2P+中継サーバー型](#p2p-relay) | プレイヤー同士を直接(P2P)つなぎ、つながらないときだけ中継サーバーを通す。 | 2 |
-| [サーバーレス・PaaS の API 型](#managed-api-backend) | 常駐サーバーを自分で管理せず、API Gateway+Lambda や App Engine などのマネージドサービスで API を作る。 | 7 |
+| [サーバーレス・PaaS の API 型](#managed-api-backend) | 常駐サーバーを自分で管理せず、API Gateway+Lambda や App Engine などのマネージドサービスで API を作る。 | 8 |
 | [CDN+静的配信型](#cdn-static-delivery) | 画像・動画・ゲームのアセットなどの静的ファイルをストレージに置き、CDN でユーザーの近くから配る。 | 7 |
 | [DB の水平シャーディング型](#db-horizontal-sharding) | ユーザーやチームなどの ID で行を分け、同じ形のテーブルを持つ複数のDBに振り分ける。 | 13 |
 | [DB の機能別分割(垂直分割)型](#db-vertical-partitioning) | 関係の強いテーブル群ごとに別のDB(クラスタ)へ移し、1台への集中を減らす。 | 4 |
@@ -112,6 +112,7 @@
 - [Crucible 2020](../services/crucible/snapshots/2020.md): サーバーレスのバックエンドと GameLift のゲームサーバー
 - [Domino Adventures 2024](../services/domino-adventures/snapshots/2024.md): Game Backend Framework を CDK でデプロイしたサーバーレスのバックエンド
 - [Ghostbusters: Rise of the Ghost Lord 2024](../services/ghostbusters-rise-of-the-ghost-lord/snapshots/2024.md): GameLift と Lambda のバックエンドを Fargate のヘッドレスクライアントで負荷試験
+- [LoL Esports の放送用統計 2024](../services/lol-esports-stats/snapshots/2024.md): 試合の終わりに Lambda が動き、Databricks のモデルでランキングを計算して RDS に保存する
 - [Monster Train 2 2025](../services/monster-train-2/snapshots/2025.md): 少人数のスタジオが AWS のマネージドサービスを組み合わせたバックエンド
 - [New World 2021](../services/new-world/snapshots/2021.md): 格子に分けた世界を EC2 のハブでシミュレーション
 - [スーパーマリオ ラン 2016](../services/super-mario-run/snapshots/2016.md): Google App Engine で一から作り直したバックエンド

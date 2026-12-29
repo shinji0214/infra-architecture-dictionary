@@ -1,0 +1,18 @@
+id: lol-esports-stats
+name: LoL Esports の放送用統計
+category: game
+genres: [game, esports, moba]
+summary: >
+  Riot Games の League of Legends の大会で、放送に出す統計を AWS で作る仕組み。2023年は Amazon SageMaker の勝率予測(Win Probability)、
+  2024年は AWS Lambda・Amazon RDS と Databricks のモデルでチームの世界ランキング(Global Power Rankings)を出した。ゲーム本体ではなく、eスポーツの放送向けの仕組み(ゲームの基盤は league-of-legends)。
+timeline:
+  - year: 2023
+    month: 5
+    event: MSI 2023 で勝率予測を初めて試す
+  - year: 2023
+    month: 10
+    event: Worlds 2023(韓国)の放送で勝率予測。SageMaker の特徴量ストアとリアルタイムの推論
+    snapshot: "2023"
+  - year: 2024
+    event: Worlds 2024(9〜11月、ベルリン・パリ・ロンドン。図の説明文より)で Global Power Rankings。Lambda・RDS と Databricks のモデル
+    snapshot: "2024"

@@ -36,6 +36,7 @@ products:
   amazon-redshift: { name: Amazon Redshift, provider: aws, components: [data-warehouse] }
   amazon-route53: { name: Amazon Route 53, provider: aws, components: [dns] }
   amazon-s3: { name: Amazon S3, provider: aws, components: [object-storage] }
+  amazon-sagemaker: { name: Amazon SageMaker, provider: aws, components: [ml-platform] }
   amazon-sns: { name: Amazon SNS, provider: aws, components: [message-queue] }
   amazon-sqs: { name: Amazon SQS, provider: aws, components: [message-queue] }
   amazon-vpc: { name: Amazon VPC, provider: aws, components: [virtual-network] }
@@ -206,6 +207,7 @@ products:
   cloudflare: { name: Cloudflare, provider: vendor, components: [cdn, security-edge] }
   circleci: { name: CircleCI, provider: vendor, components: [ci-cd] }
   cloudsmith: { name: Cloudsmith, provider: vendor, components: [artifact-repository] }
+  databricks: { name: Databricks, provider: vendor, components: [ml-platform, data-warehouse] }
   datadog: { name: Datadog, provider: vendor, components: [monitoring, tracing] }
   diarkis: { name: Diarkis, provider: vendor, components: [realtime-protocol] }
   edgecast: { name: EdgeCast, provider: vendor, components: [cdn] }
