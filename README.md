@@ -106,3 +106,4 @@
 | [鉄拳8](services/tekken-8/service.yaml) | ゲーム(バンダイナムコ) | 2024 | Google Cloud |
 | [魔法少女まどか☆マギカ Magia Exedra](services/magia-exedra/service.yaml) | ゲーム(WFS) | 2025 | Google Cloud |
 | [MONOPOLY GO!](services/monopoly-go/service.yaml) | ゲーム(Scopely) | 2023 | AWS |
+| [Palia](services/palia/service.yaml) | ゲーム(Singularity 6) | 2023 | AWS |

@@ -1,0 +1,12 @@
+id: palia
+name: Palia
+category: game
+genres: [game]
+platforms: [pc, console]
+summary: >
+  Singularity 6 のオンラインゲーム(2023年と2024年に PC・コンソールで順に配信)。Unreal Engine のゲームサーバーとマイクロサービスを
+  3つのリージョンの Amazon EKS で動かし、Karpenter でノードの種類を柔軟に選んで、アイドル時のコストを75%減らした例。
+timeline:
+  - year: 2023
+    event: 米国で先に配信(PC 版の配信は順調だった、とある)。のちに東京を足して3リージョンに(年は記載なし)。11月に Karpenter を導入
+    snapshot: "2023"

@@ -1,0 +1,30 @@
+# palia 2023 の構成図(サイト表示用)。中身は同じフォルダの 2023.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド 3リージョン オレゴン・フランクフルト・東京" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  eks: "各リージョンに Amazon EKS\nクラスター数は記載なし 全部で6クラスター\nKarpenter でノードを選ぶ" {
+    class: group
+    gs: "Unreal Engine のゲームサーバー\nステートフル" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 214}
+    ms: "マイクロサービス\nステートレス" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 116}
+  }
+  nlb: "Network Load Balancer" {class: node}
+  scylla: "ScyllaDB\nプレイヤーの状態\n各リージョンに DB クラスター ※図の説明のみ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 220}
+}
+player: "プレイヤー\nPC・コンソール" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 104}
+dns: "地理で振り分ける DNS" {class: node}
+git: "Git リポジトリ" {class: node}
+argo: "Argo CD\nどこで動くかは記事に記載なし" {class: unknown}
+
+player -> dns: {class: flow}
+dns -> aws.nlb: {class: flow}
+aws.nlb -> aws.eks.gs: "(記事に記載なし)" {class: unknown-edge}
+aws.nlb -> aws.eks.ms: "(記事に記載なし)" {class: unknown-edge}
+aws.eks.ms -> aws.scylla: "(記事に記載なし)" {class: unknown-edge}
+aws.eks.gs -> aws.scylla: "(記事に記載なし)" {class: unknown-edge}
+git -> argo: "変更を検知" {class: flow}
+argo -> aws.eks.ms: "全リージョンへデプロイ" {class: flow}
