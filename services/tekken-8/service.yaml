@@ -1,0 +1,12 @@
+id: tekken-8
+name: 鉄拳8
+category: game
+genres: [game, fighting]
+summary: >
+  バンダイナムコエンターテインメント・バンダイナムコスタジオの対戦格闘ゲーム(2024年1月発売)。
+  システムの基盤に Google Cloud を使い、GKE と Spanner を自動でスケールさせ、対戦相手を探すマッチングは Diarkis の仕組みで行う例。
+timeline:
+  - year: 2024
+    month: 1
+    event: 発売。GKE と Spanner、Diarkis のマッチング
+    snapshot: "2024"
