@@ -1,0 +1,18 @@
+# monopoly-go 2023 の構成図(サイト表示用)。中身は同じフォルダの 2023.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  ddb: "Amazon DynamoDB\nアカウント・持ち物・フレンドリスト\nピーク時 書き込み毎秒210万" {class: svc; icon: ../../../site/diagram/icons/aws/dynamodb.svg; width: 220}
+  cw: "Amazon CloudWatch\nContributor Insights" {class: node}
+}
+client: "スマートフォンのアプリ" {class: svc; icon: ../../../site/diagram/icons/generic/mobile-client.svg; width: 155}
+api: "ゲームの API・サーバー\n(構成は記事に記載なし)" {class: unknown}
+
+client -> api: "(記事に記載なし)" {class: unknown-edge}
+api -> aws.ddb: "友達の友達は並列のクエリで (経路は記事に記載なし)" {class: unknown-edge}
+aws.cw -> aws.ddb: "1分単位のメトリクス・ホットキーの調査" {class: flow}
