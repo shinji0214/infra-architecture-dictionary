@@ -1,0 +1,12 @@
+id: goose-goose-duck
+name: Goose Goose Duck
+category: game
+genres: [game]
+platforms: [pc]
+summary: >
+  Gaggle Studios の、1ゲーム最大16人で遊ぶゲーム(Steam)。同時接続100万に達したゲームを、Amazon EC2 と AWS Shield Advanced、
+  Shield Response Team が作った音声・ゲームの通信の「指紋」で DDoS 攻撃から守った例。
+timeline:
+  - year: 2024
+    event: AWS の記事(2024年1月)の時点。EC2 と Shield Advanced で DDoS を防ぐ
+    snapshot: "2024"

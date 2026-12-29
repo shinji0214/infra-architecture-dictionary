@@ -107,3 +107,4 @@
 | [魔法少女まどか☆マギカ Magia Exedra](services/magia-exedra/service.yaml) | ゲーム(WFS) | 2025 | Google Cloud |
 | [MONOPOLY GO!](services/monopoly-go/service.yaml) | ゲーム(Scopely) | 2023 | AWS |
 | [Palia](services/palia/service.yaml) | ゲーム(Singularity 6) | 2023 | AWS |
+| [Goose Goose Duck](services/goose-goose-duck/service.yaml) | ゲーム(Gaggle Studios) | 2024 | AWS |
