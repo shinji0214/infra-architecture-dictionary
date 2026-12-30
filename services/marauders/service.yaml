@@ -1,0 +1,16 @@
+id: marauders
+name: Marauders
+category: game
+genres: [game]
+platforms: [pc]
+summary: >
+  英国の Small Impact Games(12人)の一人称のマルチプレイヤーゲーム(2022年10月に Steam で早期アクセス)。専用サーバーを Amazon GameLift、
+  API を AWS AppSync、セッションをまたいで持ち越す装備を Amazon DynamoDB に置いた例。
+timeline:
+  - year: 2020
+    month: 7
+    event: AWS への移行を始める(16か月かけた)
+  - year: 2022
+    month: 10
+    event: Steam で早期アクセスを開始。GameLift・AppSync・DynamoDB の構成
+    snapshot: "2022"

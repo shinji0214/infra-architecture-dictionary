@@ -7,10 +7,10 @@
 
 | パターン | 概要 | 例の数 |
 |---|---|---|
-| [専用ゲームサーバー型](#dedicated-game-server) | 試合や部屋ごとにサーバー側でゲームを動かし、プレイヤーはそこにつなぐ。 | 19 |
+| [専用ゲームサーバー型](#dedicated-game-server) | 試合や部屋ごとにサーバー側でゲームを動かし、プレイヤーはそこにつなぐ。 | 20 |
 | [マッチメイキング+セッション割り当て型](#matchmaking-session) | マッチメイカーがプレイヤーを組み合わせ、空いているゲームサーバー(またはP2Pの部屋)へ振り分ける。 | 9 |
 | [P2P+中継サーバー型](#p2p-relay) | プレイヤー同士を直接(P2P)つなぎ、つながらないときだけ中継サーバーを通す。 | 2 |
-| [サーバーレス・PaaS の API 型](#managed-api-backend) | 常駐サーバーを自分で管理せず、API Gateway+Lambda や App Engine などのマネージドサービスで API を作る。 | 7 |
+| [サーバーレス・PaaS の API 型](#managed-api-backend) | 常駐サーバーを自分で管理せず、API Gateway+Lambda や App Engine などのマネージドサービスで API を作る。 | 9 |
 | [CDN+静的配信型](#cdn-static-delivery) | 画像・動画・ゲームのアセットなどの静的ファイルをストレージに置き、CDN でユーザーの近くから配る。 | 7 |
 | [DB の水平シャーディング型](#db-horizontal-sharding) | ユーザーやチームなどの ID で行を分け、同じ形のテーブルを持つ複数のDBに振り分ける。 | 13 |
 | [DB の機能別分割(垂直分割)型](#db-vertical-partitioning) | 関係の強いテーブル群ごとに別のDB(クラスタ)へ移し、1台への集中を減らす。 | 4 |
@@ -18,10 +18,10 @@
 | [NoSQL で水平に伸ばす型](#nosql-scale-out) | Cassandra や ScyllaDB などの NoSQL にデータを分散させ、ノードを足して容量を増やす。 | 7 |
 | [書き込み1台+読み取りレプリカ型](#primary-read-replicas) | 書き込みはプライマリ1台に集め、読み取りは複製(リードレプリカ)に分散する。 | 8 |
 | [DB の自動フェイルオーバー型](#db-failover) | DB の障害を検知して、待機系に自動で切り替える。 | 3 |
-| [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 8 |
+| [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 9 |
 | [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 13 |
-| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 25 |
-| [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 10 |
+| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 27 |
+| [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 11 |
 | [モノリス型](#monolith) | 1つの大きなアプリケーションが、ほぼすべての機能を受け持つ。 | 7 |
 | [セル(Pod)分割型](#cell-architecture) | サーバー群を独立した小さな単位(セル・Pod)に分け、障害の影響をその単位に閉じ込める。 | 3 |
 | [複数リージョン(複数拠点)で提供する型](#multi-region) | 同じ構成を複数のリージョンやデータセンターに置き、ユーザーの近くから提供したり負荷を分けたりする。 | 11 |
@@ -53,6 +53,7 @@
 - [Guild Wars 2 2017](../services/guild-wars-2/snapshots/2017.md): 自社データセンターと AWS のハイブリッド(マップから先に移す)
 - [Guild Wars 2 2020](../services/guild-wars-2/snapshots/2020.md): すべてのサービスを AWS へ(止めずに移行)
 - [Hot Wheels Unleashed 2023](../services/hot-wheels-unleashed/snapshots/2023.md): Amazon GameLift のゲームサーバーと FlexMatch のマッチメイキング
+- [Marauders 2022](../services/marauders/snapshots/2022.md): GameLift の専用サーバーと、AppSync・DynamoDB で装備を持ち越す
 - [Minecraft Realms 2014](../services/minecraft-realms/snapshots/2014.md): AWS 上のフロントエンド・マネージャー・コントローラー
 - [Minecraft Realms 2020](../services/minecraft-realms/snapshots/2020.md): ゲームサーバーを PlayFab へ、データとサービスを Azure へ
 - [New World 2021](../services/new-world/snapshots/2021.md): 格子に分けた世界を EC2 のハブでシミュレーション
@@ -112,6 +113,8 @@
 - [Crucible 2020](../services/crucible/snapshots/2020.md): サーバーレスのバックエンドと GameLift のゲームサーバー
 - [Domino Adventures 2024](../services/domino-adventures/snapshots/2024.md): Game Backend Framework を CDK でデプロイしたサーバーレスのバックエンド
 - [Ghostbusters: Rise of the Ghost Lord 2024](../services/ghostbusters-rise-of-the-ghost-lord/snapshots/2024.md): GameLift と Lambda のバックエンドを Fargate のヘッドレスクライアントで負荷試験
+- [LoL Esports の放送用統計 2024](../services/lol-esports-stats/snapshots/2024.md): 試合の終わりに Lambda が動き、Databricks のモデルでランキングを計算して RDS に保存する
+- [Marauders 2022](../services/marauders/snapshots/2022.md): GameLift の専用サーバーと、AppSync・DynamoDB で装備を持ち越す
 - [Monster Train 2 2025](../services/monster-train-2/snapshots/2025.md): 少人数のスタジオが AWS のマネージドサービスを組み合わせたバックエンド
 - [New World 2021](../services/new-world/snapshots/2021.md): 格子に分けた世界を EC2 のハブでシミュレーション
 - [スーパーマリオ ラン 2016](../services/super-mario-run/snapshots/2016.md): Google App Engine で一から作り直したバックエンド
@@ -261,6 +264,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 
 **収録済みの例**:
 
+- [EA app のパッチ配信(Known Version Patching) 2024](../services/ea-app-patching/snapshots/2024.md): MSK の通知で EKS のジョブを並列に動かし、EFS にビルドを置いて差分パッチを作る
 - [グランブルーファンタジー 2017](../services/granblue-fantasy/snapshots/2017.md): オンプレミスのゲーム本体と、S3 に集めるログ基盤
 - [Instagram 2011](../services/instagram/snapshots/2011.md): AWS 上の Django とシャーディングした PostgreSQL
 - [Instagram 2016](../services/instagram/snapshots/2016.md): Django+PostgreSQL / Cassandra のマルチリージョン構成
@@ -307,7 +311,9 @@ DB の障害を検知して、待機系に自動で切り替える。
 **収録済みの例**:
 
 - [Airbnb 2022](../services/airbnb/snapshots/2022.md): ほぼすべてのオンラインサービスを Kubernetes へ
+- [Dawn of Titans 2021](../services/dawn-of-titans/snapshots/2021.md): EC2 のコンテナから Amazon EKS へ、本番の通信を8週間で移す
 - [ドラゴンクエストタクト 2021](../services/dragon-quest-tact/snapshots/2021.md): リクエストは GKE、MySQL と Redis は Compute Engine
+- [EA app のパッチ配信(Known Version Patching) 2024](../services/ea-app-patching/snapshots/2024.md): MSK の通知で EKS のジョブを並列に動かし、EFS にビルドを置いて差分パッチを作る
 - [Fall Guys 2020](../services/fall-guys/snapshots/2020.md): AKS と Cosmos DB で急成長を受け止める
 - [Forza Horizon 5 2021](../services/forza-horizon-5/snapshots/2021.md): 17のマイクロサービスを Windows コンテナにして AKS へ
 - [GitHub 2017](../services/github/snapshots/2017.md): Rails アプリを Kubernetes へ
@@ -345,6 +351,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 
 - [Airbnb 2017](../services/airbnb/snapshots/2017.md): Rails のモノリスから Java サービスへの SOA 化
 - [Character.AI 2024](../services/character-ai/snapshots/2024.md): Django の一枚岩と Go のチャット、AlloyDB・Spanner・Redis Cluster
+- [Dawn of Titans 2021](../services/dawn-of-titans/snapshots/2021.md): EC2 のコンテナから Amazon EKS へ、本番の通信を8週間で移す
 - [Forza Horizon 5 2021](../services/forza-horizon-5/snapshots/2021.md): 17のマイクロサービスを Windows コンテナにして AKS へ
 - [Netflix 2016](../services/netflix/snapshots/2016.md): AWS 複数リージョン上のマイクロサービスと Open Connect CDN
 - [NPLN(任天堂 Nintendo Switch 向け汎用ゲームサーバー) 2021](../services/nintendo-npln/snapshots/2021.md): マイクロサービスとマルチテナントの汎用ゲームサーバー

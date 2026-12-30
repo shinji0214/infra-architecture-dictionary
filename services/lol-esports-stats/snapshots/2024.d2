@@ -1,0 +1,24 @@
+# lol-esports-stats 2024 の構成図(サイト表示用)。中身は同じフォルダの 2024.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  trig: "AWS Lambda\ngpr-trigger" {class: svc; icon: ../../../site/diagram/icons/aws/lambda.svg; width: 89}
+  hub: "power-hub\nJava の API Lambda" {class: svc; icon: ../../../site/diagram/icons/aws/lambda.svg; width: 137}
+  db: "Amazon RDS for MySQL\npower-hub-db" {class: svc; icon: ../../../site/diagram/icons/aws/rds.svg; width: 152}
+  apigw: "Amazon API Gateway\n用途は記事に記載なし" {class: unknown}
+  s3: "Amazon S3\n用途は記事に記載なし\n※図の説明のみ" {class: unknown}
+}
+game: "LoL の試合の終わり\n(知らせる側は記事に記載なし)" {class: unknown}
+front: "フロントエンド\nランキングをキャッシュして表示" {class: node}
+dbx: "Databricks\nGPR のモデル\nRiot のデータサイエンスチーム" {class: node}
+
+game -> aws.trig: "(記事に記載なし)" {class: unknown-edge}
+aws.trig -> aws.hub: "/gpr/gameEnd" {class: flow}
+aws.hub -> aws.db: "レーティングを読む・スコアを保存" {class: flow}
+aws.hub -> dbx: "モデルを呼ぶ" {class: flow}
+front -> aws.hub: "/gpr/teams・/gpr/leagues" {class: flow}

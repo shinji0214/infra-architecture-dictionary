@@ -1,0 +1,21 @@
+# lol-esports-stats 2023 の構成図(サイト表示用)。中身は同じフォルダの 2023.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  off: "SageMaker オフラインの特徴量ストア\n学習" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 220}
+  on: "SageMaker オンラインの特徴量ストア\n推論に同じ要素を渡す" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 220}
+  model: "勝率のモデル\n1秒ごとに予測" {class: node}
+}
+live: "LoL Live Stats\n大会の全試合のデータ" {class: node}
+riot: "Riot\n放送の勝率のグラフ" {class: node}
+
+live -> aws.off: "(取り込み方は記事に記載なし)" {class: unknown-edge}
+live -> aws.on: "(取り込み方は記事に記載なし)" {class: unknown-edge}
+aws.off -> aws.model: "学習" {class: flow}
+aws.on -> aws.model: "推論" {class: flow}
+aws.model -> riot: "予測 (渡し方は記事に記載なし)" {class: unknown-edge}

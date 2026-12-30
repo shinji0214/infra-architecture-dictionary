@@ -70,6 +70,7 @@ components:
   # --- ストレージ
   object-storage: { name: オブジェクトストレージ, group: storage }
   block-storage: { name: ブロックストレージ, group: storage }
+  file-storage: { name: ファイルストレージ(共有), group: storage }
   replicated-storage: { name: 複製ストレージ, group: storage }
   storage-appliance: { name: ストレージ装置, group: storage }
   artifact-repository: { name: 成果物リポジトリ, group: storage }
@@ -86,6 +87,8 @@ components:
   version-control: { name: バージョン管理, group: operations }
   coordination: { name: サービスディスカバリ・分散協調, group: operations }
   secrets-management: { name: シークレット管理, group: operations }
+  identity-access: { name: ID・権限の管理, group: operations }
+  cloud-governance: { name: クラウドの統制(タグ・ポリシー), group: operations }
   load-testing: { name: 負荷試験, group: operations }
   chaos-engineering: { name: カオスエンジニアリング, group: operations }
   fault-tolerance: { name: サーキットブレーカー等, group: operations }
@@ -104,5 +107,6 @@ components:
   web-framework: { name: Web フレームワーク, group: app }
   frontend-framework: { name: フロントエンドのフレームワーク, group: app }
   llm: { name: 大規模言語モデル, group: app }
+  ml-platform: { name: 機械学習の基盤(学習・推論), group: app }
   ide-extension: { name: エディタ拡張, group: app }
   architecture-method: { name: 設計手法, group: app }

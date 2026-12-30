@@ -1,0 +1,14 @@
+id: ea-app-patching
+name: EA app のパッチ配信(Known Version Patching)
+category: game
+genres: [game, game-platform]
+summary: >
+  Electronic Arts が EA app で配るゲームの差分パッチを、サーバー側で前もって計算する仕組み(KVP、2023年8月に導入)。
+  Amazon MSK の通知を受けたコーディネーターが Amazon EKS のジョブを並列に動かし、ゲームのビルドを Amazon EFS にキャッシュして、できたパッチを CDN から配る。
+timeline:
+  - year: 2023
+    month: 8
+    event: Known Version Patching(KVP)を導入
+  - year: 2024
+    event: AWS の記事(2024年9月)の時点。EKS のジョブと EFS でパッチを計算する
+    snapshot: "2024"

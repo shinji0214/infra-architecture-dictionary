@@ -22,21 +22,27 @@ products:
   amazon-ec2: { name: Amazon EC2, provider: aws, components: [vm] }
   amazon-ecr: { name: Amazon ECR, provider: aws, components: [container-registry] }
   amazon-ecs: { name: Amazon ECS, provider: aws, components: [container-orchestration] }
+  amazon-efs: { name: Amazon EFS, provider: aws, components: [file-storage] }
   amazon-eks: { name: Amazon EKS, provider: aws, components: [container-orchestration] }
   amazon-elasticache: { name: Amazon ElastiCache, provider: aws, components: [cache] }
+  amazon-eventbridge: { name: Amazon EventBridge, provider: aws, components: [event-streaming] }
   aws-glue: { name: AWS Glue, provider: aws, components: [data-pipeline] }
   amazon-gamelift-flexmatch: { name: Amazon GameLift FlexMatch, provider: aws, components: [matchmaking] }
   amazon-gamelift: { name: Amazon GameLift(Servers), provider: aws, components: [game-server-hosting] }
   amazon-kinesis-data-streams: { name: Amazon Kinesis Data Streams, provider: aws, components: [event-streaming] }
   amazon-lumberyard: { name: Amazon Lumberyard, provider: aws, components: [game-engine] }
+  amazon-msk: { name: Amazon MSK, provider: aws, components: [event-streaming] }
   amazon-opensearch-service: { name: Amazon OpenSearch Service, provider: aws, components: [search-engine] }
+  amazon-quicksight: { name: Amazon QuickSight, provider: aws, components: [analytics-bi] }
   amazon-rds: { name: Amazon RDS, provider: aws, components: [relational-db] }
   amazon-redshift: { name: Amazon Redshift, provider: aws, components: [data-warehouse] }
   amazon-route53: { name: Amazon Route 53, provider: aws, components: [dns] }
   amazon-s3: { name: Amazon S3, provider: aws, components: [object-storage] }
+  amazon-sagemaker: { name: Amazon SageMaker, provider: aws, components: [ml-platform] }
   amazon-sns: { name: Amazon SNS, provider: aws, components: [message-queue] }
   amazon-sqs: { name: Amazon SQS, provider: aws, components: [message-queue] }
   amazon-vpc: { name: Amazon VPC, provider: aws, components: [virtual-network] }
+  aws-appsync: { name: AWS AppSync, provider: aws, components: [api-gateway] }
   aws-cdk: { name: AWS CDK, provider: aws, components: [iac] }
   aws-cloudformation: { name: AWS CloudFormation, provider: aws, components: [iac] }
   aws-codebuild: { name: AWS CodeBuild, provider: aws, components: [ci-cd] }
@@ -45,6 +51,7 @@ products:
   aws-elastic-beanstalk: { name: AWS Elastic Beanstalk, provider: aws, components: [paas] }
   aws-fargate: { name: AWS Fargate, provider: aws, components: [container] }
   aws-game-backend-framework: { name: AWS Game Backend Framework, provider: aws, components: [game-backend] }
+  aws-iam-identity-center: { name: AWS IAM Identity Center, provider: aws, components: [identity-access] }
   aws-lambda: { name: AWS Lambda, provider: aws, components: [serverless-function] }
   aws-secrets-manager: { name: AWS Secrets Manager, provider: aws, components: [secrets-management] }
   aws-shield: { name: AWS Shield Advanced, provider: aws, components: [security-edge] }
@@ -204,6 +211,7 @@ products:
   cloudflare: { name: Cloudflare, provider: vendor, components: [cdn, security-edge] }
   circleci: { name: CircleCI, provider: vendor, components: [ci-cd] }
   cloudsmith: { name: Cloudsmith, provider: vendor, components: [artifact-repository] }
+  databricks: { name: Databricks, provider: vendor, components: [ml-platform, data-warehouse] }
   datadog: { name: Datadog, provider: vendor, components: [monitoring, tracing] }
   diarkis: { name: Diarkis, provider: vendor, components: [realtime-protocol] }
   edgecast: { name: EdgeCast, provider: vendor, components: [cdn] }
@@ -228,11 +236,13 @@ products:
   netezza: { name: Netezza, provider: vendor, components: [data-warehouse] }
   new-relic: { name: New Relic, provider: vendor, components: [monitoring] }
   octopus-deploy: { name: Octopus Deploy, provider: vendor, components: [ci-cd] }
+  okta: { name: Okta, provider: vendor, components: [identity-access] }
   openai-llm: { name: OpenAI のモデル, provider: vendor, components: [llm] }
   pagerduty: { name: PagerDuty, provider: vendor, components: [alerting] }
   pingdom: { name: Pingdom, provider: vendor, components: [monitoring] }
   pragma: { name: Pragma, provider: vendor, components: [game-backend, matchmaking] }
   rackspace: { name: Rackspace, provider: vendor, components: [cloud-platform] }
+  sailpoint: { name: SailPoint, provider: vendor, components: [identity-access] }
   sentry: { name: Sentry, provider: vendor, components: [error-tracking] }
   snowflake: { name: Snowflake, provider: vendor, components: [data-warehouse] }
   sql-server: { name: SQL Server, provider: vendor, components: [relational-db] }

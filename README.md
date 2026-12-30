@@ -63,7 +63,7 @@
 | [NPLN(任天堂)](services/nintendo-npln/service.yaml) | ゲーム基盤(任天堂 Switch) | 2021 | Google Cloud |
 | [Pokémon GO](services/pokemon-go/service.yaml) | ゲーム(スマホ・Niantic) | 2016 / 2021 | Google Cloud |
 | [PlayStation Network](services/playstation-network/service.yaml) | ゲーム基盤(PlayStation) | 2021 | AWS |
-| [Fortnite](services/fortnite/service.yaml) | ゲーム(Epic Games) | 2018 | AWS |
+| [Fortnite](services/fortnite/service.yaml) | ゲーム(Epic Games) | 2018, 2025 | AWS |
 | [Roblox](services/roblox/service.yaml) | ゲーム(Roblox) | 2023 | 自社DC |
 | [League of Legends](services/league-of-legends/service.yaml) | ゲーム(Riot Games) | 2016 | 自社DC+AWS |
 | [New World](services/new-world/service.yaml) | ゲーム(Amazon Games) | 2021 | AWS |
@@ -110,3 +110,7 @@
 | [Goose Goose Duck](services/goose-goose-duck/service.yaml) | ゲーム(Gaggle Studios) | 2024 | AWS |
 | [Tribes of Midgard](services/tribes-of-midgard/service.yaml) | ゲーム(Norsfell) | 2023 | AWS |
 | [IDOLY PRIDE](services/idoly-pride/service.yaml) | ゲーム(QualiArts) | 2022 | Google Cloud |
+| [Dawn of Titans](services/dawn-of-titans/service.yaml) | ゲーム(NaturalMotion) | 2021 | AWS |
+| [EA app のパッチ配信](services/ea-app-patching/service.yaml) | ゲーム基盤(Electronic Arts) | 2024 | AWS |
+| [LoL Esports の放送用統計](services/lol-esports-stats/service.yaml) | eスポーツ(Riot Games) | 2023, 2024 | AWS |
+| [Marauders](services/marauders/service.yaml) | ゲーム(Small Impact Games) | 2022 | AWS |

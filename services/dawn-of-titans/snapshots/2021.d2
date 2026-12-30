@@ -1,0 +1,24 @@
+# dawn-of-titans 2021 の構成図(サイト表示用)。中身は同じフォルダの 2021.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  eks: "Amazon EKS クラスターは3つ" {
+    class: group
+    game: "ゲームとマイクロサービスのコンテナ\nHelm でデプロイ" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 220}
+    op: "過剰プロビジョニングの Pod\n急な負荷に備える" {class: node}
+  }
+  ecr: "Amazon ECR\nイメージのミラー" {class: node}
+}
+player: "プレイヤー\nモバイル" {class: svc; icon: ../../../site/diagram/icons/generic/mobile-client.svg; width: 77}
+ext: "外部のイメージ置き場\nquay.io など" {class: node}
+pipe: "ビルドパイプラインのジョブ\n要るイメージのバージョンを追う" {class: node}
+
+player -> aws.eks.game: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+pipe -> ext: "取ってくる" {class: flow}
+pipe -> aws.ecr: "ミラー" {class: flow}
+aws.ecr -> aws.eks.game: "イメージ" {class: flow}
