@@ -118,3 +118,4 @@
 | [Super Mega Baseball 3](services/super-mega-baseball-3/service.yaml) | ゲーム(Metalhead Software) | 2020 | AWS |
 | [Ankama のゲーム分析基盤(DOFUS ほか)](services/ankama-analytics/service.yaml) | ゲーム(Ankama) | 2021 | AWS |
 | [Azur Games のゲーム分析基盤](services/azur-games-analytics/service.yaml) | ゲーム(Azur Games) | 2023 / 2024 | 自社DC → AWS |
+| [CrazyGames](services/crazygames/service.yaml) | ゲーム基盤(CrazyGames) | 2024 | AWS |

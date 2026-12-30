@@ -31,6 +31,7 @@ products:
   amazon-gamelift: { name: Amazon GameLift(Servers), provider: aws, components: [game-server-hosting] }
   amazon-kinesis-data-streams: { name: Amazon Kinesis Data Streams, provider: aws, components: [event-streaming] }
   amazon-lumberyard: { name: Amazon Lumberyard, provider: aws, components: [game-engine] }
+  amazon-memorydb: { name: Amazon MemoryDB, provider: aws, components: [cache, key-value-store] }
   amazon-msk: { name: Amazon MSK, provider: aws, components: [event-streaming] }
   amazon-opensearch-service: { name: Amazon OpenSearch Service, provider: aws, components: [search-engine] }
   amazon-quicksight: { name: Amazon QuickSight, provider: aws, components: [analytics-bi] }
@@ -139,6 +140,7 @@ products:
   dropwizard: { name: Dropwizard, provider: oss, components: [web-framework] }
   elasticsearch: { name: Elasticsearch, provider: oss, components: [search-engine] }
   envoy: { name: Envoy, provider: oss, components: [load-balancer] }
+  external-dns: { name: ExternalDNS, provider: oss, components: [dns] }
   fluentd: { name: Fluentd, provider: oss, components: [logging] }
   gearman: { name: Gearman, provider: oss, components: [message-queue] }
   git: { name: Git, provider: oss, components: [version-control] }
@@ -153,6 +155,8 @@ products:
   jenkins: { name: Jenkins, provider: oss, components: [ci-cd] }
   kibana: { name: Kibana, provider: oss, components: [logging] }
   karpenter: { name: Karpenter, provider: oss, components: [autoscaling] }
+  istio: { name: Istio, provider: oss, components: [service-mesh] }
+  kong: { name: Kong, provider: oss, components: [api-gateway] }
   kubecost: { name: Kubecost, provider: oss, components: [monitoring] }
   kustomize: { name: Kustomize, provider: oss, components: [config-management] }
   kops: { name: kops, provider: oss, components: [iac] }
@@ -249,6 +253,7 @@ products:
   pingdom: { name: Pingdom, provider: vendor, components: [monitoring] }
   pragma: { name: Pragma, provider: vendor, components: [game-backend, matchmaking] }
   rackspace: { name: Rackspace, provider: vendor, components: [cloud-platform] }
+  redis-cloud: { name: Redis Cloud, provider: vendor, components: [cache] }
   sailpoint: { name: SailPoint, provider: vendor, components: [identity-access] }
   sentry: { name: Sentry, provider: vendor, components: [error-tracking] }
   snowflake: { name: Snowflake, provider: vendor, components: [data-warehouse] }

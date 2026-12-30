@@ -1,0 +1,14 @@
+id: crazygames
+name: CrazyGames
+category: game
+genres: [game, game-platform]
+platforms: [web]
+summary: >
+  ブラウザゲームのプラットフォーム CrazyGames(3,000本超のゲーム、1日200万人超)が、リアルタイムのフレンド機能を AWS AppSync・Amazon Aurora・Redis Cloud on AWS と
+  Amazon MemoryDB で、8週間で作った例。
+timeline:
+  - year: 2014
+    event: 1台の EC2 で始める
+  - year: 2024
+    event: AWS の記事(2024年10月)の時点。AppSync のフレンド機能が30本のゲームで動く
+    snapshot: "2024"
