@@ -1,0 +1,22 @@
+# ankama-analytics 2021 の構成図(サイト表示用)。中身は同じフォルダの 2021.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  rs: "Amazon Redshift\nゲームのイベント 新しいデータ" {class: svc; icon: ../../../site/diagram/icons/aws/redshift.svg; width: 201}
+  s3: "Amazon S3\n古いデータ・受け渡しのファイル" {class: svc; icon: ../../../site/diagram/icons/aws/s3.svg; width: 207}
+}
+games: "ゲーム\nDOFUS・WAKFU など" {class: node}
+partner: "機械学習のパートナー" {class: node}
+tableau: "Tableau\nダッシュボード" {class: node}
+vertica: "Vertica\n以前のデータウェアハウス\nゲーム以外のデータが残っていた" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 207}
+
+games -> aws.rs: "ゲームのイベント (集め方は記事に記載なし)" {class: unknown-edge}
+aws.rs -> aws.s3: "古いデータ (移し方は記事に記載なし)" {class: unknown-edge}
+aws.s3 -> partner: "ファイル" {class: flow}
+tableau -> aws.rs: "一部のダッシュボード" {class: flow}
+tableau -> vertica: "一部のダッシュボード (移行の途中)" {class: unknown-edge}
