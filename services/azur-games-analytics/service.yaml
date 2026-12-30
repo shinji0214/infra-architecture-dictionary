@@ -1,0 +1,15 @@
+id: azur-games-analytics
+name: Azur Games のゲーム分析基盤
+category: game
+genres: [game, casual]
+platforms: [mobile]
+summary: >
+  ゲームのインストールが80億を超える Azur Games(Stack Ball 3D・Kingdom Clash・Railroad Empire など)が、自社の物理サーバー20台超で動かしていた ClickHouse から、
+  AWS 上の ClickHouse Cloud へ約120TB のテレメトリーを止めずに移した例。ゲームの構成ではなく、分析の基盤。
+timeline:
+  - year: 2023
+    event: 移行前。物理サーバーの ClickHouse・ZooKeeper・Airflow・MinIO・MySQL を少人数で維持(記事の書き方から、2024年初めの移行より前)
+    snapshot: "2023"
+  - year: 2024
+    event: 2024年の初めに ClickHouse Cloud on AWS へ移行。補助の DB は Amazon RDS、新しい Airflow は S3
+    snapshot: "2024"

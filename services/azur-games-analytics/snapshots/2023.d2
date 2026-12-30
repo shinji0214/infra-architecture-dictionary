@@ -1,0 +1,21 @@
+# azur-games-analytics 2023 の構成図(サイト表示用)。中身は同じフォルダの 2023.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+onprem: "オンプレミス 物理サーバー20台超" {
+  class: group
+  ch: "ClickHouse\nDB サーバー20台" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 112}
+  zk: "ZooKeeper\n3台" {class: node}
+  af: "Airflow\nETL 11台" {class: node}
+  minio: "MinIO\nAirflow のキャッシュ 6台" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 173}
+  mysql: "MySQL\n4台" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg}
+  bi: "BI のバックエンド\n4台" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 124}
+}
+games: "ゲーム\nStack Ball 3D など" {class: node}
+
+games -> onprem.ch: "テレメトリー (集め方は記事に記載なし)" {class: unknown-edge}
+onprem.zk -> onprem.ch: "(記事に記載なし)" {class: unknown-edge}
+onprem.af -> onprem.ch: "ETL (つなぎ方は記事に記載なし)" {class: unknown-edge}
+onprem.af -> onprem.minio: "キャッシュ" {class: flow}
+onprem.bi -> onprem.ch: "(記事に記載なし)" {class: unknown-edge}

@@ -19,7 +19,7 @@
 | [書き込み1台+読み取りレプリカ型](#primary-read-replicas) | 書き込みはプライマリ1台に集め、読み取りは複製(リードレプリカ)に分散する。 | 8 |
 | [DB の自動フェイルオーバー型](#db-failover) | DB の障害を検知して、待機系に自動で切り替える。 | 3 |
 | [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 9 |
-| [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 15 |
+| [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 17 |
 | [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 27 |
 | [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 11 |
 | [モノリス型](#monolith) | 1つの大きなアプリケーションが、ほぼすべての機能を受け持つ。 | 7 |
@@ -289,6 +289,8 @@ DB の障害を検知して、待機系に自動で切り替える。
 **収録済みの例**:
 
 - [Ankama のゲーム分析基盤(DOFUS ほか) 2021](../services/ankama-analytics/snapshots/2021.md): Vertica から Amazon Redshift へ。新しいデータは Redshift、古いデータは S3
+- [Azur Games のゲーム分析基盤 2023](../services/azur-games-analytics/snapshots/2023.md): 物理サーバー20台超の ClickHouse と、Airflow の ETL
+- [Azur Games のゲーム分析基盤 2024](../services/azur-games-analytics/snapshots/2024.md): ClickHouse Cloud on AWS へ約120TB を止めずに移す
 - [Call of Duty League 2021](../services/call-of-duty-league/snapshots/2021.md): 試合の統計を BigQuery で集計し、実況者のダッシュボードへ(ActivStat)
 - [Dead by Daylight 2019](../services/dead-by-daylight/snapshots/2019.md): Amazon GameLift の専用サーバーと、自前のバックエンド・データ基盤へ
 - [ドラゴンボール レジェンズ 2018](../services/dragon-ball-legends/snapshots/2018.md): Spanner と P2P/中継の対戦、リアルタイム分析

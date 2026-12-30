@@ -117,3 +117,4 @@
 | [Amazon Game Studios の共通認証](services/amazon-games-auth/service.yaml) | ゲーム基盤(Amazon Game Studios) | 2025 | AWS |
 | [Super Mega Baseball 3](services/super-mega-baseball-3/service.yaml) | ゲーム(Metalhead Software) | 2020 | AWS |
 | [Ankama のゲーム分析基盤(DOFUS ほか)](services/ankama-analytics/service.yaml) | ゲーム(Ankama) | 2021 | AWS |
+| [Azur Games のゲーム分析基盤](services/azur-games-analytics/service.yaml) | ゲーム(Azur Games) | 2023 / 2024 | 自社DC → AWS |

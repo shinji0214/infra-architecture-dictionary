@@ -115,6 +115,7 @@ products:
   agones: { name: Agones, provider: oss, components: [game-server-hosting] }
   activerecord: { name: Active Record, provider: oss, components: [orm] }
   argo-cd: { name: Argo CD, provider: oss, components: [ci-cd] }
+  apache-airflow: { name: Apache Airflow, provider: oss, components: [workflow, data-pipeline] }
   apache-cassandra: { name: Apache Cassandra, provider: oss, components: [wide-column-db] }
   apache-http-server: { name: Apache HTTP Server, provider: oss, components: [app-server] }
   apache-kafka: { name: Apache Kafka, provider: oss, components: [event-streaming] }
@@ -126,6 +127,7 @@ products:
   calico: { name: Calico, provider: oss, components: [container-network] }
   celery: { name: Celery, provider: oss, components: [message-queue] }
   chef: { name: Chef, provider: oss, components: [config-management] }
+  clickhouse: { name: ClickHouse, provider: oss, components: [data-warehouse] }
   cluster-autoscaler: { name: Cluster Autoscaler, provider: oss, components: [autoscaling] }
   consul: { name: Consul, provider: oss, components: [coordination] }
   coturn: { name: coturn(STUN/TURN), provider: oss, components: [relay-server] }
@@ -165,6 +167,7 @@ products:
   mariadb: { name: MariaDB, provider: oss, components: [relational-db] }
   membase: { name: Membase, provider: oss, components: [key-value-store] }
   memcached: { name: Memcached, provider: oss, components: [cache] }
+  minio: { name: MinIO, provider: oss, components: [object-storage] }
   mongodb: { name: MongoDB, provider: oss, components: [document-db] }
   munin: { name: Munin, provider: oss, components: [monitoring] }
   mysql: { name: MySQL, provider: oss, components: [relational-db] }
@@ -211,6 +214,7 @@ products:
   adjust: { name: Adjust, provider: vendor, components: [analytics-bi] }
   aspnet: { name: ASP.NET MVC / .NET, provider: vendor, components: [web-framework] }
   cisco-network: { name: Cisco のネットワーク機器, provider: vendor, components: [network-hardware] }
+  clickhouse-cloud: { name: ClickHouse Cloud, provider: vendor, components: [data-warehouse] }
   cloudflare: { name: Cloudflare, provider: vendor, components: [cdn, security-edge] }
   circleci: { name: CircleCI, provider: vendor, components: [ci-cd] }
   cloudsmith: { name: Cloudsmith, provider: vendor, components: [artifact-repository] }
