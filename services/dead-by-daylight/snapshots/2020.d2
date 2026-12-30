@@ -1,0 +1,23 @@
+# dead-by-daylight 2020 の構成図(サイト表示用)。中身は同じフォルダの 2020.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  gl: "Amazon GameLift\n専用サーバー 各プラットフォームの中立な中継\nFleetIQ" {class: svc-changed; icon: ../../../site/diagram/icons/aws/gamelift.svg; width: 220}
+  ddb: "Amazon DynamoDB\nプレイヤーのデータ" {class: svc-changed; icon: ../../../site/diagram/icons/aws/dynamodb.svg; width: 129}
+  s3: "Amazon S3\nプレイヤーのデータ" {class: svc-changed; icon: ../../../site/diagram/icons/aws/s3.svg; width: 129}
+  lambda: "AWS Lambda\n友達の検索" {class: svc-changed; icon: ../../../site/diagram/icons/aws/lambda.svg; width: 82}
+  sqs: "Amazon SQS\n自前の検索の土台" {class: svc-changed; icon: ../../../site/diagram/icons/aws/sqs.svg; width: 116}
+  ses: "Amazon SES\nログインのとき" {class: changed}
+}
+player: "プレイヤー\nPC・コンソール・Stadia" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 159}
+
+player -> aws.gl: "ゲームの通信 (つなぎ方は記事に記載なし)" {class: unknown-edge}
+player -> aws.ddb: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+aws.ddb -> aws.lambda: "DynamoDB Streams" {class: flow}
+aws.lambda -> aws.sqs: "(組み合わせ方は記事に記載なし)" {class: unknown-edge}
+aws.ddb -> aws.s3: "(使い分けは記事に記載なし)" {class: unknown-edge}

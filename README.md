@@ -63,7 +63,7 @@
 | [NPLN(任天堂)](services/nintendo-npln/service.yaml) | ゲーム基盤(任天堂 Switch) | 2021 | Google Cloud |
 | [Pokémon GO](services/pokemon-go/service.yaml) | ゲーム(スマホ・Niantic) | 2016 / 2021 | Google Cloud |
 | [PlayStation Network](services/playstation-network/service.yaml) | ゲーム基盤(PlayStation) | 2021 | AWS |
-| [Fortnite](services/fortnite/service.yaml) | ゲーム(Epic Games) | 2018, 2025 | AWS |
+| [Fortnite](services/fortnite/service.yaml) | ゲーム(Epic Games) | 2018 / 2025 | AWS |
 | [Roblox](services/roblox/service.yaml) | ゲーム(Roblox) | 2023 | 自社DC |
 | [League of Legends](services/league-of-legends/service.yaml) | ゲーム(Riot Games) | 2016 | 自社DC+AWS |
 | [New World](services/new-world/service.yaml) | ゲーム(Amazon Games) | 2021 | AWS |
@@ -91,7 +91,7 @@
 | [ChatGPT](services/chatgpt/service.yaml) | 生成AI(OpenAI) | 2026 | Azure |
 | [GitHub Copilot](services/github-copilot/service.yaml) | 生成AI(GitHub) | 2025 | 不明 |
 | [Character.AI](services/character-ai/service.yaml) | 生成AI(Character.AI) | 2024 | Google Cloud |
-| [Dead by Daylight](services/dead-by-daylight/service.yaml) | ゲーム(Behaviour Interactive) | 2016 / 2019 | 不明 → AWS |
+| [Dead by Daylight](services/dead-by-daylight/service.yaml) | ゲーム(Behaviour Interactive) | 2016 / 2019 / 2020 | 不明 → AWS |
 | [Microsoft Flight Simulator](services/microsoft-flight-simulator/service.yaml) | ゲーム(Asobo Studio / Xbox Game Studios) | 2020 | Azure |
 | [Forza Horizon 5](services/forza-horizon-5/service.yaml) | ゲーム(Playground Games / Xbox Game Studios) | 2021 | Azure |
 | [Guild Wars 2](services/guild-wars-2/service.yaml) | ゲーム(ArenaNet) | 2017 / 2020 | 自社DC + AWS → AWS |
@@ -112,6 +112,6 @@
 | [IDOLY PRIDE](services/idoly-pride/service.yaml) | ゲーム(QualiArts) | 2022 | Google Cloud |
 | [Dawn of Titans](services/dawn-of-titans/service.yaml) | ゲーム(NaturalMotion) | 2021 | AWS |
 | [EA app のパッチ配信](services/ea-app-patching/service.yaml) | ゲーム基盤(Electronic Arts) | 2024 | AWS |
-| [LoL Esports の放送用統計](services/lol-esports-stats/service.yaml) | eスポーツ(Riot Games) | 2023, 2024 | AWS |
+| [LoL Esports の放送用統計](services/lol-esports-stats/service.yaml) | eスポーツ(Riot Games) | 2023 / 2024 | AWS |
 | [Marauders](services/marauders/service.yaml) | ゲーム(Small Impact Games) | 2022 | AWS |
 | [Amazon Game Studios の共通認証](services/amazon-games-auth/service.yaml) | ゲーム基盤(Amazon Game Studios) | 2025 | AWS |
