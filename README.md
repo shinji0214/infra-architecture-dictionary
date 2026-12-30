@@ -120,3 +120,4 @@
 | [Azur Games のゲーム分析基盤](services/azur-games-analytics/service.yaml) | ゲーム(Azur Games) | 2023 / 2024 | 自社DC → AWS |
 | [CrazyGames](services/crazygames/service.yaml) | ゲーム基盤(CrazyGames) | 2024 | AWS |
 | [Dream11](services/dream11/service.yaml) | ゲーム(Dream11) | 2023 | AWS |
+| [Gearbox の開発環境(Perforce)](services/gearbox-perforce/service.yaml) | ゲーム開発(Gearbox Entertainment) | 2020 | AWS |

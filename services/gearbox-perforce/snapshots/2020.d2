@@ -1,0 +1,26 @@
+# gearbox-perforce 2020 の構成図(サイト表示用)。中身は同じフォルダの 2020.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  edge: "Perforce の Edge サーバー\nEC2" {class: svc; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 182}
+  main: "Perforce の本体\nソース管理 EC2・EBS" {class: svc; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 139}
+  standby: "クラウドのスタンバイ\nフェイルオーバー用" {class: node}
+  efs: "Amazon EFS\nファイルのデータの共有と保存" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 194}
+  ds: "AWS DataSync" {class: node}
+  s3: "Amazon S3\nバックアップ" {class: svc; icon: ../../../site/diagram/icons/aws/s3.svg; width: 90}
+}
+dev: "開発者\nリモート" {class: node}
+build: "ビルドの作業" {class: node}
+
+dev -> aws.edge: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+build -> aws.edge: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+aws.edge -> aws.main: "(記事に記載なし)" {class: unknown-edge}
+aws.main -> aws.standby: "(記事に記載なし)" {class: unknown-edge}
+aws.main -> aws.efs: "(使い方は記事に記載なし)" {class: unknown-edge}
+aws.ds -> aws.efs: "バックアップを使えるストレージへ (移す先は記事に記載なし)" {class: unknown-edge}
+aws.s3 -> aws.ds: "(記事に記載なし)" {class: unknown-edge}

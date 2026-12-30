@@ -1,0 +1,12 @@
+id: gearbox-perforce
+name: Gearbox の開発環境(Perforce)
+category: game
+genres: [game]
+summary: >
+  Borderlands シリーズの Gearbox Entertainment が、テキサス州フリスコの本社のデータセンターにあった Perforce(ソースコードとゲームのデータの管理)を、
+  2020年に AWS へ移し、リモートの開発者とビルドが使えるようにした例。ゲームの構成ではなく、ゲーム開発の基盤。
+timeline:
+  - year: 2020
+    month: 9
+    event: 4月中旬に試し始め、9月に AWS で本番。Edge サーバー、クラウドのスタンバイ、本体の順に移した
+    snapshot: "2020"
