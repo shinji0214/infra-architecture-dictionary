@@ -30,7 +30,7 @@
 | [常時接続のリアルタイム配信型](#realtime-push) | クライアントと WebSocket などでつなぎっぱなしにし、サーバーから変化をすぐに送る。 | 10 |
 | [状態をメモリに持つサービス型](#stateful-service) | ドキュメントやチャンネルなどの単位を特定のサーバー(プロセス・アクター)に専属させ、状態をメモリに持って処理する。 | 4 |
 | [メタデータとファイル本体の分離型](#metadata-blob-split) | ファイルの中身はオブジェクトストレージなどに、名前・場所などのメタデータはDBに分けて持つ。 | 4 |
-| [入口のゲートウェイ・振り分け層型](#gateway-layer) | クライアントと後段のサービスの間に層を置き、認証・レート制限・振り分けをまとめて行う。 | 7 |
+| [入口のゲートウェイ・振り分け層型](#gateway-layer) | クライアントと後段のサービスの間に層を置き、認証・レート制限・振り分けをまとめて行う。 | 8 |
 
 <a id="dedicated-game-server"></a>
 ## 専用ゲームサーバー型(`dedicated-game-server`)
@@ -517,6 +517,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 
 **収録済みの例**:
 
+- [Amazon Game Studios の共通認証(Federated Token Service) 2025](../services/amazon-games-auth/snapshots/2025.md): CloudFront・WAF の入口から EC2 の FTS へ、プラットフォームのトークンを共通の JWT に替える
 - [Apex Legends 2025](../services/apex-legends/snapshots/2025.md): ゲームサーバーを Amazon GameLift Servers へ
 - [Forza Horizon 5 2021](../services/forza-horizon-5/snapshots/2021.md): 17のマイクロサービスを Windows コンテナにして AKS へ
 - [GitHub Copilot 2025](../services/github-copilot/snapshots/2025.md): Copilot Chat のプロンプトの流れ(拡張 → プロキシ → LLM)

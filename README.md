@@ -114,3 +114,4 @@
 | [EA app のパッチ配信](services/ea-app-patching/service.yaml) | ゲーム基盤(Electronic Arts) | 2024 | AWS |
 | [LoL Esports の放送用統計](services/lol-esports-stats/service.yaml) | eスポーツ(Riot Games) | 2023, 2024 | AWS |
 | [Marauders](services/marauders/service.yaml) | ゲーム(Small Impact Games) | 2022 | AWS |
+| [Amazon Game Studios の共通認証](services/amazon-games-auth/service.yaml) | ゲーム基盤(Amazon Game Studios) | 2025 | AWS |

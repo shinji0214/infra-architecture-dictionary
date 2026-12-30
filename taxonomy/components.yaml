@@ -64,6 +64,7 @@ components:
   orm: { name: ORM, group: data }
   # --- キュー・ストリーム
   message-queue: { name: メッセージキュー・Pub/Sub, group: messaging }
+  notification: { name: 通知(メール・プッシュ), group: messaging }
   event-streaming: { name: イベントストリーミング, group: messaging }
   data-pipeline: { name: データパイプライン, group: messaging }
   workflow: { name: ワークフロー, group: messaging }

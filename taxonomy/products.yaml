@@ -39,6 +39,7 @@ products:
   amazon-route53: { name: Amazon Route 53, provider: aws, components: [dns] }
   amazon-s3: { name: Amazon S3, provider: aws, components: [object-storage] }
   amazon-sagemaker: { name: Amazon SageMaker, provider: aws, components: [ml-platform] }
+  amazon-ses: { name: Amazon SES, provider: aws, components: [notification] }
   amazon-sns: { name: Amazon SNS, provider: aws, components: [message-queue] }
   amazon-sqs: { name: Amazon SQS, provider: aws, components: [message-queue] }
   amazon-vpc: { name: Amazon VPC, provider: aws, components: [virtual-network] }
@@ -57,6 +58,7 @@ products:
   aws-shield: { name: AWS Shield Advanced, provider: aws, components: [security-edge] }
   aws-step-functions: { name: AWS Step Functions, provider: aws, components: [workflow] }
   elastic-load-balancing: { name: Elastic Load Balancing(ELB/ALB), provider: aws, components: [load-balancer] }
+  aws-waf: { name: AWS WAF, provider: aws, components: [security-edge] }
   aws-game-server-wrapper: { name: Game Server Wrapper(GameLift), provider: aws, components: [game-server-hosting] }
   # --- Google Cloud
   alloydb: { name: AlloyDB for PostgreSQL, provider: gcp, components: [relational-db] }
