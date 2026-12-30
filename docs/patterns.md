@@ -20,7 +20,7 @@
 | [DB の自動フェイルオーバー型](#db-failover) | DB の障害を検知して、待機系に自動で切り替える。 | 3 |
 | [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 9 |
 | [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 17 |
-| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 27 |
+| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 28 |
 | [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 11 |
 | [モノリス型](#monolith) | 1つの大きなアプリケーションが、ほぼすべての機能を受け持つ。 | 7 |
 | [セル(Pod)分割型](#cell-architecture) | サーバー群を独立した小さな単位(セル・Pod)に分け、障害の影響をその単位に閉じ込める。 | 3 |
@@ -30,7 +30,7 @@
 | [常時接続のリアルタイム配信型](#realtime-push) | クライアントと WebSocket などでつなぎっぱなしにし、サーバーから変化をすぐに送る。 | 11 |
 | [状態をメモリに持つサービス型](#stateful-service) | ドキュメントやチャンネルなどの単位を特定のサーバー(プロセス・アクター)に専属させ、状態をメモリに持って処理する。 | 4 |
 | [メタデータとファイル本体の分離型](#metadata-blob-split) | ファイルの中身はオブジェクトストレージなどに、名前・場所などのメタデータはDBに分けて持つ。 | 4 |
-| [入口のゲートウェイ・振り分け層型](#gateway-layer) | クライアントと後段のサービスの間に層を置き、認証・レート制限・振り分けをまとめて行う。 | 8 |
+| [入口のゲートウェイ・振り分け層型](#gateway-layer) | クライアントと後段のサービスの間に層を置き、認証・レート制限・振り分けをまとめて行う。 | 9 |
 
 <a id="dedicated-game-server"></a>
 ## 専用ゲームサーバー型(`dedicated-game-server`)
@@ -321,6 +321,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [Airbnb 2022](../services/airbnb/snapshots/2022.md): ほぼすべてのオンラインサービスを Kubernetes へ
 - [Dawn of Titans 2021](../services/dawn-of-titans/snapshots/2021.md): EC2 のコンテナから Amazon EKS へ、本番の通信を8週間で移す
 - [ドラゴンクエストタクト 2021](../services/dragon-quest-tact/snapshots/2021.md): リクエストは GKE、MySQL と Redis は Compute Engine
+- [Dream11 2023](../services/dream11/snapshots/2023.md): Kong から EKS の認証サービスへ。テナントの設定は Aurora、トークンは RDS と ElastiCache
 - [EA app のパッチ配信(Known Version Patching) 2024](../services/ea-app-patching/snapshots/2024.md): MSK の通知で EKS のジョブを並列に動かし、EFS にビルドを置いて差分パッチを作る
 - [Fall Guys 2020](../services/fall-guys/snapshots/2020.md): AKS と Cosmos DB で急成長を受け止める
 - [Forza Horizon 5 2021](../services/forza-horizon-5/snapshots/2021.md): 17のマイクロサービスを Windows コンテナにして AKS へ
@@ -528,6 +529,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 
 - [Amazon Game Studios の共通認証(Federated Token Service) 2025](../services/amazon-games-auth/snapshots/2025.md): CloudFront・WAF の入口から EC2 の FTS へ、プラットフォームのトークンを共通の JWT に替える
 - [Apex Legends 2025](../services/apex-legends/snapshots/2025.md): ゲームサーバーを Amazon GameLift Servers へ
+- [Dream11 2023](../services/dream11/snapshots/2023.md): Kong から EKS の認証サービスへ。テナントの設定は Aurora、トークンは RDS と ElastiCache
 - [Forza Horizon 5 2021](../services/forza-horizon-5/snapshots/2021.md): 17のマイクロサービスを Windows コンテナにして AKS へ
 - [GitHub Copilot 2025](../services/github-copilot/snapshots/2025.md): Copilot Chat のプロンプトの流れ(拡張 → プロキシ → LLM)
 - [グランブルーファンタジー 2017](../services/granblue-fantasy/snapshots/2017.md): オンプレミスのゲーム本体と、S3 に集めるログ基盤
