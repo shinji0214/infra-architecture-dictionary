@@ -7,8 +7,8 @@
 
 | パターン | 概要 | 例の数 |
 |---|---|---|
-| [専用ゲームサーバー型](#dedicated-game-server) | 試合や部屋ごとにサーバー側でゲームを動かし、プレイヤーはそこにつなぐ。 | 21 |
-| [マッチメイキング+セッション割り当て型](#matchmaking-session) | マッチメイカーがプレイヤーを組み合わせ、空いているゲームサーバー(またはP2Pの部屋)へ振り分ける。 | 9 |
+| [専用ゲームサーバー型](#dedicated-game-server) | 試合や部屋ごとにサーバー側でゲームを動かし、プレイヤーはそこにつなぐ。 | 22 |
+| [マッチメイキング+セッション割り当て型](#matchmaking-session) | マッチメイカーがプレイヤーを組み合わせ、空いているゲームサーバー(またはP2Pの部屋)へ振り分ける。 | 10 |
 | [P2P+中継サーバー型](#p2p-relay) | プレイヤー同士を直接(P2P)つなぎ、つながらないときだけ中継サーバーを通す。 | 2 |
 | [サーバーレス・PaaS の API 型](#managed-api-backend) | 常駐サーバーを自分で管理せず、API Gateway+Lambda や App Engine などのマネージドサービスで API を作る。 | 9 |
 | [CDN+静的配信型](#cdn-static-delivery) | 画像・動画・ゲームのアセットなどの静的ファイルをストレージに置き、CDN でユーザーの近くから配る。 | 7 |
@@ -19,7 +19,7 @@
 | [書き込み1台+読み取りレプリカ型](#primary-read-replicas) | 書き込みはプライマリ1台に集め、読み取りは複製(リードレプリカ)に分散する。 | 8 |
 | [DB の自動フェイルオーバー型](#db-failover) | DB の障害を検知して、待機系に自動で切り替える。 | 3 |
 | [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 9 |
-| [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 13 |
+| [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 14 |
 | [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 27 |
 | [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 11 |
 | [モノリス型](#monolith) | 1つの大きなアプリケーションが、ほぼすべての機能を受け持つ。 | 7 |
@@ -62,6 +62,7 @@
 - [Predecessor 2024](../services/predecessor/snapshots/2024.md): Pragma のバックエンドと Amazon GameLift の4リージョン
 - [Shadowverse: Worlds Beyond 2025](../services/shadowverse-worlds-beyond/snapshots/2025.md): パークとバトルを MagicOnion のリアルタイムサーバーで、永続データは TiDB Cloud に
 - [Sky: Children of the Light 2023](../services/sky-children-of-the-light/snapshots/2023.md): 8人ずつの部屋を共有させて、1台のサーバーに1万人のコンサート
+- [Super Mega Baseball 3 2020](../services/super-mega-baseball-3/snapshots/2020.md): GameLift の専用サーバーとマッチング、DynamoDB のランキング、Kinesis からの分析
 - [Tribes of Midgard 2023](../services/tribes-of-midgard/snapshots/2023.md): API Gateway・Lambda と GameLift の専用サーバー(オンデマンドとスポット)
 - [VALORANT 2020](../services/valorant/snapshots/2020.md): 1台のホストに108試合を目標に128ティックの試合を詰め込む
 
@@ -84,6 +85,7 @@
 - [NPLN(任天堂 Nintendo Switch 向け汎用ゲームサーバー) 2021](../services/nintendo-npln/snapshots/2021.md): マイクロサービスとマルチテナントの汎用ゲームサーバー
 - [Predecessor 2024](../services/predecessor/snapshots/2024.md): Pragma のバックエンドと Amazon GameLift の4リージョン
 - [Sky: Children of the Light 2023](../services/sky-children-of-the-light/snapshots/2023.md): 8人ずつの部屋を共有させて、1台のサーバーに1万人のコンサート
+- [Super Mega Baseball 3 2020](../services/super-mega-baseball-3/snapshots/2020.md): GameLift の専用サーバーとマッチング、DynamoDB のランキング、Kinesis からの分析
 - [鉄拳8 2024](../services/tekken-8/snapshots/2024.md): GKE と Spanner を自動でスケールさせ、マッチングは Diarkis
 
 <a id="p2p-relay"></a>
@@ -299,6 +301,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [Pokémon GO 2021](../services/pokemon-go/snapshots/2021.md): DB を Spanner に、ログと分析のパイプライン
 - [Shadowverse 2017](../services/shadowverse/snapshots/2017.md): 対戦は Nginx と Lua でルームごとに振り分け、ログは自作エージェントで S3 へ
 - [スーパーマリオ ラン 2016](../services/super-mario-run/snapshots/2016.md): Google App Engine で一から作り直したバックエンド
+- [Super Mega Baseball 3 2020](../services/super-mega-baseball-3/snapshots/2020.md): GameLift の専用サーバーとマッチング、DynamoDB のランキング、Kinesis からの分析
 
 <a id="container-platform"></a>
 ## コンテナ基盤集約型(`container-platform`)

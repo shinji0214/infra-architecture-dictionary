@@ -1,0 +1,13 @@
+id: super-mega-baseball-3
+name: Super Mega Baseball 3
+category: game
+genres: [game, sports]
+platforms: [pc, console]
+summary: >
+  Metalhead Software(20人未満)の野球ゲーム(2020年5月13日発売、Steam・PS4・Xbox One・Nintendo Switch)。GameLift の専用サーバーとマッチング、
+  DynamoDB のランキング、Game Analytics Pipeline を改造した Kinesis・Elastic Beanstalk から S3・Redshift への分析を AWS で組んだ。
+timeline:
+  - year: 2020
+    month: 5
+    event: 発売。GameLift の専用サーバーとマッチング、DynamoDB、分析パイプライン
+    snapshot: "2020"

@@ -115,3 +115,4 @@
 | [LoL Esports の放送用統計](services/lol-esports-stats/service.yaml) | eスポーツ(Riot Games) | 2023 / 2024 | AWS |
 | [Marauders](services/marauders/service.yaml) | ゲーム(Small Impact Games) | 2022 | AWS |
 | [Amazon Game Studios の共通認証](services/amazon-games-auth/service.yaml) | ゲーム基盤(Amazon Game Studios) | 2025 | AWS |
+| [Super Mega Baseball 3](services/super-mega-baseball-3/service.yaml) | ゲーム(Metalhead Software) | 2020 | AWS |

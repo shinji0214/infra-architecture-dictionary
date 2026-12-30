@@ -1,0 +1,22 @@
+# super-mega-baseball-3 2020 の構成図(サイト表示用)。中身は同じフォルダの 2020.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  gl: "Amazon GameLift\n専用サーバーとマッチング\nいちばん近いデータセンター" {class: svc; icon: ../../../site/diagram/icons/aws/gamelift.svg; width: 181}
+  ddb: "Amazon DynamoDB\nランキング・試合の結果" {class: svc; icon: ../../../site/diagram/icons/aws/dynamodb.svg; width: 155}
+  ing: "Amazon Kinesis・AWS Elastic Beanstalk\n分析データの取り込み\nGame Analytics Pipeline を改造" {class: node}
+  s3: "Amazon S3" {class: svc; icon: ../../../site/diagram/icons/aws/s3.svg; width: 75}
+  rs: "Amazon Redshift" {class: svc; icon: ../../../site/diagram/icons/aws/redshift.svg; width: 117}
+}
+player: "プレイヤー\nSteam・PS4・Xbox One・Switch" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 205}
+
+player -> aws.gl: "マッチング・対戦" {class: flow}
+player -> aws.ddb: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+player -> aws.ing: "分析のイベント (送る側は記事に記載なし)" {class: unknown-edge}
+aws.ing -> aws.s3: "保存" {class: flow}
+aws.ing -> aws.rs: "保存" {class: flow}
