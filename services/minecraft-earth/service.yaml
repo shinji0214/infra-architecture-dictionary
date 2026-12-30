@@ -1,0 +1,15 @@
+id: minecraft-earth
+name: Minecraft Earth
+category: game
+genres: [game, location-based]
+summary: >
+  Minecraft を現実の場所に重ねるゲーム(2019年10月に1つの地域で始まり、続く数週間でほかの地域へ広げた)。プレイヤーの行動をイベントとして
+  Azure Cosmos DB に追記するイベントソーシングで作り、地域ごとに2つ以上のサービスのインスタンスを置いた。
+timeline:
+  - year: 2019
+    month: 10
+    event: 1つの地域で配信開始。Cosmos DB のイベントソーシングと、地域ごとに2つ以上のインスタンス
+    snapshot: "2019"
+  - year: 2019
+    month: 12
+    event: 世界での展開を始める(part 1 の記述)

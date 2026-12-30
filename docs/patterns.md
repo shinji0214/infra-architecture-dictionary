@@ -24,7 +24,7 @@
 | [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 11 |
 | [モノリス型](#monolith) | 1つの大きなアプリケーションが、ほぼすべての機能を受け持つ。 | 7 |
 | [セル(Pod)分割型](#cell-architecture) | サーバー群を独立した小さな単位(セル・Pod)に分け、障害の影響をその単位に閉じ込める。 | 3 |
-| [複数リージョン(複数拠点)で提供する型](#multi-region) | 同じ構成を複数のリージョンやデータセンターに置き、ユーザーの近くから提供したり負荷を分けたりする。 | 11 |
+| [複数リージョン(複数拠点)で提供する型](#multi-region) | 同じ構成を複数のリージョンやデータセンターに置き、ユーザーの近くから提供したり負荷を分けたりする。 | 12 |
 | [待機系データセンター(DR)型](#active-standby-dr) | 本番とは別の拠点に待機系を置き、災害や大障害のときに切り替える。 | 3 |
 | [少数の高性能サーバー(スケールアップ)型](#scale-up) | 台数を増やすより、1台のサーバーを大きく速くして処理を受け止める。 | 7 |
 | [常時接続のリアルタイム配信型](#realtime-push) | クライアントと WebSocket などでつなぎっぱなしにし、サーバーから変化をすぐに送る。 | 11 |
@@ -419,6 +419,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [原神 2020](../services/genshin-impact/snapshots/2020.md): 5つのサービス地域に同じ構成、地域ごとに1つのサーバー群
 - [Instagram 2015](../services/instagram/snapshots/2015.md): 1か所から3か所のデータセンターへ
 - [Instagram 2016](../services/instagram/snapshots/2016.md): Django+PostgreSQL / Cassandra のマルチリージョン構成
+- [Minecraft Earth 2019](../services/minecraft-earth/snapshots/2019.md): Cosmos DB に行動を追記するイベントソーシングと、地域ごとの複数リージョンの書き込み
 - [Minecraft Realms 2014](../services/minecraft-realms/snapshots/2014.md): AWS 上のフロントエンド・マネージャー・コントローラー
 - [モンスターハンターワイルズ 2025-07](../services/monster-hunter-wilds/snapshots/2025-07.md): AWS のバックエンド(EKS・Fargate・DynamoDB・TiDB、4地域のロビー)
 - [Netflix 2016](../services/netflix/snapshots/2016.md): AWS 複数リージョン上のマイクロサービスと Open Connect CDN

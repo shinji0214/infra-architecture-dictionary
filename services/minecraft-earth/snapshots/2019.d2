@@ -1,0 +1,23 @@
+# minecraft-earth 2019 の構成図(サイト表示用)。中身は同じフォルダの 2019.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+azure: "Azure 地域ごとに2つ以上のインスタンス 北米は West US と East US" {
+  class: cloud
+  label.near: top-center
+  api: "ゲームのサービス\n.NET 計算のサービスは記事に記載なし" {class: unknown}
+  cosmos: "Azure Cosmos DB\n追記だけのイベントストア\nマルチリージョンの書き込み" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 181}
+  sb: "Azure Service Bus\n後ろの処理" {class: node}
+  blob: "Azure Blob Storage\n読み取り用の状態" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 138}
+}
+player: "プレイヤー\nスマートフォン" {class: svc; icon: ../../../site/diagram/icons/generic/mobile-client.svg; width: 103}
+route: "近いリージョンへの振り分け\n部品の名前は記事に記載なし" {class: unknown}
+cold: "コールドストレージ\n製品名は記事に記載なし" {class: unknown}
+
+player -> route: "REST の POST" {class: flow}
+route -> azure.api: {class: flow}
+azure.api -> azure.cosmos: "イベントを追記" {class: flow}
+azure.sb -> azure.cosmos: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+azure.sb -> azure.blob: "状態に反映 (つなぎ方は記事に記載なし)" {class: unknown-edge}
+azure.cosmos -> cold: "処理したイベント (移し方は記事に記載なし)" {class: unknown-edge}
