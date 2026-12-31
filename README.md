@@ -131,3 +131,4 @@
 | [GREE の共通基盤 GameLib](services/gree-gamelib/service.yaml) | ゲーム基盤(グリー) | 2016 / 2020 | AWS |
 | [24/7 Games](services/247-games/service.yaml) | ゲーム(24/7 Games) | 2025 | AWS |
 | [Jackbox Games](services/jackbox-games/service.yaml) | ゲーム(Jackbox Games) | 2025 | AWS |
+| [Crossfar](services/crossfar/service.yaml) | ゲーム(個人開発) | 2023 | AWS |

@@ -7,10 +7,10 @@
 
 | パターン | 概要 | 例の数 |
 |---|---|---|
-| [専用ゲームサーバー型](#dedicated-game-server) | 試合や部屋ごとにサーバー側でゲームを動かし、プレイヤーはそこにつなぐ。 | 23 |
+| [専用ゲームサーバー型](#dedicated-game-server) | 試合や部屋ごとにサーバー側でゲームを動かし、プレイヤーはそこにつなぐ。 | 24 |
 | [マッチメイキング+セッション割り当て型](#matchmaking-session) | マッチメイカーがプレイヤーを組み合わせ、空いているゲームサーバー(またはP2Pの部屋)へ振り分ける。 | 11 |
 | [P2P+中継サーバー型](#p2p-relay) | プレイヤー同士を直接(P2P)つなぎ、つながらないときだけ中継サーバーを通す。 | 2 |
-| [サーバーレス・PaaS の API 型](#managed-api-backend) | 常駐サーバーを自分で管理せず、API Gateway+Lambda や App Engine などのマネージドサービスで API を作る。 | 10 |
+| [サーバーレス・PaaS の API 型](#managed-api-backend) | 常駐サーバーを自分で管理せず、API Gateway+Lambda や App Engine などのマネージドサービスで API を作る。 | 11 |
 | [CDN+静的配信型](#cdn-static-delivery) | 画像・動画・ゲームのアセットなどの静的ファイルをストレージに置き、CDN でユーザーの近くから配る。 | 9 |
 | [DB の水平シャーディング型](#db-horizontal-sharding) | ユーザーやチームなどの ID で行を分け、同じ形のテーブルを持つ複数のDBに振り分ける。 | 13 |
 | [DB の機能別分割(垂直分割)型](#db-vertical-partitioning) | 関係の強いテーブル群ごとに別のDB(クラスタ)へ移し、1台への集中を減らす。 | 4 |
@@ -45,6 +45,7 @@
 
 - [Apex Legends 2025](../services/apex-legends/snapshots/2025.md): ゲームサーバーを Amazon GameLift Servers へ
 - [Chaos Agents 2025](../services/chaos-agents/snapshots/2025.md): ゲームの計算をすべてサーバーで行い、Azure へ移行
+- [Crossfar 2023](../services/crossfar/snapshots/2023.md): EC2 から GameLift のゲームサーバーと Lambda の API へ
 - [Crucible 2020](../services/crucible/snapshots/2020.md): サーバーレスのバックエンドと GameLift のゲームサーバー
 - [Dead by Daylight 2019](../services/dead-by-daylight/snapshots/2019.md): Amazon GameLift の専用サーバーと、自前のバックエンド・データ基盤へ
 - [Dead by Daylight 2020](../services/dead-by-daylight/snapshots/2020.md): クロスプレイ。GameLift を中立の中継にし、DynamoDB で友達と進み具合をまとめる
@@ -116,6 +117,7 @@
 **収録済みの例**:
 
 - [CrazyGames 2024](../services/crazygames/snapshots/2024.md): AppSync でフレンドの状態をほぼリアルタイムに、長く残すデータは Aurora、すぐ変わるデータは Redis
+- [Crossfar 2023](../services/crossfar/snapshots/2023.md): EC2 から GameLift のゲームサーバーと Lambda の API へ
 - [Crucible 2020](../services/crucible/snapshots/2020.md): サーバーレスのバックエンドと GameLift のゲームサーバー
 - [Domino Adventures 2024](../services/domino-adventures/snapshots/2024.md): Game Backend Framework を CDK でデプロイしたサーバーレスのバックエンド
 - [Ghostbusters: Rise of the Ghost Lord 2024](../services/ghostbusters-rise-of-the-ghost-lord/snapshots/2024.md): GameLift と Lambda のバックエンドを Fargate のヘッドレスクライアントで負荷試験

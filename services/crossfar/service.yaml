@@ -1,0 +1,15 @@
+id: crossfar
+name: Crossfar
+category: game
+genres: [game, esports]
+platforms: [pc]
+summary: >
+  1人の開発者 Kavosh Omidi 氏が2年で作った、無重力の球体のアリーナでドローンを操って戦う SF の対戦ゲーム(2022年7月 Steam)。
+  EC2 で API とゲームサーバーを動かしていたのを、ゲームサーバーは Amazon GameLift、API は AWS Lambda に移した例。
+timeline:
+  - year: 2022
+    month: 7
+    event: Steam で配信
+  - year: 2023
+    event: AWS の記事(2023年6月)の時点。GameLift のゲームサーバーと Lambda の API
+    snapshot: "2023"
