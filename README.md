@@ -127,3 +127,4 @@
 | [うたわれるもの ロストフラグ](services/utawarerumono-lost-flag/service.yaml) | ゲーム(アクアプラス / トーセ) | 2020 | Google Cloud |
 | [AFTERLOST - 消滅都市](services/afterlost/service.yaml) | ゲーム(グリー) | 2019 | Google Cloud |
 | [Rival Peak](services/rival-peak/service.yaml) | ゲーム(Genvid) | 2022 | AWS |
+| [DeNA のゲームサーバー基盤(Takasho)](services/dena-takasho/service.yaml) | ゲーム基盤(DeNA) | 2022 | Google Cloud |

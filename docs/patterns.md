@@ -14,13 +14,13 @@
 | [CDN+静的配信型](#cdn-static-delivery) | 画像・動画・ゲームのアセットなどの静的ファイルをストレージに置き、CDN でユーザーの近くから配る。 | 8 |
 | [DB の水平シャーディング型](#db-horizontal-sharding) | ユーザーやチームなどの ID で行を分け、同じ形のテーブルを持つ複数のDBに振り分ける。 | 13 |
 | [DB の機能別分割(垂直分割)型](#db-vertical-partitioning) | 関係の強いテーブル群ごとに別のDB(クラスタ)へ移し、1台への集中を減らす。 | 4 |
-| [分散SQL(NewSQL)一本化型](#distributed-sql) | Spanner などの分散SQL DB を使い、アプリ側でシャーディングせずに書き込みを伸ばす。 | 7 |
+| [分散SQL(NewSQL)一本化型](#distributed-sql) | Spanner などの分散SQL DB を使い、アプリ側でシャーディングせずに書き込みを伸ばす。 | 8 |
 | [NoSQL で水平に伸ばす型](#nosql-scale-out) | Cassandra や ScyllaDB などの NoSQL にデータを分散させ、ノードを足して容量を増やす。 | 7 |
 | [書き込み1台+読み取りレプリカ型](#primary-read-replicas) | 書き込みはプライマリ1台に集め、読み取りは複製(リードレプリカ)に分散する。 | 8 |
 | [DB の自動フェイルオーバー型](#db-failover) | DB の障害を検知して、待機系に自動で切り替える。 | 3 |
 | [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 9 |
 | [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 17 |
-| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 30 |
+| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 31 |
 | [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 11 |
 | [モノリス型](#monolith) | 1つの大きなアプリケーションが、ほぼすべての機能を受け持つ。 | 7 |
 | [セル(Pod)分割型](#cell-architecture) | サーバー群を独立した小さな単位(セル・Pod)に分け、障害の影響をその単位に閉じ込める。 | 3 |
@@ -199,6 +199,7 @@ SQL とトランザクションを保ったまま、ノードを足すだけで�
 **収録済みの例**:
 
 - [Character.AI 2024](../services/character-ai/snapshots/2024.md): Django の一枚岩と Go のチャット、AlloyDB・Spanner・Redis Cluster
+- [DeNA のゲームサーバー基盤(Takasho) 2022](../services/dena-takasho/snapshots/2022.md): Takasho の Go・gRPC の API を GKE で、データは Cloud Spanner
 - [ドラゴンボール レジェンズ 2018](../services/dragon-ball-legends/snapshots/2018.md): Spanner と P2P/中継の対戦、リアルタイム分析
 - [ヘブンバーンズレッド 2022](../services/heaven-burns-red/snapshots/2022.md): GKE と Cloud Spanner で無停止でスケールする、東京リージョンだけの構成
 - [初音ミク -TAP WONDER- 2020](../services/miku-tap-wonder/snapshots/2020.md): GKE のゲームサーバーと Cloud Spanner、全世界で同じビルド
@@ -324,6 +325,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [AFTERLOST - 消滅都市 2019](../services/afterlost/snapshots/2019.md): GKE と東京リージョンだけで全世界をまかなう
 - [Airbnb 2022](../services/airbnb/snapshots/2022.md): ほぼすべてのオンラインサービスを Kubernetes へ
 - [Dawn of Titans 2021](../services/dawn-of-titans/snapshots/2021.md): EC2 のコンテナから Amazon EKS へ、本番の通信を8週間で移す
+- [DeNA のゲームサーバー基盤(Takasho) 2022](../services/dena-takasho/snapshots/2022.md): Takasho の Go・gRPC の API を GKE で、データは Cloud Spanner
 - [ドラゴンクエストタクト 2021](../services/dragon-quest-tact/snapshots/2021.md): リクエストは GKE、MySQL と Redis は Compute Engine
 - [Dream11 2023](../services/dream11/snapshots/2023.md): Kong から EKS の認証サービスへ。テナントの設定は Aurora、トークンは RDS と ElastiCache
 - [EA app のパッチ配信(Known Version Patching) 2024](../services/ea-app-patching/snapshots/2024.md): MSK の通知で EKS のジョブを並列に動かし、EFS にビルドを置いて差分パッチを作る

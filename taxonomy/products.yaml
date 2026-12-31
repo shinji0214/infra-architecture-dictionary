@@ -28,6 +28,7 @@ products:
   amazon-eventbridge: { name: Amazon EventBridge, provider: aws, components: [event-streaming] }
   aws-glue: { name: AWS Glue, provider: aws, components: [data-pipeline] }
   amazon-gamelift-flexmatch: { name: Amazon GameLift FlexMatch, provider: aws, components: [matchmaking] }
+  amazon-gamelift-streams: { name: Amazon GameLift Streams, provider: aws, components: [game-server-hosting, video-streaming] }
   amazon-gamelift: { name: Amazon GameLift(Servers), provider: aws, components: [game-server-hosting] }
   amazon-kinesis-data-streams: { name: Amazon Kinesis Data Streams, provider: aws, components: [event-streaming] }
   amazon-lumberyard: { name: Amazon Lumberyard, provider: aws, components: [game-engine] }
@@ -74,6 +75,7 @@ products:
   cloud-build: { name: Cloud Build, provider: gcp, components: [ci-cd] }
   cloud-cdn: { name: Cloud CDN, provider: gcp, components: [cdn] }
   cloud-datastore: { name: Cloud Datastore(Firestore in Datastore mode), provider: gcp, components: [document-db] }
+  cloud-dns: { name: Cloud DNS, provider: gcp, components: [dns] }
   cloud-functions: { name: Cloud Functions, provider: gcp, components: [serverless-function] }
   cloud-load-balancing: { name: Cloud Load Balancing, provider: gcp, components: [load-balancer] }
   cloud-logging: { name: Cloud Logging, provider: gcp, components: [logging] }
@@ -211,6 +213,7 @@ products:
   thanos: { name: Thanos, provider: oss, components: [monitoring] }
   twemproxy: { name: twemproxy, provider: oss, components: [db-proxy] }
   unicorn: { name: Unicorn, provider: oss, components: [app-server] }
+  vuejs: { name: Vue.js, provider: oss, components: [frontend-framework] }
   vitess: { name: Vitess, provider: oss, components: [db-proxy, sharding] }
   websocket: { name: WebSocket, provider: oss, components: [realtime-protocol] }
   xmpp: { name: XMPP, provider: oss, components: [realtime-protocol] }

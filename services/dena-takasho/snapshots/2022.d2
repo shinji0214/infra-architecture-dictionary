@@ -1,0 +1,40 @@
+# dena-takasho 2022 の構成図(サイト表示用)。中身は同じフォルダの 2022.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+gcp: "Google Cloud" {
+  class: cloud
+  label.near: top-center
+  gke: "GKE Takasho Go" {
+    class: group
+    icon: ../../../site/diagram/icons/gcp/gke.svg
+    player: "Player API\ngRPC ゲームのロジック" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 151}
+    support: "Support API\nREST WebView・課金のコールバック" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 220}
+    admin: "Admin API\ngRPC マスターデータ" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 138}
+    gm: "GMTool\nVue.js" {class: node}
+    battle: "バトルサーバー\nMO サーバー 詳しくは資料の文字にない" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 220}
+  }
+  lb: "Cloud Load Balancing・Cloud DNS" {class: node}
+  spanner: "Cloud Spanner\nユーザー・マスター・翻訳・その他" {class: svc; icon: ../../../site/diagram/icons/gcp/spanner.svg; width: 220}
+  redis: "Memorystore" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 89}
+  gcs: "Cloud Storage" {class: svc; icon: ../../../site/diagram/icons/gcp/cloud-storage.svg; width: 103}
+  pubsub: "Pub/Sub\n用途は資料に記載なし" {class: node}
+  oyakata: "Oyakata\nマスターデータの管理" {class: node}
+  aladin: "Aladin\nアセットの同期" {class: node}
+}
+client: "Unity のクライアント\nProtocol Buffers・gRPC・REST" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 206}
+dev: "開発者\nJenkins・CLI" {class: node}
+lcx: "LCX\n社内の MBaaS 認証・課金・プッシュ通知" {class: node}
+cdn: "CDN\n製品名は資料の文字にない" {class: node}
+
+client -> gcp.lb: "(並び方は資料の文字からは不明)" {class: unknown-edge}
+gcp.lb -> gcp.gke.player: "(資料の文字からは不明)" {class: unknown-edge}
+client -> gcp.gke.player: "gRPC" {class: flow}
+lcx -> gcp.gke.support: "課金のコールバック REST" {class: flow}
+dev -> gcp.gke.admin: "CLI" {class: flow}
+gcp.gke.player -> gcp.spanner: "(全データは Spanner とあるが、どの API がつなぐかは資料の文字にない)" {class: unknown-edge}
+gcp.oyakata -> gcp.spanner: "マスターを同期" {class: flow}
+gcp.aladin -> cdn: "アセットを同期" {class: flow}
+client -> cdn: "アセット (つなぎ方は資料の文字からは不明)" {class: unknown-edge}
+gcp.gke.player -> gcp.redis: "(資料の文字からは不明)" {class: unknown-edge}
