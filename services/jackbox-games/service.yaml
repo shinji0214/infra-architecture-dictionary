@@ -1,0 +1,11 @@
+id: jackbox-games
+name: Jackbox Games
+category: game
+genres: [game, party]
+summary: >
+  パーティーゲームの Jackbox Games。サーバーはすべて AWS で、カタログの50本のゲームを Amazon GameLift Streams の1つの Stream Group にまとめ、
+  スマートテレビからストリーミングで遊べるようにする話(記事は先の話として書いている)。
+timeline:
+  - year: 2025
+    event: AWS の記事(2025年3月)の時点。50本を GameLift Streams の1つの Stream Group に
+    snapshot: "2025"

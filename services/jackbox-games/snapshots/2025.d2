@@ -1,0 +1,18 @@
+# jackbox-games 2025 の構成図(サイト表示用)。中身は同じフォルダの 2025.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド サーバーはすべて AWS" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  gls: "Amazon GameLift Streams\n1つの Stream Group に50本\n1インスタンスで複数のゲーム\nData Channel で広告" {class: svc; icon: ../../../site/diagram/icons/aws/gamelift.svg; width: 188}
+  ec2: "Amazon EC2\n用途は記事に記載なし" {class: unknown}
+  cf: "Amazon CloudFront\n用途は記事に記載なし" {class: unknown}
+  s3: "Amazon S3\n用途は記事に記載なし" {class: unknown}
+  sqs: "Amazon SQS\n用途は記事に記載なし" {class: unknown}
+}
+tv: "プレイヤー\nスマートテレビ 専用のアプリとリモコン\n(記事では先の話)" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 220}
+
+tv -> aws.gls: "ストリーミング (先の話)" {class: unknown-edge}
