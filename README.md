@@ -129,3 +129,4 @@
 | [Rival Peak](services/rival-peak/service.yaml) | ゲーム(Genvid) | 2022 | AWS |
 | [DeNA のゲームサーバー基盤(Takasho)](services/dena-takasho/service.yaml) | ゲーム基盤(DeNA) | 2022 | Google Cloud |
 | [GREE の共通基盤 GameLib](services/gree-gamelib/service.yaml) | ゲーム基盤(グリー) | 2016 / 2020 | AWS |
+| [24/7 Games](services/247-games/service.yaml) | ゲーム(24/7 Games) | 2025 | AWS |

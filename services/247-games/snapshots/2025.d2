@@ -1,0 +1,18 @@
+# 247-games 2025 の構成図(サイト表示用)。中身は同じフォルダの 2025.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  r53: "Amazon Route 53\nDNS" {class: svc; icon: ../../../site/diagram/icons/aws/route53.svg; width: 117}
+  cf: "Amazon CloudFront\nエッジでキャッシュ" {class: svc; icon: ../../../site/diagram/icons/aws/cloudfront.svg; width: 131}
+  s3: "Amazon S3\nHTML5 のゲーム 270本超" {class: svc; icon: ../../../site/diagram/icons/aws/s3.svg; width: 160}
+}
+player: "プレイヤー\nブラウザ・Android・iOS・Kindle Fire" {class: svc; icon: ../../../site/diagram/icons/generic/mobile-client.svg; width: 220}
+
+player -> aws.r53: "名前を引く" {class: flow}
+player -> aws.cf: "ゲームを取る" {class: flow}
+aws.cf -> aws.s3: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
