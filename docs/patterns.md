@@ -11,7 +11,7 @@
 | [マッチメイキング+セッション割り当て型](#matchmaking-session) | マッチメイカーがプレイヤーを組み合わせ、空いているゲームサーバー(またはP2Pの部屋)へ振り分ける。 | 11 |
 | [P2P+中継サーバー型](#p2p-relay) | プレイヤー同士を直接(P2P)つなぎ、つながらないときだけ中継サーバーを通す。 | 2 |
 | [サーバーレス・PaaS の API 型](#managed-api-backend) | 常駐サーバーを自分で管理せず、API Gateway+Lambda や App Engine などのマネージドサービスで API を作る。 | 10 |
-| [CDN+静的配信型](#cdn-static-delivery) | 画像・動画・ゲームのアセットなどの静的ファイルをストレージに置き、CDN でユーザーの近くから配る。 | 7 |
+| [CDN+静的配信型](#cdn-static-delivery) | 画像・動画・ゲームのアセットなどの静的ファイルをストレージに置き、CDN でユーザーの近くから配る。 | 8 |
 | [DB の水平シャーディング型](#db-horizontal-sharding) | ユーザーやチームなどの ID で行を分け、同じ形のテーブルを持つ複数のDBに振り分ける。 | 13 |
 | [DB の機能別分割(垂直分割)型](#db-vertical-partitioning) | 関係の強いテーブル群ごとに別のDB(クラスタ)へ移し、1台への集中を減らす。 | 4 |
 | [分散SQL(NewSQL)一本化型](#distributed-sql) | Spanner などの分散SQL DB を使い、アプリ側でシャーディングせずに書き込みを伸ばす。 | 7 |
@@ -20,7 +20,7 @@
 | [DB の自動フェイルオーバー型](#db-failover) | DB の障害を検知して、待機系に自動で切り替える。 | 3 |
 | [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 9 |
 | [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 17 |
-| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 28 |
+| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 29 |
 | [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 11 |
 | [モノリス型](#monolith) | 1つの大きなアプリケーションが、ほぼすべての機能を受け持つ。 | 7 |
 | [セル(Pod)分割型](#cell-architecture) | サーバー群を独立した小さな単位(セル・Pod)に分け、障害の影響をその単位に閉じ込める。 | 3 |
@@ -144,6 +144,7 @@
 - [魔法少女まどか☆マギカ Magia Exedra 2025](../services/magia-exedra/snapshots/2025.md): GKE のゲーム API と Cloud Spanner、Fluentd で BigQuery へ送るゲームログ
 - [Netflix 2016](../services/netflix/snapshots/2016.md): AWS 複数リージョン上のマイクロサービスと Open Connect CDN
 - [Pokémon GO 2021](../services/pokemon-go/snapshots/2021.md): DB を Spanner に、ログと分析のパイプライン
+- [うたわれるもの ロストフラグ 2020](../services/utawarerumono-lost-flag/snapshots/2020.md): GKE のゲームサーバーと管理サーバー、Cloud CDN のアセット配信
 
 <a id="db-horizontal-sharding"></a>
 ## DB の水平シャーディング型(`db-horizontal-sharding`)
@@ -348,6 +349,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [Stack Overflow 2025](../services/stack-overflow/snapshots/2025.md): 公開サイトを Google Cloud の Kubernetes へ
 - [ストリートファイター6 2023](../services/street-fighter-6/snapshots/2023.md): 4リージョンの GKE をメッシュでつなぎ、DB は Spanner 1か所
 - [鉄拳8 2024](../services/tekken-8/snapshots/2024.md): GKE と Spanner を自動でスケールさせ、マッチングは Diarkis
+- [うたわれるもの ロストフラグ 2020](../services/utawarerumono-lost-flag/snapshots/2020.md): GKE のゲームサーバーと管理サーバー、Cloud CDN のアセット配信
 
 <a id="microservices"></a>
 ## マイクロサービス型(`microservices`)

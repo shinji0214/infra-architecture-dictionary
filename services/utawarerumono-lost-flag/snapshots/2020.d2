@@ -1,0 +1,37 @@
+# utawarerumono-lost-flag 2020 の構成図(サイト表示用)。中身は同じフォルダの 2020.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+gcp: "Google Cloud Production" {
+  class: cloud
+  label.near: top-center
+  armor: "Cloud Armor" {class: node}
+  lb: "Cloud Load Balancing" {class: node}
+  adminsv: "管理サーバー\nGKE" {class: svc; icon: ../../../site/diagram/icons/gcp/gke.svg; width: 90}
+  gamesv: "ゲームサーバー\nGKE オートスケール" {class: svc; icon: ../../../site/diagram/icons/gcp/gke.svg; width: 131}
+  redis: "Memorystore" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 89}
+  sql: "Cloud SQL\nリレーショナルなデータ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 155}
+  async: "Cloud Storage\n非同期のデータ" {class: svc; icon: ../../../site/diagram/icons/gcp/cloud-storage.svg; width: 103}
+  cdn: "Cloud CDN" {class: node}
+  asset: "Cloud Storage\nゲームのアセット" {class: svc; icon: ../../../site/diagram/icons/gcp/cloud-storage.svg; width: 116}
+  bq: "BigQuery\n分析 本文では導入はこれから" {class: svc; icon: ../../../site/diagram/icons/gcp/bigquery.svg; width: 188}
+}
+admin: "管理者" {class: node}
+app: "ゲームのアプリ\nスマートフォン" {class: svc; icon: ../../../site/diagram/icons/generic/mobile-client.svg; width: 103}
+
+admin -> gcp.lb: "※図のみ" {class: flow}
+app -> gcp.lb: "※図のみ" {class: flow}
+gcp.armor -> gcp.lb: "※図のみ" {class: flow}
+gcp.lb -> gcp.adminsv: "※図のみ" {class: flow}
+gcp.lb -> gcp.gamesv: "※図のみ" {class: flow}
+app -> gcp.cdn: "※図のみ" {class: flow}
+gcp.cdn -> gcp.asset: "※図のみ" {class: flow}
+gcp.adminsv -> gcp.redis: "※図のみ" {class: flow}
+gcp.gamesv -> gcp.redis: "※図のみ" {class: flow}
+gcp.adminsv -> gcp.sql: "※図のみ" {class: flow}
+gcp.gamesv -> gcp.sql: "※図のみ" {class: flow}
+gcp.gamesv -> gcp.async: "※図のみ" {class: flow}
+gcp.sql -> gcp.bq: "※図のみ 本文では導入はこれから" {class: unknown-edge}
+gcp.async -> gcp.bq: "※図のみ 本文では導入はこれから" {class: unknown-edge}
+gcp.adminsv -> gcp.bq: "※図のみ 本文では導入はこれから" {class: unknown-edge}
