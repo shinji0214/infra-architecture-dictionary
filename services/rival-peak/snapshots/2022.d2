@@ -1,0 +1,28 @@
+# rival-peak 2022 の構成図(サイト表示用)。中身は同じフォルダの 2022.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  ai: "中央の AI の権威\nイベントを作る" {class: node}
+  render: "描画サーバー\nEC2 G4 描画・エンコード" {class: svc; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 165}
+  edge: "エッジのノード\nWebSocket" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 103}
+  ml: "AWS Elemental MediaLive\n配信の取り込み" {class: node}
+  s3: "Amazon S3\nアーカイブ・社内の VOD" {class: svc; icon: ../../../site/diagram/icons/aws/s3.svg; width: 157}
+  eks: "Amazon EKS\nHashiCorp のスタック\n管理ポータルの監視と認証" {class: node}
+}
+viewer: "視聴者\nFacebook で見る" {class: node}
+fb: "Facebook\n動画を届ける" {class: node}
+
+aws.ai -> aws.render: "Photon Bolt でイベント" {class: flow}
+aws.ai -> aws.edge: "イベント" {class: flow}
+aws.edge -> viewer: "メタデータ WebSocket" {class: flow}
+viewer -> aws.edge: "画面の案内に応える" {class: flow}
+aws.render -> aws.edge: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+aws.render -> aws.ml: "動画 (流れは記事に記載なし)" {class: unknown-edge}
+aws.ml -> aws.s3: "アーカイブ" {class: flow}
+aws.render -> fb: "動画 (流れは記事に記載なし)" {class: unknown-edge}
+fb -> viewer: "動画" {class: flow}

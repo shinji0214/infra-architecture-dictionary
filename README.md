@@ -126,3 +126,4 @@
 | [Super Mega Baseball 4](services/super-mega-baseball-4/service.yaml) | ゲーム(EA / Metalhead) | 2023 | AWS |
 | [うたわれるもの ロストフラグ](services/utawarerumono-lost-flag/service.yaml) | ゲーム(アクアプラス / トーセ) | 2020 | Google Cloud |
 | [AFTERLOST - 消滅都市](services/afterlost/service.yaml) | ゲーム(グリー) | 2019 | Google Cloud |
+| [Rival Peak](services/rival-peak/service.yaml) | ゲーム(Genvid) | 2022 | AWS |
