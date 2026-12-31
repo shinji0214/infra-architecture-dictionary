@@ -7,8 +7,8 @@
 
 | パターン | 概要 | 例の数 |
 |---|---|---|
-| [専用ゲームサーバー型](#dedicated-game-server) | 試合や部屋ごとにサーバー側でゲームを動かし、プレイヤーはそこにつなぐ。 | 22 |
-| [マッチメイキング+セッション割り当て型](#matchmaking-session) | マッチメイカーがプレイヤーを組み合わせ、空いているゲームサーバー(またはP2Pの部屋)へ振り分ける。 | 10 |
+| [専用ゲームサーバー型](#dedicated-game-server) | 試合や部屋ごとにサーバー側でゲームを動かし、プレイヤーはそこにつなぐ。 | 23 |
+| [マッチメイキング+セッション割り当て型](#matchmaking-session) | マッチメイカーがプレイヤーを組み合わせ、空いているゲームサーバー(またはP2Pの部屋)へ振り分ける。 | 11 |
 | [P2P+中継サーバー型](#p2p-relay) | プレイヤー同士を直接(P2P)つなぎ、つながらないときだけ中継サーバーを通す。 | 2 |
 | [サーバーレス・PaaS の API 型](#managed-api-backend) | 常駐サーバーを自分で管理せず、API Gateway+Lambda や App Engine などのマネージドサービスで API を作る。 | 10 |
 | [CDN+静的配信型](#cdn-static-delivery) | 画像・動画・ゲームのアセットなどの静的ファイルをストレージに置き、CDN でユーザーの近くから配る。 | 7 |
@@ -63,6 +63,7 @@
 - [Shadowverse: Worlds Beyond 2025](../services/shadowverse-worlds-beyond/snapshots/2025.md): パークとバトルを MagicOnion のリアルタイムサーバーで、永続データは TiDB Cloud に
 - [Sky: Children of the Light 2023](../services/sky-children-of-the-light/snapshots/2023.md): 8人ずつの部屋を共有させて、1台のサーバーに1万人のコンサート
 - [Super Mega Baseball 3 2020](../services/super-mega-baseball-3/snapshots/2020.md): GameLift の専用サーバーとマッチング、DynamoDB のランキング、Kinesis からの分析
+- [Super Mega Baseball 4 2023](../services/super-mega-baseball-4/snapshots/2023.md): 6つのプラットフォームを1つのプロトコルでつなぐ GameLift と FlexMatch
 - [Tribes of Midgard 2023](../services/tribes-of-midgard/snapshots/2023.md): API Gateway・Lambda と GameLift の専用サーバー(オンデマンドとスポット)
 - [VALORANT 2020](../services/valorant/snapshots/2020.md): 1台のホストに108試合を目標に128ティックの試合を詰め込む
 
@@ -86,6 +87,7 @@
 - [Predecessor 2024](../services/predecessor/snapshots/2024.md): Pragma のバックエンドと Amazon GameLift の4リージョン
 - [Sky: Children of the Light 2023](../services/sky-children-of-the-light/snapshots/2023.md): 8人ずつの部屋を共有させて、1台のサーバーに1万人のコンサート
 - [Super Mega Baseball 3 2020](../services/super-mega-baseball-3/snapshots/2020.md): GameLift の専用サーバーとマッチング、DynamoDB のランキング、Kinesis からの分析
+- [Super Mega Baseball 4 2023](../services/super-mega-baseball-4/snapshots/2023.md): 6つのプラットフォームを1つのプロトコルでつなぐ GameLift と FlexMatch
 - [鉄拳8 2024](../services/tekken-8/snapshots/2024.md): GKE と Spanner を自動でスケールさせ、マッチングは Diarkis
 
 <a id="p2p-relay"></a>

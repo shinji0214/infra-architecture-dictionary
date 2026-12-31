@@ -123,3 +123,4 @@
 | [Gearbox の開発環境(Perforce)](services/gearbox-perforce/service.yaml) | ゲーム開発(Gearbox Entertainment) | 2020 | AWS |
 | [Games24x7 のプッシュ通知](services/games24x7/service.yaml) | ゲーム(Games24x7) | 2024 | AWS |
 | [Minecraft Earth](services/minecraft-earth/service.yaml) | ゲーム(Mojang / Microsoft) | 2019 | Azure |
+| [Super Mega Baseball 4](services/super-mega-baseball-4/service.yaml) | ゲーム(EA / Metalhead) | 2023 | AWS |
