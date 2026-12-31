@@ -128,3 +128,4 @@
 | [AFTERLOST - 消滅都市](services/afterlost/service.yaml) | ゲーム(グリー) | 2019 | Google Cloud |
 | [Rival Peak](services/rival-peak/service.yaml) | ゲーム(Genvid) | 2022 | AWS |
 | [DeNA のゲームサーバー基盤(Takasho)](services/dena-takasho/service.yaml) | ゲーム基盤(DeNA) | 2022 | Google Cloud |
+| [GREE の共通基盤 GameLib](services/gree-gamelib/service.yaml) | ゲーム基盤(グリー) | 2016 / 2020 | AWS |
