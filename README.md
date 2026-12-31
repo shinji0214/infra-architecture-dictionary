@@ -65,7 +65,7 @@
 | [PlayStation Network](services/playstation-network/service.yaml) | ゲーム基盤(PlayStation) | 2021 | AWS |
 | [Fortnite](services/fortnite/service.yaml) | ゲーム(Epic Games) | 2018 / 2025 | AWS |
 | [Roblox](services/roblox/service.yaml) | ゲーム(Roblox) | 2023 | 自社DC |
-| [League of Legends](services/league-of-legends/service.yaml) | ゲーム(Riot Games) | 2016 | 自社DC+AWS |
+| [League of Legends](services/league-of-legends/service.yaml) | ゲーム(Riot Games) | 2016 / 2023 | 自社DC+AWS → AWS+自社DC |
 | [New World](services/new-world/service.yaml) | ゲーム(Amazon Games) | 2021 | AWS |
 | [Apex Legends](services/apex-legends/service.yaml) | ゲーム(Respawn / EA) | 2025 | AWS |
 | [VALORANT](services/valorant/service.yaml) | ゲーム(Riot Games) | 2020 | AWS |

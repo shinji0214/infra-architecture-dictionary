@@ -5,10 +5,15 @@ genres: [game, moba]
 engineering_blog: https://technology.riotgames.com
 summary: >
   Riot Games のオンライン対戦ゲーム。手作業で VLAN を切っていた数千台のサーバーから、Docker と SDN を使う社内のコンテナ基盤 rCluster に移り、
-  Hextech Crafting(ルート機能)などをマイクロサービスとして出せるようにした例。
+  Hextech Crafting(ルート機能)などをマイクロサービスとして出せるようにした例。2023年には Riot 全体で自社のデータセンターから AWS への移行が終わりに近づいた。
 timeline:
   - year: 2015
     event: 年末までに、手動のデプロイから社内コンテナ基盤 rCluster でのデプロイへの移行が進む
   - year: 2016
     event: Season 2016 に向けて rCluster で Hextech Crafting などのマイクロサービスを運用
     snapshot: "2016"
+  - year: 2017
+    event: Riot が自社のデータセンターの廃止を始める
+  - year: 2023
+    event: 自社のデータセンターを14か所閉じ、ブラジルとトルコが残る段階。LoL は共有の自動化ランブックで移す
+    snapshot: "2023"

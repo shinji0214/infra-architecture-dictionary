@@ -1,0 +1,19 @@
+# league-of-legends 2023 の構成図(サイト表示用)。中身は同じフォルダの 2023.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  lol: "League of Legends のサービス\nAWS のサービス名は記事に記載なし" {class: unknown}
+  rds: "Amazon RDS\nどのゲームのものかは記事に記載なし" {class: unknown}
+}
+player: "プレイヤー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 77}
+dc: "Riot の自社データセンター\nブラジル・トルコが残る\n14か所は閉鎖済み" {class: node}
+rb: "共有の自動化ランブック\nAWS・Slalom と作成" {class: changed}
+
+player -> aws.lol: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+rb -> aws.lol: "移行・新しいリージョンを数週間で" {class: flow}
+dc -> aws: "移行 (残りは数か月のうちに閉じる見込み)" {class: unknown-edge}
