@@ -20,7 +20,7 @@
 | [DB の自動フェイルオーバー型](#db-failover) | DB の障害を検知して、待機系に自動で切り替える。 | 3 |
 | [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 9 |
 | [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 17 |
-| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 29 |
+| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 30 |
 | [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 11 |
 | [モノリス型](#monolith) | 1つの大きなアプリケーションが、ほぼすべての機能を受け持つ。 | 7 |
 | [セル(Pod)分割型](#cell-architecture) | サーバー群を独立した小さな単位(セル・Pod)に分け、障害の影響をその単位に閉じ込める。 | 3 |
@@ -321,6 +321,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 
 **収録済みの例**:
 
+- [AFTERLOST - 消滅都市 2019](../services/afterlost/snapshots/2019.md): GKE と東京リージョンだけで全世界をまかなう
 - [Airbnb 2022](../services/airbnb/snapshots/2022.md): ほぼすべてのオンラインサービスを Kubernetes へ
 - [Dawn of Titans 2021](../services/dawn-of-titans/snapshots/2021.md): EC2 のコンテナから Amazon EKS へ、本番の通信を8週間で移す
 - [ドラゴンクエストタクト 2021](../services/dragon-quest-tact/snapshots/2021.md): リクエストは GKE、MySQL と Redis は Compute Engine

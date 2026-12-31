@@ -125,3 +125,4 @@
 | [Minecraft Earth](services/minecraft-earth/service.yaml) | ゲーム(Mojang / Microsoft) | 2019 | Azure |
 | [Super Mega Baseball 4](services/super-mega-baseball-4/service.yaml) | ゲーム(EA / Metalhead) | 2023 | AWS |
 | [うたわれるもの ロストフラグ](services/utawarerumono-lost-flag/service.yaml) | ゲーム(アクアプラス / トーセ) | 2020 | Google Cloud |
+| [AFTERLOST - 消滅都市](services/afterlost/service.yaml) | ゲーム(グリー) | 2019 | Google Cloud |

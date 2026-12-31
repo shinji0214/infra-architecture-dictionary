@@ -1,0 +1,17 @@
+# afterlost 2019 の構成図(サイト表示用)。中身は同じフォルダの 2019.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+gcp: "Google Cloud 東京リージョンだけ" {
+  class: cloud
+  label.near: top-center
+  gke: "Google Kubernetes Engine\nゲームのサーバー\nスケールが速い" {class: svc; icon: ../../../site/diagram/icons/gcp/gke.svg; width: 180}
+  sql: "Cloud SQL\n用途は記事に記載なし" {class: unknown}
+  mon: "Stackdriver\n監視 選ぶときに期待した点" {class: node}
+}
+player: "プレイヤー\n全世界" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 77}
+
+player -> gcp.gke: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+gcp.gke -> gcp.sql: "(記事に記載なし)" {class: unknown-edge}
+gcp.mon -> gcp.gke: "GKE と組み合わせた監視 (選ぶときに期待した点として書かれている)" {class: unknown-edge}

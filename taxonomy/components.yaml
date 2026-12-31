@@ -30,6 +30,7 @@ components:
   load-balancer: { name: ロードバランサー, group: network }
   reverse-proxy: { name: リバースプロキシ, group: network }
   cdn: { name: CDN, group: network }
+  video-streaming: { name: 動画の取り込み・配信, group: network }
   edge-cache: { name: エッジキャッシュ, group: network }
   api-gateway: { name: API ゲートウェイ, group: network }
   service-mesh: { name: サービスメッシュ, group: network }

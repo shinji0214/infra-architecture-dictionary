@@ -51,6 +51,7 @@ products:
   aws-codedeploy: { name: AWS CodeDeploy, provider: aws, components: [ci-cd] }
   aws-codepipeline: { name: AWS CodePipeline, provider: aws, components: [ci-cd] }
   aws-datasync: { name: AWS DataSync, provider: aws, components: [migration-tool] }
+  aws-elemental-medialive: { name: AWS Elemental MediaLive, provider: aws, components: [video-streaming] }
   aws-elastic-beanstalk: { name: AWS Elastic Beanstalk, provider: aws, components: [paas] }
   aws-fargate: { name: AWS Fargate, provider: aws, components: [container] }
   aws-game-analytics-pipeline: { name: Game Analytics Pipeline(AWS のソリューション), provider: aws, components: [data-pipeline] }
@@ -253,6 +254,7 @@ products:
   perforce: { name: Perforce(Helix Core), provider: vendor, components: [version-control] }
   pagerduty: { name: PagerDuty, provider: vendor, components: [alerting] }
   pingdom: { name: Pingdom, provider: vendor, components: [monitoring] }
+  photon-bolt: { name: Photon Bolt, provider: vendor, components: [realtime-protocol] }
   pragma: { name: Pragma, provider: vendor, components: [game-backend, matchmaking] }
   rackspace: { name: Rackspace, provider: vendor, components: [cloud-platform] }
   redis-cloud: { name: Redis Cloud, provider: vendor, components: [cache] }
