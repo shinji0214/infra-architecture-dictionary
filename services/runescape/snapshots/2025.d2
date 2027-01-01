@@ -18,7 +18,7 @@ aws: "AWS クラウド 世界共通のサービス" {
 }
 player: "プレイヤー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 77}
 
-player -> dc.world: {class: flow}
+player -> dc.world: "ゲームの通信 遅延を減らすため地域のデータセンター" {class: flow}
 player -> aws.acc: "(記事に記載なし)" {class: unknown-edge}
 aws.acc -> aws.rds: {class: flow}
 dc.world -> aws.save: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
