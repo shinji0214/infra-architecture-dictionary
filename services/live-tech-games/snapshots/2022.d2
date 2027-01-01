@@ -1,0 +1,27 @@
+# live-tech-games 2022 の構成図(サイト表示用)。中身は同じフォルダの 2022.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+azure: "Azure 複数のリージョン" {
+  class: cloud
+  label.near: top-center
+  aks: "AKS" {
+    class: group
+    orl: "Orleans のアクター\n少ないコンテナに分散" {class: node}
+    ms: "マイクロサービス" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 116}
+  }
+  lt: "負荷試験" {
+    class: group
+    aci: "Azure Container Instances\n利用者の動きをまねる" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 187}
+    alt: "Azure Load Testing\nAPI" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 138}
+  }
+  sig: "Azure SignalR Service\nリーダーボード・試合の更新" {class: node}
+  sb: "Azure Service Bus\nマイクロサービスの間" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 142}
+}
+player: "プレイヤー\nモバイル" {class: svc; icon: ../../../site/diagram/icons/generic/mobile-client.svg; width: 77}
+
+azure.sig -> player: "リアルタイムの通信" {class: flow}
+player -> azure.aks.ms: "(記事に記載なし)" {class: unknown-edge}
+azure.aks.orl -> azure.sig: "(記事に記載なし)" {class: unknown-edge}
+azure.aks.ms -> azure.sb: "メッセージ" {class: flow}

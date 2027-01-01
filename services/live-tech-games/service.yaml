@@ -1,0 +1,12 @@
+id: live-tech-games
+name: WordSurge・KnockOut(Live Tech Games)
+category: game
+genres: [game, casual]
+platforms: [mobile]
+summary: >
+  英国の Live Tech Games のライブ大会型のモバイルゲーム(WordSurge、サッカーのクイズの KnockOut)。
+  2022年の FIFA ワールドカップで ITV と30を超えるライブ大会を行い、AKS・Orleans・Azure SignalR Service で同時接続50万超を目標に基盤を作った。
+timeline:
+  - year: 2022
+    event: FIFA ワールドカップで ITV と30を超えるライブ大会。AKS・Orleans・SignalR Service・Service Bus の基盤を複数の Azure リージョンで動かす
+    snapshot: "2022"

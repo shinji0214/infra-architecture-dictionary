@@ -18,16 +18,16 @@
 | [NoSQL で水平に伸ばす型](#nosql-scale-out) | Cassandra や ScyllaDB などの NoSQL にデータを分散させ、ノードを足して容量を増やす。 | 7 |
 | [書き込み1台+読み取りレプリカ型](#primary-read-replicas) | 書き込みはプライマリ1台に集め、読み取りは複製(リードレプリカ)に分散する。 | 8 |
 | [DB の自動フェイルオーバー型](#db-failover) | DB の障害を検知して、待機系に自動で切り替える。 | 3 |
-| [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 10 |
+| [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 11 |
 | [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 18 |
-| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 33 |
-| [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 13 |
+| [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 34 |
+| [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 14 |
 | [モノリス型](#monolith) | 1つの大きなアプリケーションが、ほぼすべての機能を受け持つ。 | 7 |
 | [セル(Pod)分割型](#cell-architecture) | サーバー群を独立した小さな単位(セル・Pod)に分け、障害の影響をその単位に閉じ込める。 | 5 |
-| [複数リージョン(複数拠点)で提供する型](#multi-region) | 同じ構成を複数のリージョンやデータセンターに置き、ユーザーの近くから提供したり負荷を分けたりする。 | 12 |
+| [複数リージョン(複数拠点)で提供する型](#multi-region) | 同じ構成を複数のリージョンやデータセンターに置き、ユーザーの近くから提供したり負荷を分けたりする。 | 13 |
 | [待機系データセンター(DR)型](#active-standby-dr) | 本番とは別の拠点に待機系を置き、災害や大障害のときに切り替える。 | 3 |
 | [少数の高性能サーバー(スケールアップ)型](#scale-up) | 台数を増やすより、1台のサーバーを大きく速くして処理を受け止める。 | 7 |
-| [常時接続のリアルタイム配信型](#realtime-push) | クライアントと WebSocket などでつなぎっぱなしにし、サーバーから変化をすぐに送る。 | 12 |
+| [常時接続のリアルタイム配信型](#realtime-push) | クライアントと WebSocket などでつなぎっぱなしにし、サーバーから変化をすぐに送る。 | 13 |
 | [状態をメモリに持つサービス型](#stateful-service) | ドキュメントやチャンネルなどの単位を特定のサーバー(プロセス・アクター)に専属させ、状態をメモリに持って処理する。 | 5 |
 | [メタデータとファイル本体の分離型](#metadata-blob-split) | ファイルの中身はオブジェクトストレージなどに、名前・場所などのメタデータはDBに分けて持つ。 | 4 |
 | [入口のゲートウェイ・振り分け層型](#gateway-layer) | クライアントと後段のサービスの間に層を置き、認証・レート制限・振り分けをまとめて行う。 | 9 |
@@ -287,6 +287,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [SMITE・Rogue Company(Hi-Rez Studios) 2023](../services/hi-rez-studios/snapshots/2023.md): AKS と Azure SQL の Gen-2、HashiCorp のツールと Functions の ETL
 - [Instagram 2011](../services/instagram/snapshots/2011.md): AWS 上の Django とシャーディングした PostgreSQL
 - [Instagram 2016](../services/instagram/snapshots/2016.md): Django+PostgreSQL / Cassandra のマルチリージョン構成
+- [WordSurge・KnockOut(Live Tech Games) 2022](../services/live-tech-games/snapshots/2022.md): AKS と Orleans、SignalR Service のライブ大会の基盤
 - [Pinterest 2011](../services/pinterest/snapshots/2011.md): AWS へ移り、NoSQL を含む多数の技術を併用
 - [Pinterest 2012](../services/pinterest/snapshots/2012.md): MySQL の ID シャーディングに単純化
 - [PlayStation Network 2021](../services/playstation-network/snapshots/2021.md): PS5 のアクティビティ機能をイベント駆動の約40サービスで
@@ -350,6 +351,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [IDOLY PRIDE 2022](../services/idoly-pride/snapshots/2022.md): GKE の Go・gRPC API と Spanner、Pub/Sub と Dataflow で BigQuery へ
 - [Instagram 2014](../services/instagram/snapshots/2014.md): AWS から Facebook のデータセンターへ移設
 - [League of Legends 2016](../services/league-of-legends/snapshots/2016.md): Docker と SDN の社内コンテナ基盤 rCluster
+- [WordSurge・KnockOut(Live Tech Games) 2022](../services/live-tech-games/snapshots/2022.md): AKS と Orleans、SignalR Service のライブ大会の基盤
 - [魔法少女まどか☆マギカ Magia Exedra 2025](../services/magia-exedra/snapshots/2025.md): GKE のゲーム API と Cloud Spanner、Fluentd で BigQuery へ送るゲームログ
 - [初音ミク -TAP WONDER- 2020](../services/miku-tap-wonder/snapshots/2020.md): GKE のゲームサーバーと Cloud Spanner、全世界で同じビルド
 - [モンスターハンターワイルズ 2025-07](../services/monster-hunter-wilds/snapshots/2025-07.md): AWS のバックエンド(EKS・Fargate・DynamoDB・TiDB、4地域のロビー)
@@ -383,6 +385,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [Character.AI 2024](../services/character-ai/snapshots/2024.md): Django の一枚岩と Go のチャット、AlloyDB・Spanner・Redis Cluster
 - [Dawn of Titans 2021](../services/dawn-of-titans/snapshots/2021.md): EC2 のコンテナから Amazon EKS へ、本番の通信を8週間で移す
 - [Forza Horizon 5 2021](../services/forza-horizon-5/snapshots/2021.md): 17のマイクロサービスを Windows コンテナにして AKS へ
+- [WordSurge・KnockOut(Live Tech Games) 2022](../services/live-tech-games/snapshots/2022.md): AKS と Orleans、SignalR Service のライブ大会の基盤
 - [Netflix 2016](../services/netflix/snapshots/2016.md): AWS 複数リージョン上のマイクロサービスと Open Connect CDN
 - [NPLN(任天堂 Nintendo Switch 向け汎用ゲームサーバー) 2021](../services/nintendo-npln/snapshots/2021.md): マイクロサービスとマルチテナントの汎用ゲームサーバー
 - [Palia 2023](../services/palia/snapshots/2023.md): 3リージョンの EKS でゲームサーバーとマイクロサービス、Karpenter でノードを選ぶ
@@ -444,6 +447,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [原神 2020](../services/genshin-impact/snapshots/2020.md): 5つのサービス地域に同じ構成、地域ごとに1つのサーバー群
 - [Instagram 2015](../services/instagram/snapshots/2015.md): 1か所から3か所のデータセンターへ
 - [Instagram 2016](../services/instagram/snapshots/2016.md): Django+PostgreSQL / Cassandra のマルチリージョン構成
+- [WordSurge・KnockOut(Live Tech Games) 2022](../services/live-tech-games/snapshots/2022.md): AKS と Orleans、SignalR Service のライブ大会の基盤
 - [Minecraft Earth 2019](../services/minecraft-earth/snapshots/2019.md): Cosmos DB に行動を追記するイベントソーシングと、地域ごとの複数リージョンの書き込み
 - [Minecraft Realms 2014](../services/minecraft-realms/snapshots/2014.md): AWS 上のフロントエンド・マネージャー・コントローラー
 - [モンスターハンターワイルズ 2025-07](../services/monster-hunter-wilds/snapshots/2025-07.md): AWS のバックエンド(EKS・Fargate・DynamoDB・TiDB、4地域のロビー)
@@ -504,6 +508,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [Figma 2018](../services/figma/snapshots/2018.md): 性能が必要な部分を Rust の子プロセスへ
 - [Fortnite 2018](../services/fortnite/snapshots/2018.md): 同時接続340万人のときのバックエンド
 - [グランブルーファンタジー 2017](../services/granblue-fantasy/snapshots/2017.md): オンプレミスのゲーム本体と、S3 に集めるログ基盤
+- [WordSurge・KnockOut(Live Tech Games) 2022](../services/live-tech-games/snapshots/2022.md): AKS と Orleans、SignalR Service のライブ大会の基盤
 - [プロジェクトセカイ カラフルステージ！ feat. 初音ミク 2020](../services/project-sekai/snapshots/2020.md): バーチャルライブのリアルタイム通信を GKE 上の Diarkis へ
 - [Rival Peak 2022](../services/rival-peak/snapshots/2022.md): G4 でシミュレーションを描画・エンコードし、イベントは WebSocket で視聴者へ
 - [Shadowverse 2017](../services/shadowverse/snapshots/2017.md): 対戦は Nginx と Lua でルームごとに振り分け、ログは自作エージェントで S3 へ

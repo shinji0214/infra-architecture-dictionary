@@ -100,6 +100,7 @@ products:
   azure-blob-storage: { name: Azure Blob Storage, provider: azure, components: [object-storage] }
   azure-cache-for-redis: { name: Azure Cache for Redis, provider: azure, components: [cache] }
   azure-cloud-services-worker-role: { name: Azure Cloud Services(Worker Role), provider: azure, components: [paas] }
+  azure-container-instances: { name: Azure Container Instances, provider: azure, components: [container] }
   azure-container-registry: { name: Azure Container Registry, provider: azure, components: [container-registry] }
   azure-cosmos-db: { name: Azure Cosmos DB, provider: azure, components: [document-db] }
   azure-database-for-mysql: { name: Azure Database for MySQL, provider: azure, components: [relational-db] }
@@ -110,10 +111,12 @@ products:
   azure-event-hubs: { name: Azure Event Hubs, provider: azure, components: [event-streaming] }
   azure-functions: { name: Azure Functions, provider: azure, components: [serverless-function] }
   aks: { name: Azure Kubernetes Service(AKS), provider: azure, components: [container-orchestration] }
+  azure-load-testing: { name: Azure Load Testing, provider: azure, components: [load-testing] }
   azure-monitor: { name: Azure Monitor, provider: azure, components: [monitoring] }
   azure-playfab: { name: Azure PlayFab, provider: azure, components: [game-backend, matchmaking] }
   azure-playfab-multiplayer-servers: { name: Azure PlayFab Multiplayer Servers, provider: azure, components: [game-server-hosting] }
   azure-service-bus: { name: Azure Service Bus, provider: azure, components: [message-queue] }
+  azure-signalr-service: { name: Azure SignalR Service, provider: azure, components: [realtime-protocol] }
   azure-sql-database-hyperscale: { name: Azure SQL Database Hyperscale, provider: azure, components: [relational-db] }
   azure-sql-managed-instance: { name: Azure SQL Managed Instance, provider: azure, components: [relational-db] }
   azure-storage: { name: Azure Storage(ストレージアカウント), provider: azure, components: [object-storage] }
