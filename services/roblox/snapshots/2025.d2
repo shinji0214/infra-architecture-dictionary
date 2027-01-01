@@ -1,0 +1,22 @@
+# roblox 2025 の構成図(サイト表示用)。中身は同じフォルダの 2025.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+edge: "エッジのデータセンター 24か所" {
+  class: group
+  gs: "ゲームサーバー\nコアを守る防火壁" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 116}
+}
+core: "コアのデータセンター 2か所" {
+  class: group
+  central: "中央のサービス\nWeb・推薦・安全のフィルター・経済・公開\nマイクロサービス 1,600超" {class: svc; icon: ../../../site/diagram/icons/generic/servers.svg; width: 220}
+  mm: "マッチング\n毎秒最大40億の組み合わせ" {class: changed}
+  inf: "推論のパイプライン 300超\nGPU・CPU" {class: changed}
+}
+player: "プレイヤー\n同時接続 最大3,060万" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 145}
+vedge: "仮想のエッジのデータセンター 複数\nクラウドのパートナー 週末の山に" {class: changed}
+
+player -> edge.gs: "いちばん近いデータセンターへ" {class: flow}
+player -> vedge: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+edge.gs -> core.central: "専用のグローバルなネットワーク" {class: flow}
+vedge -> core: "(つなぎ方は記事に記載なし)" {class: unknown-edge}

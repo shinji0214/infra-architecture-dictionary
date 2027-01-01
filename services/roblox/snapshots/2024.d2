@@ -1,0 +1,16 @@
+# roblox 2024 の構成図(サイト表示用)。中身は同じフォルダの 2024.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+core: "コアのデータセンター 2つ 13.5万台超" {
+  class: group
+  svc: "社内のグローバルなクラウド\n2,000を超えるサービス\nEnvoy のサイドカーを配置中" {class: node}
+}
+user: "ユーザー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 64}
+edge: "エッジのデータセンター\n世界中に多数" {class: changed}
+cloud: "パブリッククラウドの事業者\n名前・用途は記事に記載なし" {class: unknown}
+
+user -> edge: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+edge -> core: "(記事に記載なし)" {class: unknown-edge}
+cloud -> core: "(記事に記載なし)" {class: unknown-edge}

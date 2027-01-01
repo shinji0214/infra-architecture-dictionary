@@ -7,7 +7,7 @@
 
 | パターン | 概要 | 例の数 |
 |---|---|---|
-| [専用ゲームサーバー型](#dedicated-game-server) | 試合や部屋ごとにサーバー側でゲームを動かし、プレイヤーはそこにつなぐ。 | 24 |
+| [専用ゲームサーバー型](#dedicated-game-server) | 試合や部屋ごとにサーバー側でゲームを動かし、プレイヤーはそこにつなぐ。 | 25 |
 | [マッチメイキング+セッション割り当て型](#matchmaking-session) | マッチメイカーがプレイヤーを組み合わせ、空いているゲームサーバー(またはP2Pの部屋)へ振り分ける。 | 11 |
 | [P2P+中継サーバー型](#p2p-relay) | プレイヤー同士を直接(P2P)つなぎ、つながらないときだけ中継サーバーを通す。 | 2 |
 | [サーバーレス・PaaS の API 型](#managed-api-backend) | 常駐サーバーを自分で管理せず、API Gateway+Lambda や App Engine などのマネージドサービスで API を作る。 | 11 |
@@ -21,9 +21,9 @@
 | [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 9 |
 | [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 17 |
 | [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 31 |
-| [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 11 |
+| [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 13 |
 | [モノリス型](#monolith) | 1つの大きなアプリケーションが、ほぼすべての機能を受け持つ。 | 7 |
-| [セル(Pod)分割型](#cell-architecture) | サーバー群を独立した小さな単位(セル・Pod)に分け、障害の影響をその単位に閉じ込める。 | 3 |
+| [セル(Pod)分割型](#cell-architecture) | サーバー群を独立した小さな単位(セル・Pod)に分け、障害の影響をその単位に閉じ込める。 | 5 |
 | [複数リージョン(複数拠点)で提供する型](#multi-region) | 同じ構成を複数のリージョンやデータセンターに置き、ユーザーの近くから提供したり負荷を分けたりする。 | 12 |
 | [待機系データセンター(DR)型](#active-standby-dr) | 本番とは別の拠点に待機系を置き、災害や大障害のときに切り替える。 | 3 |
 | [少数の高性能サーバー(スケールアップ)型](#scale-up) | 台数を増やすより、1台のサーバーを大きく速くして処理を受け止める。 | 7 |
@@ -61,6 +61,7 @@
 - [New World 2021](../services/new-world/snapshots/2021.md): 格子に分けた世界を EC2 のハブでシミュレーション
 - [Palia 2023](../services/palia/snapshots/2023.md): 3リージョンの EKS でゲームサーバーとマイクロサービス、Karpenter でノードを選ぶ
 - [Predecessor 2024](../services/predecessor/snapshots/2024.md): Pragma のバックエンドと Amazon GameLift の4リージョン
+- [Roblox 2025](../services/roblox/snapshots/2025.md): エッジ24か所のゲームサーバーとコア2か所、週末はクラウドで仮想のエッジ
 - [Shadowverse: Worlds Beyond 2025](../services/shadowverse-worlds-beyond/snapshots/2025.md): パークとバトルを MagicOnion のリアルタイムサーバーで、永続データは TiDB Cloud に
 - [Sky: Children of the Light 2023](../services/sky-children-of-the-light/snapshots/2023.md): 8人ずつの部屋を共有させて、1台のサーバーに1万人のコンサート
 - [Super Mega Baseball 3 2020](../services/super-mega-baseball-3/snapshots/2020.md): GameLift の専用サーバーとマッチング、DynamoDB のランキング、Kinesis からの分析
@@ -376,6 +377,8 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [NPLN(任天堂 Nintendo Switch 向け汎用ゲームサーバー) 2021](../services/nintendo-npln/snapshots/2021.md): マイクロサービスとマルチテナントの汎用ゲームサーバー
 - [Palia 2023](../services/palia/snapshots/2023.md): 3リージョンの EKS でゲームサーバーとマイクロサービス、Karpenter でノードを選ぶ
 - [PlayStation Network 2021](../services/playstation-network/snapshots/2021.md): PS5 のアクティビティ機能をイベント駆動の約40サービスで
+- [Roblox 2024](../services/roblox/snapshots/2024.md): コアのデータセンター2つと多数のエッジ、ベアメタルからコンテナへ
+- [Roblox 2025](../services/roblox/snapshots/2025.md): エッジ24か所のゲームサーバーとコア2か所、週末はクラウドで仮想のエッジ
 - [ストリートファイター6 2023](../services/street-fighter-6/snapshots/2023.md): 4リージョンの GKE をメッシュでつなぎ、DB は Spanner 1か所
 - [Uber 2016](../services/uber/snapshots/2016.md): 500超のマイクロサービスと MySQL 上の Schemaless
 - [Uber 2020](../services/uber/snapshots/2020.md): マイクロサービスをドメイン単位で束ねる DOMA
@@ -411,6 +414,8 @@ DB の障害を検知して、待機系に自動で切り替える。
 **収録済みの例**:
 
 - [Roblox 2023](../services/roblox/snapshots/2023.md): 2つのデータセンターと約1,400台ずつのセル
+- [Roblox 2024](../services/roblox/snapshots/2024.md): コアのデータセンター2つと多数のエッジ、ベアメタルからコンテナへ
+- [Roblox 2025](../services/roblox/snapshots/2025.md): エッジ24か所のゲームサーバーとコア2か所、週末はクラウドで仮想のエッジ
 - [Shopify 2016](../services/shopify/snapshots/2016.md): ショップ群ごとに隔離した Pod と Sorting Hat
 - [Slack 2023](../services/slack/snapshots/2023.md): Channel Server 群のリアルタイム層と AZ 単位のセル構成
 
