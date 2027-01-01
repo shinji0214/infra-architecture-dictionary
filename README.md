@@ -139,3 +139,4 @@
 | [Live Tech Games(WordSurge・KnockOut)](services/live-tech-games/service.yaml) | ゲーム(Live Tech Games) | 2022 | Azure |
 | [Hypermonk Games の分析基盤](services/hypermonk-games/service.yaml) | ゲーム(Hypermonk Games) | 2025 | AWS |
 | [War Commander ほか(KIXEYE)](services/kixeye/service.yaml) | ゲーム(KIXEYE) | 2021 | AWS |
+| [Idle Candy](services/idle-candy/service.yaml) | ゲーム(Lazy Koala) | 2021 | AWS |

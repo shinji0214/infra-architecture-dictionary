@@ -19,7 +19,7 @@
 | [書き込み1台+読み取りレプリカ型](#primary-read-replicas) | 書き込みはプライマリ1台に集め、読み取りは複製(リードレプリカ)に分散する。 | 8 |
 | [DB の自動フェイルオーバー型](#db-failover) | DB の障害を検知して、待機系に自動で切り替える。 | 3 |
 | [キュー・イベント駆動の非同期処理型](#async-messaging) | 重い処理や他サービスへの通知をキューに積み、ワーカーや購読側のサービスが後で処理する。 | 11 |
-| [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 19 |
+| [ログ・イベントの分析パイプライン型](#analytics-pipeline) | アプリやゲームのログ・イベントをストリームで集め、データウェアハウスで分析する。 | 20 |
 | [コンテナ基盤集約型](#container-platform) | サービスをコンテナにし、Kubernetes などのオーケストレーターの上にまとめて動かす。 | 34 |
 | [マイクロサービス型](#microservices) | 機能ごとに小さなサービスに分け、API や RPC でつなぐ。 | 14 |
 | [モノリス型](#monolith) | 1つの大きなアプリケーションが、ほぼすべての機能を受け持つ。 | 7 |
@@ -318,6 +318,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [グランブルーファンタジー 2017](../services/granblue-fantasy/snapshots/2017.md): オンプレミスのゲーム本体と、S3 に集めるログ基盤
 - [SMITE・Rogue Company(Hi-Rez Studios) 2023](../services/hi-rez-studios/snapshots/2023.md): AKS と Azure SQL の Gen-2、HashiCorp のツールと Functions の ETL
 - [Hypermonk Games の分析基盤 Orange 2025](../services/hypermonk-games/snapshots/2025.md): Kinesis で受けて DynamoDB と S3、Athena で調べる分析基盤 Orange
+- [Idle Candy(Lazy Koala) 2021](../services/idle-candy/snapshots/2021.md): Game Analytics Pipeline のデータレイクと推薦エンジンの個別のオファー
 - [IDOLY PRIDE 2022](../services/idoly-pride/snapshots/2022.md): GKE の Go・gRPC API と Spanner、Pub/Sub と Dataflow で BigQuery へ
 - [魔法少女まどか☆マギカ Magia Exedra 2025](../services/magia-exedra/snapshots/2025.md): GKE のゲーム API と Cloud Spanner、Fluentd で BigQuery へ送るゲームログ
 - [初音ミク -TAP WONDER- 2020](../services/miku-tap-wonder/snapshots/2020.md): GKE のゲームサーバーと Cloud Spanner、全世界で同じビルド

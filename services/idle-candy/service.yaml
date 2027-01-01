@@ -1,0 +1,12 @@
+id: idle-candy
+name: Idle Candy(Lazy Koala)
+category: game
+genres: [game, casual]
+platforms: [mobile]
+summary: >
+  ドイツ・カールスルーエの Lazy Koala(2019年7月創業)のモバイルゲーム。
+  プレイヤーの離脱を減らすため、AWS の Game Analytics Pipeline でゲームのイベントをデータレイクに集め、推薦エンジンで一時的な個別のオファーを出した。
+timeline:
+  - year: 2021
+    event: Game Analytics Pipeline でゲームのイベントをデータレイクへ。推薦エンジンで30日で個別のオファーを作った
+    snapshot: "2021"
