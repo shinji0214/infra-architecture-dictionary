@@ -1,0 +1,15 @@
+id: kixeye
+name: War Commander ほか(KIXEYE)
+category: game
+genres: [game, strategy]
+summary: >
+  War Commander・VEGA Conflict・Battle Pirates などのブラウザゲームを作る KIXEYE(2019年から Stillfront Group)。
+  古いデータセンターの事業者のもとの物理サーバーから、約7年かけて基盤の90%超を AWS に移した。
+timeline:
+  - year: 2009
+    event: 最初のタイトルを出す。ゲームサーバーとバックエンドは、古いデータセンターの事業者のもとのオンプレミスのデータセンター
+  - year: 2014
+    event: ほかの選択肢を本格的に検討しはじめる。このとき会社の約10%がクラウドで動いていた
+  - year: 2021
+    event: 約7年かけて基盤の90%超が AWS に。EC2 のリザーブドインスタンスと Enterprise Support
+    snapshot: "2021"

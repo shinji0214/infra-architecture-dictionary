@@ -1,0 +1,19 @@
+# street-fighter-6 2025 の構成図(サイト表示用)。中身は同じフォルダの 2025.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+azure: "Azure" {
+  class: cloud
+  label.near: top-center
+  pf: "Azure PlayFab\nプレイヤーをつなぐバックエンド" {class: svc-changed; icon: ../../../site/diagram/icons/generic/client.svg; width: 207}
+  relay: "リレー\n仕組みは記事に記載なし" {class: unknown}
+}
+pa: "プレイヤー\nPC・コンソール・Switch 2" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 173}
+pb: "プレイヤー\n別の機種" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 77}
+
+pa -> azure.pf: "接続" {class: flow}
+pb -> azure.pf: "接続" {class: flow}
+pa <-> pb: "P2P 成功率 87.02%" {class: flow}
+pa -> azure.relay: "P2P でつながらないとき" {class: unknown-edge}
+azure.relay -> pb: {class: unknown-edge}

@@ -52,6 +52,7 @@ products:
   aws-codedeploy: { name: AWS CodeDeploy, provider: aws, components: [ci-cd] }
   aws-codepipeline: { name: AWS CodePipeline, provider: aws, components: [ci-cd] }
   aws-datasync: { name: AWS DataSync, provider: aws, components: [migration-tool] }
+  aws-direct-connect: { name: AWS Direct Connect, provider: aws, components: [virtual-network] }
   aws-elemental-medialive: { name: AWS Elemental MediaLive, provider: aws, components: [video-streaming] }
   aws-elastic-beanstalk: { name: AWS Elastic Beanstalk, provider: aws, components: [paas] }
   aws-fargate: { name: AWS Fargate, provider: aws, components: [container] }
@@ -94,10 +95,13 @@ products:
   cloud-pubsub: { name: Pub/Sub, provider: gcp, components: [message-queue] }
   cloud-spanner: { name: Spanner, provider: gcp, components: [distributed-sql] }
   # --- Microsoft Azure
+  application-insights: { name: Application Insights(Azure Monitor), provider: azure, components: [monitoring] }
   azcopy: { name: AzCopy, provider: azure, components: [migration-tool] }
   azure-blob-storage: { name: Azure Blob Storage, provider: azure, components: [object-storage] }
   azure-cache-for-redis: { name: Azure Cache for Redis, provider: azure, components: [cache] }
   azure-cloud-services-worker-role: { name: Azure Cloud Services(Worker Role), provider: azure, components: [paas] }
+  azure-container-instances: { name: Azure Container Instances, provider: azure, components: [container] }
+  azure-container-registry: { name: Azure Container Registry, provider: azure, components: [container-registry] }
   azure-cosmos-db: { name: Azure Cosmos DB, provider: azure, components: [document-db] }
   azure-database-for-mysql: { name: Azure Database for MySQL, provider: azure, components: [relational-db] }
   azure-database-for-postgresql: { name: Azure Database for PostgreSQL, provider: azure, components: [relational-db] }
@@ -105,11 +109,16 @@ products:
   azure-ddos-protection: { name: Azure DDoS Protection, provider: azure, components: [security-edge] }
   azure-devops: { name: Azure DevOps, provider: azure, components: [ci-cd] }
   azure-event-hubs: { name: Azure Event Hubs, provider: azure, components: [event-streaming] }
+  azure-functions: { name: Azure Functions, provider: azure, components: [serverless-function] }
   aks: { name: Azure Kubernetes Service(AKS), provider: azure, components: [container-orchestration] }
+  azure-load-testing: { name: Azure Load Testing, provider: azure, components: [load-testing] }
   azure-monitor: { name: Azure Monitor, provider: azure, components: [monitoring] }
   azure-playfab: { name: Azure PlayFab, provider: azure, components: [game-backend, matchmaking] }
   azure-playfab-multiplayer-servers: { name: Azure PlayFab Multiplayer Servers, provider: azure, components: [game-server-hosting] }
   azure-service-bus: { name: Azure Service Bus, provider: azure, components: [message-queue] }
+  azure-signalr-service: { name: Azure SignalR Service, provider: azure, components: [realtime-protocol] }
+  azure-sql-database-hyperscale: { name: Azure SQL Database Hyperscale, provider: azure, components: [relational-db] }
+  azure-sql-managed-instance: { name: Azure SQL Managed Instance, provider: azure, components: [relational-db] }
   azure-storage: { name: Azure Storage(ストレージアカウント), provider: azure, components: [object-storage] }
   azure-table-storage: { name: Azure Table Storage, provider: azure, components: [key-value-store] }
   azure-vmss: { name: Azure Virtual Machine Scale Sets, provider: azure, components: [vm] }
@@ -145,6 +154,7 @@ products:
   elasticsearch: { name: Elasticsearch, provider: oss, components: [search-engine] }
   envoy: { name: Envoy, provider: oss, components: [load-balancer] }
   external-dns: { name: ExternalDNS, provider: oss, components: [dns] }
+  fastapi: { name: FastAPI, provider: oss, components: [web-framework] }
   fluentd: { name: Fluentd, provider: oss, components: [logging] }
   gearman: { name: Gearman, provider: oss, components: [message-queue] }
   git: { name: Git, provider: oss, components: [version-control] }
@@ -269,7 +279,10 @@ products:
   tableau: { name: Tableau, provider: vendor, components: [analytics-bi] }
   tidb-cloud: { name: TiDB Cloud, provider: vendor, components: [distributed-sql] }
   terraform: { name: Terraform, provider: vendor, components: [iac] }
+  hashicorp-packer: { name: Packer, provider: vendor, components: [iac] }
+  hashicorp-vault: { name: Vault, provider: vendor, components: [secrets-management] }
   texas-memory-systems-ramsan: { name: Texas Memory Systems RamSan, provider: vendor, components: [storage-appliance] }
+  vmware-vsphere: { name: VMware vSphere(ESXi), provider: vendor, components: [vm, vm-live-migration] }
   vertica: { name: Vertica, provider: vendor, components: [data-warehouse] }
   # --- 自社製(各サービスの会社が作ったもの)
   cygames-porter: { name: Porter(Cygames), provider: in-house, components: [logging] }

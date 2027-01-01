@@ -1,0 +1,11 @@
+id: texas-chain-saw-massacre
+name: The Texas Chain Saw Massacre
+category: game
+genres: [game]
+summary: >
+  Gun Interactive の非対称のサバイバルホラー(2023年発売、Game Pass でも提供)。コアのチームは15人。
+  前作 Friday the 13th の発売日に12万人でサーバーが落ちた経験から、専用サーバー・マッチング・ボイスチャット・認証・プレイヤーのデータを Azure PlayFab で作った。
+timeline:
+  - year: 2023
+    event: 発売。別のサーバーの事業者から PlayFab のマルチプレイの基盤へ2か月かからず移り、動的なスケーリングを組んだ
+    snapshot: "2023"

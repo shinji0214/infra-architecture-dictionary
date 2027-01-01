@@ -1,0 +1,46 @@
+# hi-rez-studios 2023 の構成図(サイト表示用)。中身は同じフォルダの 2023.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+azure: "Azure" {
+  class: cloud
+  label.near: top-center
+  aks: "AKS 中心の基盤" {
+    class: group
+    api: "サービス\nFastAPI・Linkerd" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 123}
+  }
+  acr: "Azure Container Registry" {class: node}
+  sqlmi: "Azure SQL Managed Instance\n古い DB" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 194}
+  sqlhs: "Azure SQL Database Hyperscale\nRogue Company の負荷" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 215}
+  f1: "Azure Functions\nファイルを受ける" {class: node}
+  blob: "Azure Blob Storage" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 138}
+  eh: "Azure Event Hubs" {class: node}
+  f2: "Azure Functions\nイベントで動く" {class: node}
+  mon: "Azure Monitor\nApplication Insights" {class: node}
+}
+ops: "HashiCorp のツールと GitHub" {
+  class: group
+  tf: "Terraform\nコードは GitHub" {class: node}
+  hc: "Vault・Consul・Packer" {class: node}
+  ci: "GitHub と CI/CD のパイプライン" {class: node}
+}
+player: "プレイヤー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 77}
+gs: "ゲームサーバー\n置き場所は記事に記載なし" {class: unknown}
+kafka: "Kafka\nメッセージング\n置き場所は記事に記載なし" {class: unknown}
+dwh: "データウェアハウス\n製品名・置き場所は記事に記載なし" {class: unknown}
+
+player -> gs: "(記事に記載なし)" {class: unknown-edge}
+player -> azure.aks.api: "(記事に記載なし)" {class: unknown-edge}
+azure.aks.api -> azure.sqlmi: "(記事に記載なし)" {class: unknown-edge}
+azure.aks.api -> azure.sqlhs: "(記事に記載なし)" {class: unknown-edge}
+azure.aks.api -> kafka: "(記事に記載なし)" {class: unknown-edge}
+gs -> azure.f1: "HTTP でファイルの中身" {class: flow}
+azure.f1 -> azure.blob: "保存" {class: flow}
+azure.f1 -> azure.eh: "イベント" {class: flow}
+azure.eh -> azure.f2: "トリガー" {class: flow}
+azure.f2 -> dwh: "読み込み" {class: flow}
+azure.f1 -> azure.mon: "ログ・性能・エラー" {class: flow}
+ops.ci -> azure.aks: "ビルドを Kubernetes の環境へ上げる" {class: flow}
+azure.acr -> azure.aks.api: "デプロイ前のイメージ" {class: flow}
+ops.tf -> azure.aks: "クラスターをデプロイ" {class: flow}

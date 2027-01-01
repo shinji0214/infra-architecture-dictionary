@@ -58,13 +58,13 @@
 | [Airbnb](services/airbnb/service.yaml) | 旅行・宿泊 | 2010 / 2017 / 2022 | AWS |
 | [Stack Overflow](services/stack-overflow/service.yaml) | Q&A | 2013 / 2016 / 2025 | 自社DC → Google Cloud |
 | [GitHub](services/github/service.yaml) | 開発ツール | 2016 / 2017 / 2018 / 2021 | 自社DC |
-| [ストリートファイター6](services/street-fighter-6/service.yaml) | ゲーム(カプコン) | 2023 | Google Cloud |
+| [ストリートファイター6](services/street-fighter-6/service.yaml) | ゲーム(カプコン) | 2023 / 2025 | Google Cloud → Azure |
 | [ドラゴンボール レジェンズ](services/dragon-ball-legends/service.yaml) | ゲーム(バンダイナムコ) | 2018 | Google Cloud |
 | [NPLN(任天堂)](services/nintendo-npln/service.yaml) | ゲーム基盤(任天堂 Switch) | 2021 | Google Cloud |
 | [Pokémon GO](services/pokemon-go/service.yaml) | ゲーム(スマホ・Niantic) | 2016 / 2021 | Google Cloud |
 | [PlayStation Network](services/playstation-network/service.yaml) | ゲーム基盤(PlayStation) | 2021 | AWS |
 | [Fortnite](services/fortnite/service.yaml) | ゲーム(Epic Games) | 2018 / 2025 | AWS |
-| [Roblox](services/roblox/service.yaml) | ゲーム(Roblox) | 2023 | 自社DC |
+| [Roblox](services/roblox/service.yaml) | ゲーム(Roblox) | 2023 / 2024 / 2025 | 自社DC → 自社DC+クラウド |
 | [League of Legends](services/league-of-legends/service.yaml) | ゲーム(Riot Games) | 2016 / 2023 | 自社DC+AWS → AWS+自社DC |
 | [New World](services/new-world/service.yaml) | ゲーム(Amazon Games) | 2021 | AWS |
 | [Apex Legends](services/apex-legends/service.yaml) | ゲーム(Respawn / EA) | 2025 | AWS |
@@ -132,3 +132,11 @@
 | [24/7 Games](services/247-games/service.yaml) | ゲーム(24/7 Games) | 2025 | AWS |
 | [Jackbox Games](services/jackbox-games/service.yaml) | ゲーム(Jackbox Games) | 2025 | AWS |
 | [Crossfar](services/crossfar/service.yaml) | ゲーム(個人開発) | 2023 | AWS |
+| [RuneScape / Old School RuneScape](services/runescape/service.yaml) | ゲーム(Jagex) | 2025 | 自社DC+AWS |
+| [Evil Dead: The Game](services/evil-dead-the-game/service.yaml) | ゲーム(Saber Interactive) | 2022 | Azure |
+| [The Texas Chain Saw Massacre](services/texas-chain-saw-massacre/service.yaml) | ゲーム(Gun Interactive) | 2023 | Azure |
+| [SMITE / Rogue Company](services/hi-rez-studios/service.yaml) | ゲーム(Hi-Rez Studios) | 2023 | Azure |
+| [Live Tech Games(WordSurge・KnockOut)](services/live-tech-games/service.yaml) | ゲーム(Live Tech Games) | 2022 | Azure |
+| [Hypermonk Games の分析基盤](services/hypermonk-games/service.yaml) | ゲーム(Hypermonk Games) | 2025 | AWS |
+| [War Commander ほか(KIXEYE)](services/kixeye/service.yaml) | ゲーム(KIXEYE) | 2021 | AWS |
+| [Idle Candy](services/idle-candy/service.yaml) | ゲーム(Lazy Koala) | 2021 | AWS |

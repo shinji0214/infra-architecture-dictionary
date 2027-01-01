@@ -1,0 +1,12 @@
+id: hypermonk-games
+name: Hypermonk Games の分析基盤 Orange
+category: game
+genres: [game, racing, casual]
+platforms: [mobile]
+summary: >
+  Highway Overtake・Dyno 2 Race・Drift 2 Drag・Count and Bounce などのモバイルゲームで1億ダウンロードを超える Hypermonk Games の、社内の分析基盤 Orange。
+  AWS パートナーの Clerion と作り、SDK のデータを Amazon Kinesis で受け、DynamoDB と S3 に置いて Athena で調べる。
+timeline:
+  - year: 2025
+    event: 分析基盤 Orange。Kinesis・Lambda・SQS・EventBridge・DynamoDB・S3・Athena。S3 の階層化で約60%、DynamoDB のプロビジョンドで約50%のコストを下げた
+    snapshot: "2025"

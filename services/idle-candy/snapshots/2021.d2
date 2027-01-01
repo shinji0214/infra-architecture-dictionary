@@ -1,0 +1,19 @@
+# idle-candy 2021 の構成図(サイト表示用)。中身は同じフォルダの 2021.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  gap: "Game Analytics Pipeline\n取り込み" {class: node}
+  lake: "データレイク\n製品名は記事に記載なし" {class: unknown}
+  rec: "推薦エンジン\n製品名は記事に記載なし" {class: unknown}
+}
+game: "Idle Candy\nゲームのイベント" {class: node}
+
+game -> aws.gap: "イベント" {class: flow}
+aws.gap -> aws.lake: "保存" {class: flow}
+aws.lake -> aws.rec: "(記事に記載なし)" {class: unknown-edge}
+aws.rec -> game: "個別のオファー (届け方は記事に記載なし)" {class: unknown-edge}

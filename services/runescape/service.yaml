@@ -1,0 +1,16 @@
+id: runescape
+name: RuneScape / Old School RuneScape
+category: game
+genres: [game, mmo, rpg]
+platforms: [pc, mobile]
+summary: >
+  Jagex の MMORPG。RuneScape と Old School RuneScape は同じインフラのチーム(Infrastructure J-Mods)が運用する。
+  ゲームのワールドは地域の商用データセンターの仮想マシンで動き、Jagex アカウント・セーブ・分析などの世界共通のサービスは AWS にある。
+timeline:
+  - year: 2025
+    month: 7
+    event: ワールドは物理マシンから仮想マシン(VMware ESXi)に移り、ライブマイグレーションができる。Jagex アカウントは AWS の EKS と RDS。古いデータセンターから Tier 3 のデータセンターへ移っている途中
+    snapshot: "2025"
+  - year: 2025
+    month: 8
+    event: 3週間で43のワールドを追加。AWS Direct Connect でエッジの拠点から AWS へはみ出す仕組みを進めている(途中)

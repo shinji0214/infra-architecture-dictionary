@@ -1,0 +1,15 @@
+id: hi-rez-studios
+name: SMITE・Rogue Company(Hi-Rez Studios)
+category: game
+genres: [game, moba, shooter]
+summary: >
+  SMITE(三人称視点の MOBA)と Rogue Company(クロスプラットフォームのアリーナ型のアクションシューター)を作る Hi-Rez Studios のゲームの基盤。
+  2018年まではオンプレミスとコロケーションの Gen-1 で、Rogue Company の前に Azure の AKS と Azure SQL の Gen-2 へ移り、HashiCorp のツールで作る。
+timeline:
+  - year: 2018
+    event: 2018年まで、基盤はオンプレミスとコロケーションの施設で動く(Gen-1)
+  - year: 2020
+    event: 中心の基盤を AKS と Azure SQL に移した Gen-2 で Rogue Company を出す(最初の2か月で1,500万人)
+  - year: 2023
+    event: Gen-2 の構成(AKS・Azure SQL・HashiCorp のツール)。ゲームサーバーのファイルを集める ETL が1日約20万ファイルに
+    snapshot: "2023"
