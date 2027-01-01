@@ -135,3 +135,4 @@
 | [RuneScape / Old School RuneScape](services/runescape/service.yaml) | ゲーム(Jagex) | 2025 | 自社DC+AWS |
 | [Evil Dead: The Game](services/evil-dead-the-game/service.yaml) | ゲーム(Saber Interactive) | 2022 | Azure |
 | [The Texas Chain Saw Massacre](services/texas-chain-saw-massacre/service.yaml) | ゲーム(Gun Interactive) | 2023 | Azure |
+| [SMITE / Rogue Company](services/hi-rez-studios/service.yaml) | ゲーム(Hi-Rez Studios) | 2023 | Azure |
