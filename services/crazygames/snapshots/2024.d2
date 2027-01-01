@@ -1,0 +1,20 @@
+# crazygames 2024 の構成図(サイト表示用)。中身は同じフォルダの 2024.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  appsync: "AWS AppSync\n状態をほぼリアルタイムでそろえる" {class: node}
+  aurora: "Amazon Aurora\n通知など長く残すデータ" {class: svc; icon: ../../../site/diagram/icons/aws/rds.svg; width: 155}
+  mdb: "Amazon MemoryDB\nすぐ変わる一時的なデータ" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 168}
+}
+player: "プレイヤー\nブラウザ 既存の GraphQL のクライアント" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 220}
+redis: "Redis Cloud on AWS\n招待・オンラインの状態" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 155}
+
+player -> aws.appsync: "GraphQL・リアルタイムの更新" {class: flow}
+aws.appsync -> aws.aurora: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+aws.appsync -> aws.mdb: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+aws.appsync -> redis: "(つなぎ方は記事に記載なし)" {class: unknown-edge}

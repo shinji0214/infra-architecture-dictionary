@@ -1,0 +1,12 @@
+id: super-mega-baseball-4
+name: Super Mega Baseball 4
+category: game
+genres: [game, sports]
+platforms: [pc, console]
+summary: >
+  EA の Metalhead の野球ゲーム(2023年)。PS5・PS4・Xbox Series X|S・Xbox One・Nintendo Switch・Steam の6つでクロスプレイし、
+  1つのマルチプレイのプロトコルを Amazon GameLift・FlexMatch・CloudFormation・Lambda で支えた例。前作は super-mega-baseball-3。
+timeline:
+  - year: 2023
+    event: 世界で発売(記事は2023年6月)。6つのプラットフォームのクロスプレイ
+    snapshot: "2023"

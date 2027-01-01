@@ -1,0 +1,24 @@
+# super-mega-baseball-4 2023 の構成図(サイト表示用)。中身は同じフォルダの 2023.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  fm: "Amazon GameLift FlexMatch\n能力と地域でマッチング" {class: svc; icon: ../../../site/diagram/icons/aws/gamelift.svg; width: 187}
+  gl: "Amazon GameLift\nマスターのフリート・地域ごとのフリート" {class: svc; icon: ../../../site/diagram/icons/aws/gamelift.svg; width: 220}
+  cfn: "AWS CloudFormation" {class: node}
+  lambda: "AWS Lambda\n1つの要求で仕組みを呼ぶ" {class: svc; icon: ../../../site/diagram/icons/aws/lambda.svg; width: 162}
+  ga: "AWS Game Analytics\n信号とバックエンドの健全性" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 181}
+}
+player: "プレイヤー\nPS5・PS4・Xbox Series X|S・Xbox One・Switch・Steam\n1つのマルチプレイのプロトコル" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 220}
+qa: "QA のチーム" {class: node}
+
+player -> aws.fm: "マッチング (つなぎ方は記事に記載なし)" {class: unknown-edge}
+aws.fm -> aws.gl: "(記事に記載なし)" {class: unknown-edge}
+player -> aws.gl: "対戦 (つなぎ方は記事に記載なし)" {class: unknown-edge}
+qa -> aws.cfn: "ボタン1つ" {class: flow}
+aws.cfn -> aws.gl: "地域ごとのフリートを展開" {class: flow}
+player -> aws.lambda: "(つなぎ方は記事に記載なし)" {class: unknown-edge}

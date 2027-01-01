@@ -30,6 +30,7 @@ components:
   load-balancer: { name: ロードバランサー, group: network }
   reverse-proxy: { name: リバースプロキシ, group: network }
   cdn: { name: CDN, group: network }
+  video-streaming: { name: 動画の取り込み・配信, group: network }
   edge-cache: { name: エッジキャッシュ, group: network }
   api-gateway: { name: API ゲートウェイ, group: network }
   service-mesh: { name: サービスメッシュ, group: network }
@@ -64,6 +65,7 @@ components:
   orm: { name: ORM, group: data }
   # --- キュー・ストリーム
   message-queue: { name: メッセージキュー・Pub/Sub, group: messaging }
+  notification: { name: 通知(メール・プッシュ), group: messaging }
   event-streaming: { name: イベントストリーミング, group: messaging }
   data-pipeline: { name: データパイプライン, group: messaging }
   workflow: { name: ワークフロー, group: messaging }

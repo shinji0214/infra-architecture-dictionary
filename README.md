@@ -63,9 +63,9 @@
 | [NPLN(任天堂)](services/nintendo-npln/service.yaml) | ゲーム基盤(任天堂 Switch) | 2021 | Google Cloud |
 | [Pokémon GO](services/pokemon-go/service.yaml) | ゲーム(スマホ・Niantic) | 2016 / 2021 | Google Cloud |
 | [PlayStation Network](services/playstation-network/service.yaml) | ゲーム基盤(PlayStation) | 2021 | AWS |
-| [Fortnite](services/fortnite/service.yaml) | ゲーム(Epic Games) | 2018, 2025 | AWS |
+| [Fortnite](services/fortnite/service.yaml) | ゲーム(Epic Games) | 2018 / 2025 | AWS |
 | [Roblox](services/roblox/service.yaml) | ゲーム(Roblox) | 2023 | 自社DC |
-| [League of Legends](services/league-of-legends/service.yaml) | ゲーム(Riot Games) | 2016 | 自社DC+AWS |
+| [League of Legends](services/league-of-legends/service.yaml) | ゲーム(Riot Games) | 2016 / 2023 | 自社DC+AWS → AWS+自社DC |
 | [New World](services/new-world/service.yaml) | ゲーム(Amazon Games) | 2021 | AWS |
 | [Apex Legends](services/apex-legends/service.yaml) | ゲーム(Respawn / EA) | 2025 | AWS |
 | [VALORANT](services/valorant/service.yaml) | ゲーム(Riot Games) | 2020 | AWS |
@@ -91,7 +91,7 @@
 | [ChatGPT](services/chatgpt/service.yaml) | 生成AI(OpenAI) | 2026 | Azure |
 | [GitHub Copilot](services/github-copilot/service.yaml) | 生成AI(GitHub) | 2025 | 不明 |
 | [Character.AI](services/character-ai/service.yaml) | 生成AI(Character.AI) | 2024 | Google Cloud |
-| [Dead by Daylight](services/dead-by-daylight/service.yaml) | ゲーム(Behaviour Interactive) | 2016 / 2019 | 不明 → AWS |
+| [Dead by Daylight](services/dead-by-daylight/service.yaml) | ゲーム(Behaviour Interactive) | 2016 / 2019 / 2020 | 不明 → AWS |
 | [Microsoft Flight Simulator](services/microsoft-flight-simulator/service.yaml) | ゲーム(Asobo Studio / Xbox Game Studios) | 2020 | Azure |
 | [Forza Horizon 5](services/forza-horizon-5/service.yaml) | ゲーム(Playground Games / Xbox Game Studios) | 2021 | Azure |
 | [Guild Wars 2](services/guild-wars-2/service.yaml) | ゲーム(ArenaNet) | 2017 / 2020 | 自社DC + AWS → AWS |
@@ -112,5 +112,23 @@
 | [IDOLY PRIDE](services/idoly-pride/service.yaml) | ゲーム(QualiArts) | 2022 | Google Cloud |
 | [Dawn of Titans](services/dawn-of-titans/service.yaml) | ゲーム(NaturalMotion) | 2021 | AWS |
 | [EA app のパッチ配信](services/ea-app-patching/service.yaml) | ゲーム基盤(Electronic Arts) | 2024 | AWS |
-| [LoL Esports の放送用統計](services/lol-esports-stats/service.yaml) | eスポーツ(Riot Games) | 2023, 2024 | AWS |
+| [LoL Esports の放送用統計](services/lol-esports-stats/service.yaml) | eスポーツ(Riot Games) | 2023 / 2024 | AWS |
 | [Marauders](services/marauders/service.yaml) | ゲーム(Small Impact Games) | 2022 | AWS |
+| [Amazon Game Studios の共通認証](services/amazon-games-auth/service.yaml) | ゲーム基盤(Amazon Game Studios) | 2025 | AWS |
+| [Super Mega Baseball 3](services/super-mega-baseball-3/service.yaml) | ゲーム(Metalhead Software) | 2020 | AWS |
+| [Ankama のゲーム分析基盤(DOFUS ほか)](services/ankama-analytics/service.yaml) | ゲーム(Ankama) | 2021 | AWS |
+| [Azur Games のゲーム分析基盤](services/azur-games-analytics/service.yaml) | ゲーム(Azur Games) | 2023 / 2024 | 自社DC → AWS |
+| [CrazyGames](services/crazygames/service.yaml) | ゲーム基盤(CrazyGames) | 2024 | AWS |
+| [Dream11](services/dream11/service.yaml) | ゲーム(Dream11) | 2023 | AWS |
+| [Gearbox の開発環境(Perforce)](services/gearbox-perforce/service.yaml) | ゲーム開発(Gearbox Entertainment) | 2020 | AWS |
+| [Games24x7 のプッシュ通知](services/games24x7/service.yaml) | ゲーム(Games24x7) | 2024 | AWS |
+| [Minecraft Earth](services/minecraft-earth/service.yaml) | ゲーム(Mojang / Microsoft) | 2019 | Azure |
+| [Super Mega Baseball 4](services/super-mega-baseball-4/service.yaml) | ゲーム(EA / Metalhead) | 2023 | AWS |
+| [うたわれるもの ロストフラグ](services/utawarerumono-lost-flag/service.yaml) | ゲーム(アクアプラス / トーセ) | 2020 | Google Cloud |
+| [AFTERLOST - 消滅都市](services/afterlost/service.yaml) | ゲーム(グリー) | 2019 | Google Cloud |
+| [Rival Peak](services/rival-peak/service.yaml) | ゲーム(Genvid) | 2022 | AWS |
+| [DeNA のゲームサーバー基盤(Takasho)](services/dena-takasho/service.yaml) | ゲーム基盤(DeNA) | 2022 | Google Cloud |
+| [GREE の共通基盤 GameLib](services/gree-gamelib/service.yaml) | ゲーム基盤(グリー) | 2016 / 2020 | AWS |
+| [24/7 Games](services/247-games/service.yaml) | ゲーム(24/7 Games) | 2025 | AWS |
+| [Jackbox Games](services/jackbox-games/service.yaml) | ゲーム(Jackbox Games) | 2025 | AWS |
+| [Crossfar](services/crossfar/service.yaml) | ゲーム(個人開発) | 2023 | AWS |

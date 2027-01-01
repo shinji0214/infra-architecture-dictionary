@@ -1,0 +1,22 @@
+id: gree-gamelib
+name: GREE の共通基盤 GameLib
+category: game
+genres: [game, game-platform]
+summary: >
+  グリーグループの複数のゲームが使う、販売商品・ID・規約を一元管理する共通基盤 GameLib。2014年にオンプレミスで始め、2016年に AWS へ移り、
+  2017年に AP・US・EU へ広げ、2019年に過去のトランザクションのアーカイブを S3 と Athena へ、2020年に US と EU を統合した。
+timeline:
+  - year: 2014
+    event: オンプレミスの環境で運用を始める
+  - year: 2016
+    event: AWS へ移行し、ほかのパブリッシャー向けの環境も作る。DB は EC2 上の MySQL
+    snapshot: "2016"
+  - year: 2017
+    event: AP・US・EU へ展開
+  - year: 2019
+    event: 過去のトランザクションのアーカイブを、EC2 上の MySQL(ARCHIVE エンジン)から S3 と Athena へ
+  - year: 2020
+    event: US と EU の環境を統合し、動的なスケーリングを入れる
+    snapshot: "2020"
+  - year: 2025
+    event: Kubernetes をもとにした次世代の環境を作る(中身は資料に記載なし)

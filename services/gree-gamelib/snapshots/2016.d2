@@ -1,0 +1,16 @@
+# gree-gamelib 2016 の構成図(サイト表示用)。中身は同じフォルダの 2016.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  gl: "GameLib\n販売商品・ID・規約の一元管理\nEC2" {class: svc; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 195}
+  db: "MySQL\nEC2 上" {class: svc; icon: ../../../site/diagram/icons/aws/ec2.svg}
+}
+games: "グリーグループのゲーム\nほかのパブリッシャー" {class: node}
+
+games -> aws.gl: "(つなぎ方は資料の文字からは不明)" {class: unknown-edge}
+aws.gl -> aws.db: "(資料の文字からは不明)" {class: unknown-edge}

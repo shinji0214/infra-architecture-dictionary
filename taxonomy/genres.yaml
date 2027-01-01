@@ -23,6 +23,7 @@ genres:
   rpg: { name: RPG, parent: game }
   action: { name: アクション, parent: game }
   racing: { name: レース, parent: game }
+  sports: { name: スポーツ, parent: game }
   party: { name: パーティー, parent: game }
   rhythm: { name: リズム, parent: game }
   casual: { name: カジュアル, parent: game }

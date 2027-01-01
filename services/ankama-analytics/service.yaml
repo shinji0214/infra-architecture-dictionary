@@ -1,0 +1,11 @@
+id: ankama-analytics
+name: Ankama のゲーム分析基盤(DOFUS ほか)
+category: game
+genres: [game, mmo]
+summary: >
+  DOFUS・WAKFU などを出す Ankama が、MySQL から Vertica に写して行っていたゲームのイベントの分析を、Amazon Redshift と Amazon S3 に移した例。
+  ゲームの構成ではなく、複数のタイトルで使う分析の基盤。
+timeline:
+  - year: 2021
+    event: AWS の記事(2021年2月)の時点。ゲームのイベントを Redshift に、古いデータを S3 に置く(移した年は記事に記載なし)
+    snapshot: "2021"

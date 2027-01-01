@@ -28,9 +28,11 @@ products:
   amazon-eventbridge: { name: Amazon EventBridge, provider: aws, components: [event-streaming] }
   aws-glue: { name: AWS Glue, provider: aws, components: [data-pipeline] }
   amazon-gamelift-flexmatch: { name: Amazon GameLift FlexMatch, provider: aws, components: [matchmaking] }
+  amazon-gamelift-streams: { name: Amazon GameLift Streams, provider: aws, components: [game-server-hosting, video-streaming] }
   amazon-gamelift: { name: Amazon GameLift(Servers), provider: aws, components: [game-server-hosting] }
   amazon-kinesis-data-streams: { name: Amazon Kinesis Data Streams, provider: aws, components: [event-streaming] }
   amazon-lumberyard: { name: Amazon Lumberyard, provider: aws, components: [game-engine] }
+  amazon-memorydb: { name: Amazon MemoryDB, provider: aws, components: [cache, key-value-store] }
   amazon-msk: { name: Amazon MSK, provider: aws, components: [event-streaming] }
   amazon-opensearch-service: { name: Amazon OpenSearch Service, provider: aws, components: [search-engine] }
   amazon-quicksight: { name: Amazon QuickSight, provider: aws, components: [analytics-bi] }
@@ -39,6 +41,7 @@ products:
   amazon-route53: { name: Amazon Route 53, provider: aws, components: [dns] }
   amazon-s3: { name: Amazon S3, provider: aws, components: [object-storage] }
   amazon-sagemaker: { name: Amazon SageMaker, provider: aws, components: [ml-platform] }
+  amazon-ses: { name: Amazon SES, provider: aws, components: [notification] }
   amazon-sns: { name: Amazon SNS, provider: aws, components: [message-queue] }
   amazon-sqs: { name: Amazon SQS, provider: aws, components: [message-queue] }
   amazon-vpc: { name: Amazon VPC, provider: aws, components: [virtual-network] }
@@ -48,8 +51,11 @@ products:
   aws-codebuild: { name: AWS CodeBuild, provider: aws, components: [ci-cd] }
   aws-codedeploy: { name: AWS CodeDeploy, provider: aws, components: [ci-cd] }
   aws-codepipeline: { name: AWS CodePipeline, provider: aws, components: [ci-cd] }
+  aws-datasync: { name: AWS DataSync, provider: aws, components: [migration-tool] }
+  aws-elemental-medialive: { name: AWS Elemental MediaLive, provider: aws, components: [video-streaming] }
   aws-elastic-beanstalk: { name: AWS Elastic Beanstalk, provider: aws, components: [paas] }
   aws-fargate: { name: AWS Fargate, provider: aws, components: [container] }
+  aws-game-analytics-pipeline: { name: Game Analytics Pipeline(AWS のソリューション), provider: aws, components: [data-pipeline] }
   aws-game-backend-framework: { name: AWS Game Backend Framework, provider: aws, components: [game-backend] }
   aws-iam-identity-center: { name: AWS IAM Identity Center, provider: aws, components: [identity-access] }
   aws-lambda: { name: AWS Lambda, provider: aws, components: [serverless-function] }
@@ -57,6 +63,7 @@ products:
   aws-shield: { name: AWS Shield Advanced, provider: aws, components: [security-edge] }
   aws-step-functions: { name: AWS Step Functions, provider: aws, components: [workflow] }
   elastic-load-balancing: { name: Elastic Load Balancing(ELB/ALB), provider: aws, components: [load-balancer] }
+  aws-waf: { name: AWS WAF, provider: aws, components: [security-edge] }
   aws-game-server-wrapper: { name: Game Server Wrapper(GameLift), provider: aws, components: [game-server-hosting] }
   # --- Google Cloud
   alloydb: { name: AlloyDB for PostgreSQL, provider: gcp, components: [relational-db] }
@@ -68,6 +75,7 @@ products:
   cloud-build: { name: Cloud Build, provider: gcp, components: [ci-cd] }
   cloud-cdn: { name: Cloud CDN, provider: gcp, components: [cdn] }
   cloud-datastore: { name: Cloud Datastore(Firestore in Datastore mode), provider: gcp, components: [document-db] }
+  cloud-dns: { name: Cloud DNS, provider: gcp, components: [dns] }
   cloud-functions: { name: Cloud Functions, provider: gcp, components: [serverless-function] }
   cloud-load-balancing: { name: Cloud Load Balancing, provider: gcp, components: [load-balancer] }
   cloud-logging: { name: Cloud Logging, provider: gcp, components: [logging] }
@@ -112,6 +120,7 @@ products:
   agones: { name: Agones, provider: oss, components: [game-server-hosting] }
   activerecord: { name: Active Record, provider: oss, components: [orm] }
   argo-cd: { name: Argo CD, provider: oss, components: [ci-cd] }
+  apache-airflow: { name: Apache Airflow, provider: oss, components: [workflow, data-pipeline] }
   apache-cassandra: { name: Apache Cassandra, provider: oss, components: [wide-column-db] }
   apache-http-server: { name: Apache HTTP Server, provider: oss, components: [app-server] }
   apache-kafka: { name: Apache Kafka, provider: oss, components: [event-streaming] }
@@ -123,6 +132,7 @@ products:
   calico: { name: Calico, provider: oss, components: [container-network] }
   celery: { name: Celery, provider: oss, components: [message-queue] }
   chef: { name: Chef, provider: oss, components: [config-management] }
+  clickhouse: { name: ClickHouse, provider: oss, components: [data-warehouse] }
   cluster-autoscaler: { name: Cluster Autoscaler, provider: oss, components: [autoscaling] }
   consul: { name: Consul, provider: oss, components: [coordination] }
   coturn: { name: coturn(STUN/TURN), provider: oss, components: [relay-server] }
@@ -134,6 +144,7 @@ products:
   dropwizard: { name: Dropwizard, provider: oss, components: [web-framework] }
   elasticsearch: { name: Elasticsearch, provider: oss, components: [search-engine] }
   envoy: { name: Envoy, provider: oss, components: [load-balancer] }
+  external-dns: { name: ExternalDNS, provider: oss, components: [dns] }
   fluentd: { name: Fluentd, provider: oss, components: [logging] }
   gearman: { name: Gearman, provider: oss, components: [message-queue] }
   git: { name: Git, provider: oss, components: [version-control] }
@@ -148,6 +159,8 @@ products:
   jenkins: { name: Jenkins, provider: oss, components: [ci-cd] }
   kibana: { name: Kibana, provider: oss, components: [logging] }
   karpenter: { name: Karpenter, provider: oss, components: [autoscaling] }
+  istio: { name: Istio, provider: oss, components: [service-mesh] }
+  kong: { name: Kong, provider: oss, components: [api-gateway] }
   kubecost: { name: Kubecost, provider: oss, components: [monitoring] }
   kustomize: { name: Kustomize, provider: oss, components: [config-management] }
   kops: { name: kops, provider: oss, components: [iac] }
@@ -162,6 +175,7 @@ products:
   mariadb: { name: MariaDB, provider: oss, components: [relational-db] }
   membase: { name: Membase, provider: oss, components: [key-value-store] }
   memcached: { name: Memcached, provider: oss, components: [cache] }
+  minio: { name: MinIO, provider: oss, components: [object-storage] }
   mongodb: { name: MongoDB, provider: oss, components: [document-db] }
   munin: { name: Munin, provider: oss, components: [monitoring] }
   mysql: { name: MySQL, provider: oss, components: [relational-db] }
@@ -199,6 +213,7 @@ products:
   thanos: { name: Thanos, provider: oss, components: [monitoring] }
   twemproxy: { name: twemproxy, provider: oss, components: [db-proxy] }
   unicorn: { name: Unicorn, provider: oss, components: [app-server] }
+  vuejs: { name: Vue.js, provider: oss, components: [frontend-framework] }
   vitess: { name: Vitess, provider: oss, components: [db-proxy, sharding] }
   websocket: { name: WebSocket, provider: oss, components: [realtime-protocol] }
   xmpp: { name: XMPP, provider: oss, components: [realtime-protocol] }
@@ -208,6 +223,7 @@ products:
   adjust: { name: Adjust, provider: vendor, components: [analytics-bi] }
   aspnet: { name: ASP.NET MVC / .NET, provider: vendor, components: [web-framework] }
   cisco-network: { name: Cisco のネットワーク機器, provider: vendor, components: [network-hardware] }
+  clickhouse-cloud: { name: ClickHouse Cloud, provider: vendor, components: [data-warehouse] }
   cloudflare: { name: Cloudflare, provider: vendor, components: [cdn, security-edge] }
   circleci: { name: CircleCI, provider: vendor, components: [ci-cd] }
   cloudsmith: { name: Cloudsmith, provider: vendor, components: [artifact-repository] }
@@ -238,18 +254,23 @@ products:
   octopus-deploy: { name: Octopus Deploy, provider: vendor, components: [ci-cd] }
   okta: { name: Okta, provider: vendor, components: [identity-access] }
   openai-llm: { name: OpenAI のモデル, provider: vendor, components: [llm] }
+  perforce: { name: Perforce(Helix Core), provider: vendor, components: [version-control] }
   pagerduty: { name: PagerDuty, provider: vendor, components: [alerting] }
   pingdom: { name: Pingdom, provider: vendor, components: [monitoring] }
+  photon-bolt: { name: Photon Bolt, provider: vendor, components: [realtime-protocol] }
   pragma: { name: Pragma, provider: vendor, components: [game-backend, matchmaking] }
   rackspace: { name: Rackspace, provider: vendor, components: [cloud-platform] }
+  redis-cloud: { name: Redis Cloud, provider: vendor, components: [cache] }
   sailpoint: { name: SailPoint, provider: vendor, components: [identity-access] }
   sentry: { name: Sentry, provider: vendor, components: [error-tracking] }
   snowflake: { name: Snowflake, provider: vendor, components: [data-warehouse] }
   sql-server: { name: SQL Server, provider: vendor, components: [relational-db] }
   ibm-storwize-v5000: { name: Storwize V5000, provider: vendor, components: [storage-appliance] }
+  tableau: { name: Tableau, provider: vendor, components: [analytics-bi] }
   tidb-cloud: { name: TiDB Cloud, provider: vendor, components: [distributed-sql] }
   terraform: { name: Terraform, provider: vendor, components: [iac] }
   texas-memory-systems-ramsan: { name: Texas Memory Systems RamSan, provider: vendor, components: [storage-appliance] }
+  vertica: { name: Vertica, provider: vendor, components: [data-warehouse] }
   # --- 自社製(各サービスの会社が作ったもの)
   cygames-porter: { name: Porter(Cygames), provider: in-house, components: [logging] }
   cygames-stalker: { name: Stalker(Cygames), provider: in-house, components: [logging] }

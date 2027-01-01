@@ -1,0 +1,19 @@
+# azur-games-analytics 2024 の構成図(サイト表示用)。中身は同じフォルダの 2024.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  rds: "Amazon RDS\n補助の DB" {class: svc; icon: ../../../site/diagram/icons/aws/rds.svg; width: 82}
+  af: "Airflow\n新しい ETL\n動く場所は記事に記載なし" {class: unknown}
+  s3: "Amazon S3" {class: svc; icon: ../../../site/diagram/icons/aws/s3.svg; width: 75}
+}
+games: "ゲーム\nStack Ball 3D など" {class: node}
+ch: "ClickHouse Cloud\n約120TB のテレメトリー\nClickHouse 社のマネージドサービス" {class: svc; icon: ../../../site/diagram/icons/generic/database.svg; width: 220}
+
+games -> ch: "テレメトリー (集め方は記事に記載なし)" {class: unknown-edge}
+aws.af -> ch: "ETL (つなぎ方は記事に記載なし)" {class: unknown-edge}
+aws.af -> aws.s3: "ストレージ" {class: flow}

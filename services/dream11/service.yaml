@@ -1,0 +1,12 @@
+id: dream11
+name: Dream11
+category: game
+genres: [game, sports]
+platforms: [mobile, web]
+summary: >
+  利用者1億9,000万人超のインドのファンタジースポーツ Dream11。複数のサービス(テナント)で共用するマルチテナントの認証サービスを、
+  Amazon EKS・Kong・Aurora・RDS・ElastiCache で作った例。
+timeline:
+  - year: 2023
+    event: AWS の記事(2023年11月)の時点。EKS のマルチテナントの認証サービス
+    snapshot: "2023"

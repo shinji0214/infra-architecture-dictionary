@@ -1,0 +1,15 @@
+id: utawarerumono-lost-flag
+name: うたわれるもの ロストフラグ
+category: game
+genres: [game, rpg]
+platforms: [mobile]
+summary: >
+  アクアプラスとトーセのスマートフォン向け RPG(2019年11月リリース)。ユーザー対戦の機能をあえて省き、GKE のゲームサーバーと管理サーバー、
+  Cloud SQL・Memorystore、Cloud CDN と Cloud Storage のアセット配信という、オーソドックスな構成を Google Cloud で組んだ例。
+timeline:
+  - year: 2019
+    month: 11
+    event: リリース
+  - year: 2020
+    event: Google Cloud の記事(2020年11月)の時点。600万ダウンロードに近づく
+    snapshot: "2020"

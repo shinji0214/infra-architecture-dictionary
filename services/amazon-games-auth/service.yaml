@@ -1,0 +1,11 @@
+id: amazon-games-auth
+name: Amazon Game Studios の共通認証(Federated Token Service)
+category: game
+genres: [game, game-platform]
+summary: >
+  Amazon Game Studios が Lost Ark・New World: Aeternum・THRONE AND LIBERTY などで使う認証の基盤。Steam・PlayStation・Xbox・Nintendo・Luna などの
+  プラットフォームのトークンを確かめて、共通の JWT に替える。ゲームの構成そのもの(new-world)とは別の、複数タイトルで共有する仕組み。
+timeline:
+  - year: 2025
+    event: AWS の記事(2025年11月)の時点。CloudFront・WAF・ALB・EC2 の Federated Token Service と、DynamoDB のアカウント連携
+    snapshot: "2025"

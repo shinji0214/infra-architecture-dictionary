@@ -1,0 +1,18 @@
+# crossfar 2023 の構成図(サイト表示用)。中身は同じフォルダの 2023.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  gl: "Amazon GameLift\nゲームサーバー\n地域を簡単に足せる" {class: svc; icon: ../../../site/diagram/icons/aws/gamelift.svg; width: 129}
+  lambda: "AWS Lambda\nAPI" {class: svc; icon: ../../../site/diagram/icons/aws/lambda.svg; width: 82}
+  db: "DB\nEC2 上と読める RDS へ移す予定" {class: svc; icon: ../../../site/diagram/icons/aws/rds.svg; width: 205}
+}
+player: "プレイヤー\nSteam" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 77}
+
+player -> aws.gl: "対戦 (つなぎ方は記事に記載なし)" {class: unknown-edge}
+player -> aws.lambda: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+aws.lambda -> aws.db: "(記事に記載なし)" {class: unknown-edge}

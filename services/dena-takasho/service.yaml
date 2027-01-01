@@ -1,0 +1,11 @@
+id: dena-takasho
+name: DeNA のゲームサーバー基盤(Takasho)
+category: game
+genres: [game, game-platform]
+summary: >
+  DeNA の社内の Go のゲームサーバーのフレームワーク Takasho を使ったタイトルの開発・運用の例(タイトル名は資料になし)。Go と gRPC の API を GKE で動かし、
+  データは Cloud Spanner。開発環境へのデプロイは CI/CD のツールで GitOps ライクな流れを作った(ツールの一覧に CircleCI・Jenkins・Argo CD)。
+timeline:
+  - year: 2022
+    event: DeNA TechCon 2022(2022年3月)の講演の時点。GKE・Spanner・Argo CD の構成
+    snapshot: "2022"

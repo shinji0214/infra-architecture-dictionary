@@ -1,0 +1,37 @@
+# dream11 2023 の構成図(サイト表示用)。中身は同じフォルダの 2023.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド 1つのリージョン" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  eks: "Amazon EKS 2つのクラスター\nALB 内部向け・インターネット向け Istio HPA" {
+    class: group
+    auth: "認証サービス" {class: node}
+  }
+  r53: "Amazon Route 53\n重みづけ ExternalDNS" {class: svc; icon: ../../../site/diagram/icons/aws/route53.svg; width: 148}
+  gw: "クライアントゲートウェイの群" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 194}
+  kong: "Kong" {class: node}
+  reg: "登録サービス\nスキーマの検証\n動く場所は記事に記載なし" {class: unknown}
+  aurora: "Amazon Aurora\nテナントの情報と設定" {class: svc; icon: ../../../site/diagram/icons/aws/rds.svg; width: 142}
+  rds: "Amazon RDS\nトークン" {class: svc; icon: ../../../site/diagram/icons/aws/rds.svg; width: 82}
+  cache: "Amazon ElastiCache\n設定とトークンのキャッシュ" {class: svc; icon: ../../../site/diagram/icons/aws/elasticache.svg; width: 181}
+}
+user: "ユーザー\nテナント ID と認証情報" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 157}
+admin: "テナントの登録\nWeb の画面・CLI" {class: node}
+notify: "通知サービス\nプラットフォームかユーザー側\nOTP を送る" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 194}
+tus: "テナントのユーザーサービス\nユーザーの情報と認可" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 181}
+
+user -> aws.gw: "ログイン" {class: flow}
+aws.r53 -> aws.gw: "(並び方は記事に記載なし)" {class: unknown-edge}
+aws.gw -> aws.kong: "(並び方は本文の手順より)" {class: flow}
+aws.kong -> aws.eks.auth: "振り分け" {class: flow}
+aws.eks.auth -> aws.aurora: "テナントの設定" {class: flow}
+aws.eks.auth -> aws.cache: "キャッシュ" {class: flow}
+aws.eks.auth -> notify: "OTP" {class: flow}
+aws.eks.auth -> tus: "ユーザーの情報と認可" {class: flow}
+aws.eks.auth -> aws.rds: "トークンを保存" {class: flow}
+admin -> aws.reg: "登録" {class: flow}
+aws.reg -> aws.aurora: "テナントの情報" {class: flow}

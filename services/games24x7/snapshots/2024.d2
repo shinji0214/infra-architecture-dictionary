@@ -1,0 +1,30 @@
+# games24x7 2024 の構成図(サイト表示用)。中身は同じフォルダの 2024.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  sfn: "AWS Step Functions Distributed Map" {
+    class: group
+    filter: "Lambda\nS3 Select で絞り込み" {class: svc; icon: ../../../site/diagram/icons/aws/lambda.svg; width: 147}
+    worker: "Lambda のワーカー\n同時実行数に上限" {class: svc; icon: ../../../site/diagram/icons/aws/lambda.svg; width: 126}
+  }
+  trig: "Amazon API Gateway のエンドポイント\nAmazon EventBridge Scheduler" {class: svc; icon: ../../../site/diagram/icons/aws/api-gateway.svg; width: 220}
+  db: "MongoDB・MySQL\nEC2 で自前で管理" {class: svc; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 118}
+  exp: "データエクスポーター\nCSV を分割" {class: node}
+  s3: "Amazon S3\n元のデータ・絞ったデータ・レポート" {class: svc; icon: ../../../site/diagram/icons/aws/s3.svg; width: 220}
+  agg: "まとめの Lambda\n1つのファイルと署名つき URL" {class: svc; icon: ../../../site/diagram/icons/aws/lambda.svg; width: 190}
+}
+push: "端末への配信\nサービスは記事に記載なし" {class: unknown}
+
+aws.trig -> aws.sfn: "動かす" {class: flow}
+aws.db -> aws.exp: {class: flow}
+aws.exp -> aws.s3: "チャンク" {class: flow}
+aws.s3 -> aws.sfn.filter: {class: flow}
+aws.sfn.filter -> aws.s3: "絞ったデータ" {class: flow}
+aws.sfn.worker -> push: "通知を送る" {class: flow}
+aws.sfn.worker -> aws.s3: "レポート" {class: flow}
+aws.agg -> aws.s3: "まとめたファイル" {class: flow}

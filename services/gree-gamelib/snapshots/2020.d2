@@ -1,0 +1,20 @@
+# gree-gamelib 2020 の構成図(サイト表示用)。中身は同じフォルダの 2020.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+aws: "AWS クラウド AP と US EU は US に統合" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  gl: "GameLib\nEC2 動的なスケーリング\nアプリ単位のアクセス制御・bot の自動 BAN" {class: svc-changed; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 220}
+  db: "MySQL\nEC2 上" {class: svc; icon: ../../../site/diagram/icons/aws/ec2.svg}
+  s3: "Amazon S3\n過去のトランザクションのアーカイブ" {class: svc-changed; icon: ../../../site/diagram/icons/aws/s3.svg; width: 220}
+  athena: "Amazon Athena" {class: svc-changed; icon: ../../../site/diagram/icons/aws/athena.svg; width: 103}
+}
+games: "グリーグループのゲーム\nほかのパブリッシャー" {class: node}
+
+games -> aws.gl: "(つなぎ方は資料の文字からは不明)" {class: unknown-edge}
+aws.gl -> aws.db: "(資料の文字からは不明)" {class: unknown-edge}
+aws.db -> aws.s3: "アーカイブ (移し方は資料の文字からは不明)" {class: unknown-edge}
+aws.athena -> aws.s3: "問い合わせ (製品の仕組みとして)" {class: flow}

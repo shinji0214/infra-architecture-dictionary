@@ -1,0 +1,15 @@
+id: afterlost
+name: AFTERLOST - 消滅都市
+category: game
+genres: [game]
+platforms: [mobile]
+summary: >
+  グリーのスマートフォン向けゲーム(2019年6月サービス開始)。2018年春にコンテナで開発を始め、秋から GKE に移し、
+  それまでの作品で3リージョンに置いていた環境を、東京リージョンだけで全世界をまかなう形にした例。
+timeline:
+  - year: 2018
+    event: 春にコンテナで開発を始め(最初は別のコンテナオーケストレーションのサービス)、秋ごろから GKE で開発
+  - year: 2019
+    month: 6
+    event: サービス開始。1〜2月に本番の環境がほぼ完成
+    snapshot: "2019"

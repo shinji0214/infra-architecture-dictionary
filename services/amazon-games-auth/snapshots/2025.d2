@@ -1,0 +1,35 @@
+# amazon-games-auth 2025 の構成図(サイト表示用)。中身は同じフォルダの 2025.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  cf: "Amazon CloudFront\n入口" {class: svc; icon: ../../../site/diagram/icons/aws/cloudfront.svg; width: 131}
+  waf: "AWS WAF・AWS Shield\n地域の制限・攻撃・DDoS\n秘密のヘッダーを確認" {class: node}
+  sm: "AWS Secrets Manager\n秘密を7日ごとに更新" {class: node}
+  alb: "Application Load Balancer\nプレウォーム" {class: node}
+  fts: "Federated Token Service\nEC2 Auto Scaling グループ" {class: svc; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 183}
+  apigw: "Amazon API Gateway\nOpenID の設定と鍵" {class: svc; icon: ../../../site/diagram/icons/aws/api-gateway.svg; width: 138}
+  fas: "Federated Account Service" {class: node}
+  ids: "Identity Service\nシャドウアカウント" {class: node}
+  ddb: "Amazon DynamoDB\npersona_mapping・account_federation_mapping" {class: svc; icon: ../../../site/diagram/icons/aws/dynamodb.svg; width: 220}
+}
+game: "ゲーム\nLost Ark・New World・THRONE AND LIBERTY など" {class: node}
+plat: "各プラットフォームの検証エンドポイント\nSteam・PlayStation・Xbox・Nintendo・Luna など" {class: node}
+mod: "モデレーションのサービス\n罰則・BAN" {class: node}
+
+game -> aws.cf: "プラットフォームのトークン" {class: flow}
+aws.cf -> aws.waf: {class: flow}
+aws.sm -> aws.waf: "秘密のヘッダー (渡し方は記事に記載なし)" {class: unknown-edge}
+aws.waf -> aws.alb: {class: flow}
+aws.alb -> aws.fts: {class: flow}
+aws.fts -> plat: "トークンを確かめる" {class: flow}
+aws.fts -> mod: "BAN を確認" {class: flow}
+aws.fts -> aws.apigw: "OpenID の設定と鍵" {class: flow}
+aws.fts -> aws.fas: "GetOrCreateFederationAccount" {class: flow}
+aws.fas -> aws.ids: "CreateShadowAccount" {class: flow}
+aws.fas -> aws.ddb: "(どちらが読み書きするかは記事に記載なし)" {class: unknown-edge}
+aws.fts -> game: "共通の JWT" {class: flow}

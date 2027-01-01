@@ -1,0 +1,11 @@
+id: rival-peak
+name: Rival Peak
+category: game
+genres: [game]
+summary: >
+  Genvid の、AI が操る12人の出場者を視聴者が応援する、Facebook で見るライブのシミュレーション番組。EC2 の G4 でシミュレーションの描画と動画のエンコードを行い、
+  AWS Elemental MediaLive で配信を取り込み、イベントは WebSocket で視聴者の画面に届けた例。
+timeline:
+  - year: 2022
+    event: AWS の記事(2022年5月)の時点の説明。配信の時期は記事に記載なし
+    snapshot: "2022"

@@ -2,7 +2,7 @@ id: dead-by-daylight
 name: Dead by Daylight
 category: game
 genres: [game]
-platforms: [pc, console]
+platforms: [pc, console, mobile]
 summary: >
   Behaviour Interactive の非対称対戦ホラー(殺人鬼1人対生存者4人)。2016年は殺人鬼側の PC がホストになる
   listen server 方式で、バックエンドもなかった。コンソールへの展開と成長に合わせて、Amazon GameLift の専用サーバーと
@@ -14,3 +14,6 @@ timeline:
   - year: 2019
     event: 専用サーバーを Amazon GameLift に置き、自前のバックエンドとデータ基盤を AWS で動かす(記事時点。移った時期は記事に記載なし)
     snapshot: "2019"
+  - year: 2020
+    event: クロスプレイ・クロスフレンド(8月)・クロスプログレッション(Steam と Stadia)。GameLift の専用サーバーを各プラットフォームの中立な中継に、DynamoDB Streams と Lambda で友達の検索
+    snapshot: "2020"

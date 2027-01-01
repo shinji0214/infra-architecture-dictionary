@@ -1,0 +1,11 @@
+id: games24x7
+name: Games24x7(ラミー・ファンタジースポーツ・ポーカー)
+category: game
+genres: [game, sports]
+summary: >
+  プレイヤー1億人超のインドのゲーム会社 Games24x7(ラミー・ファンタジースポーツ・ポーカー)が、1日50回を超えるプッシュ通知のキャンペーンを、
+  AWS Step Functions と AWS Lambda のサーバーレスの仕組みで配り、3,000万件超を4〜5分で送れるようにした例。
+timeline:
+  - year: 2024
+    event: AWS の記事(2024年1月)の時点。Step Functions の Distributed Map と Lambda でプッシュ通知を配る
+    snapshot: "2024"

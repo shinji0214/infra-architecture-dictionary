@@ -1,0 +1,14 @@
+id: 247-games
+name: 24/7 Games
+category: game
+genres: [game, casual]
+platforms: [web, mobile]
+summary: >
+  2007年の Flash のソリティアから始まった、270本を超える無料のブラウザゲームのサイト(今は HTML5)。2012年から AWS で動かし、
+  ゲームを S3 に置いて Route 53 で名前を引き、CloudFront で配る、静的なファイルの配信の例。
+timeline:
+  - year: 2012
+    event: AWS で動かし始める
+  - year: 2025
+    event: AWS の記事(2025年9月)の時点。S3・Route 53・CloudFront で配り、Kindle Fire 向けのアプリも出した
+    snapshot: "2025"
