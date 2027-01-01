@@ -1,0 +1,26 @@
+# texas-chain-saw-massacre 2023 の構成図(サイト表示用)。中身は同じフォルダの 2023.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+azure: "Azure PlayFab" {
+  class: cloud
+  label.near: top-center
+  auth: "認証 クロスプラットフォーム\nプレイヤーのデータ・経済" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 188}
+  mm: "Matching Lobby\nレベル・時間・範囲" {class: node}
+  party: "Party\nボイスとテキストのチャット" {class: node}
+  mps: "Multiplayer Servers\n専用サーバー 動的なスケーリング" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 214}
+  cs: "CloudScript\n経済の検証・自動化" {class: node}
+  tel: "テレメトリー\nExplorer で KQL" {class: node}
+  news: "Title News・セグメント" {class: node}
+}
+player: "プレイヤー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 77}
+azsvc: "Azure のサービス\n名前は記事に記載なし" {class: unknown}
+
+player -> azure.auth: {class: flow}
+player -> azure.mm: {class: flow}
+player -> azure.party: {class: flow}
+azure.mm -> azure.mps: "(記事に記載なし)" {class: unknown-edge}
+player -> azure.mps: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+azure.cs -> azsvc: "接続" {class: flow}
+player -> azure.tel: "(記事に記載なし)" {class: unknown-edge}

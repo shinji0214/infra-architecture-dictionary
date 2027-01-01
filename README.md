@@ -134,3 +134,4 @@
 | [Crossfar](services/crossfar/service.yaml) | ゲーム(個人開発) | 2023 | AWS |
 | [RuneScape / Old School RuneScape](services/runescape/service.yaml) | ゲーム(Jagex) | 2025 | 自社DC+AWS |
 | [Evil Dead: The Game](services/evil-dead-the-game/service.yaml) | ゲーム(Saber Interactive) | 2022 | Azure |
+| [The Texas Chain Saw Massacre](services/texas-chain-saw-massacre/service.yaml) | ゲーム(Gun Interactive) | 2023 | Azure |
