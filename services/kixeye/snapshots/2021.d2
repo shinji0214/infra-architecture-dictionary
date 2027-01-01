@@ -1,0 +1,16 @@
+# kixeye 2021 の構成図(サイト表示用)。中身は同じフォルダの 2021.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: right
+
+aws: "AWS クラウド 基盤の90%超" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  ec2: "Amazon EC2\nリザーブドインスタンス\nゲームサーバーとバックエンド" {class: svc; icon: ../../../site/diagram/icons/aws/ec2.svg; width: 194}
+}
+player: "プレイヤー\nブラウザ" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 77}
+rest: "キャッシュの層と DB\n次の移行の対象\n今の置き場所は記事に記載なし" {class: unknown}
+
+player -> aws.ec2: "(記事に記載なし)" {class: unknown-edge}
+aws.ec2 -> rest: "(記事に記載なし)" {class: unknown-edge}

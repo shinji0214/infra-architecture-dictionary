@@ -138,3 +138,4 @@
 | [SMITE / Rogue Company](services/hi-rez-studios/service.yaml) | ゲーム(Hi-Rez Studios) | 2023 | Azure |
 | [Live Tech Games(WordSurge・KnockOut)](services/live-tech-games/service.yaml) | ゲーム(Live Tech Games) | 2022 | Azure |
 | [Hypermonk Games の分析基盤](services/hypermonk-games/service.yaml) | ゲーム(Hypermonk Games) | 2025 | AWS |
+| [War Commander ほか(KIXEYE)](services/kixeye/service.yaml) | ゲーム(KIXEYE) | 2021 | AWS |
