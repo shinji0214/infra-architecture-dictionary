@@ -1,0 +1,28 @@
+# hypermonk-games 2025 の構成図(サイト表示用)。中身は同じフォルダの 2025.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+aws: "AWS クラウド Orange" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  kin: "Amazon Kinesis\n取り込み" {class: node}
+  proc: "AWS Lambda・Amazon SQS\nAmazon EventBridge" {class: svc; icon: ../../../site/diagram/icons/aws/lambda.svg; width: 165}
+  ddb: "Amazon DynamoDB\n主な保存先" {class: svc; icon: ../../../site/diagram/icons/aws/dynamodb.svg; width: 117}
+  s3: "Amazon S3" {class: svc; icon: ../../../site/diagram/icons/aws/s3.svg; width: 75}
+  gl: "S3 Glacier\nFlexible Retrieval・Deep Archive" {class: svc; icon: ../../../site/diagram/icons/aws/s3.svg; width: 220}
+  ath: "Amazon Athena" {class: svc; icon: ../../../site/diagram/icons/aws/athena.svg; width: 103}
+}
+sdk: "ゲーム内の SDK\nユーザー単位のデータ" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 142}
+partner: "広告・獲得・課金のパートナーの API\nAppLovin・Meta・RevenueCat など" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 220}
+dash: "自前のダッシュボード" {class: node}
+
+sdk -> aws.kin: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+aws.kin -> aws.proc: "(記事に記載なし)" {class: unknown-edge}
+partner -> aws.proc: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+aws.proc -> aws.ddb: "(記事に記載なし)" {class: unknown-edge}
+aws.proc -> aws.s3: "毎日保存 (つなぎ方は記事に記載なし)" {class: unknown-edge}
+aws.s3 -> aws.gl: "ライフサイクル" {class: flow}
+aws.ath -> aws.s3: "問い合わせ (製品の仕組みとして。調べるデータの置き場所は記事に記載なし)" {class: flow}
+aws.ath -> dash: "(記事に記載なし)" {class: unknown-edge}
