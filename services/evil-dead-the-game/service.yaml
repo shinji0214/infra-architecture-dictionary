@@ -1,0 +1,12 @@
+id: evil-dead-the-game
+name: "Evil Dead: The Game"
+category: game
+genres: [game]
+summary: >
+  Saber Interactive のマルチプレイ専用のホラーゲーム(Survivor か Demon を選ぶ、2022年5月13日発売)。
+  ゲームサーバーを、地域ごとの Azure Kubernetes Service(AKS)のクラスター4つで動かし、ゲームのサービスとバックエンドを別の AKS のクラスターで動かした。
+timeline:
+  - year: 2022
+    month: 5
+    event: 発売。ゲームサーバーの地域ごとに AKS のクラスターを1つずつ(計4つ)、バックエンドに1つ。初日のプレイヤーは予測を上回った
+    snapshot: "2022"

@@ -1,0 +1,26 @@
+# evil-dead-the-game 2022 の構成図(サイト表示用)。中身は同じフォルダの 2022.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+azure: "Azure" {
+  class: cloud
+  label.near: top-center
+  gs: "AKS ゲームサーバー 地域ごとに1つ 計4つ" {
+    class: group
+    srv: "ゲームサーバー\nバージョンを入れ替えられる" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 181}
+  }
+  be: "AKS バックエンド" {
+    class: group
+    api: "ゲームのサービスと\nバックエンドの処理" {class: svc; icon: ../../../site/diagram/icons/generic/server.svg; width: 129}
+  }
+  es: "ElasticSearch\n用途は記事に記載なし" {class: unknown}
+  cdn: "CDN\nバランス調整のパッチ" {class: node}
+}
+player: "プレイヤー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 77}
+
+player -> azure.gs.srv: "いちばん近いサーバーへ" {class: flow}
+player -> azure.be.api: "(記事に記載なし)" {class: unknown-edge}
+azure.cdn -> player: "パッチ" {class: flow}
+azure.gs.srv -> azure.be.api: "(記事に記載なし)" {class: unknown-edge}
+azure.be.api -> azure.es: "(記事に記載なし)" {class: unknown-edge}
