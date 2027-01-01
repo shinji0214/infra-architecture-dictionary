@@ -1,0 +1,25 @@
+# runescape 2025 の構成図(サイト表示用)。中身は同じフォルダの 2025.md の「構成図」と同じにする。
+# site/mermaid_to_d2.py で Mermaid から生成し、表示を確認したもの
+...@../../../site/diagram/style
+direction: down
+
+dc: "地域の商用データセンター 米国・英国・ドイツ・オーストラリア" {
+  class: group
+  world: "ゲームのワールド\nLinux の仮想マシン\nVMware vSphere ESXi" {class: node}
+}
+aws: "AWS クラウド 世界共通のサービス" {
+  class: cloud
+  label.near: top-center
+  icon: ../../../site/diagram/icons/aws/group-aws-cloud.svg
+  acc: "Jagex アカウント\nAmazon EKS" {class: node}
+  rds: "Amazon RDS" {class: svc; icon: ../../../site/diagram/icons/aws/rds.svg; width: 82}
+  save: "プレイヤーのセーブ\nAWS のサービス名は記事に記載なし" {class: unknown}
+  ana: "データ分析" {class: node}
+}
+player: "プレイヤー" {class: svc; icon: ../../../site/diagram/icons/generic/client.svg; width: 77}
+
+player -> dc.world: {class: flow}
+player -> aws.acc: "(記事に記載なし)" {class: unknown-edge}
+aws.acc -> aws.rds: {class: flow}
+dc.world -> aws.save: "(つなぎ方は記事に記載なし)" {class: unknown-edge}
+dc -> aws: "AWS Direct Connect 各地に広げている途中" {class: unknown-edge}

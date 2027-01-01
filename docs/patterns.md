@@ -7,7 +7,7 @@
 
 | パターン | 概要 | 例の数 |
 |---|---|---|
-| [専用ゲームサーバー型](#dedicated-game-server) | 試合や部屋ごとにサーバー側でゲームを動かし、プレイヤーはそこにつなぐ。 | 25 |
+| [専用ゲームサーバー型](#dedicated-game-server) | 試合や部屋ごとにサーバー側でゲームを動かし、プレイヤーはそこにつなぐ。 | 26 |
 | [マッチメイキング+セッション割り当て型](#matchmaking-session) | マッチメイカーがプレイヤーを組み合わせ、空いているゲームサーバー(またはP2Pの部屋)へ振り分ける。 | 11 |
 | [P2P+中継サーバー型](#p2p-relay) | プレイヤー同士を直接(P2P)つなぎ、つながらないときだけ中継サーバーを通す。 | 2 |
 | [サーバーレス・PaaS の API 型](#managed-api-backend) | 常駐サーバーを自分で管理せず、API Gateway+Lambda や App Engine などのマネージドサービスで API を作る。 | 11 |
@@ -28,7 +28,7 @@
 | [待機系データセンター(DR)型](#active-standby-dr) | 本番とは別の拠点に待機系を置き、災害や大障害のときに切り替える。 | 3 |
 | [少数の高性能サーバー(スケールアップ)型](#scale-up) | 台数を増やすより、1台のサーバーを大きく速くして処理を受け止める。 | 7 |
 | [常時接続のリアルタイム配信型](#realtime-push) | クライアントと WebSocket などでつなぎっぱなしにし、サーバーから変化をすぐに送る。 | 12 |
-| [状態をメモリに持つサービス型](#stateful-service) | ドキュメントやチャンネルなどの単位を特定のサーバー(プロセス・アクター)に専属させ、状態をメモリに持って処理する。 | 4 |
+| [状態をメモリに持つサービス型](#stateful-service) | ドキュメントやチャンネルなどの単位を特定のサーバー(プロセス・アクター)に専属させ、状態をメモリに持って処理する。 | 5 |
 | [メタデータとファイル本体の分離型](#metadata-blob-split) | ファイルの中身はオブジェクトストレージなどに、名前・場所などのメタデータはDBに分けて持つ。 | 4 |
 | [入口のゲートウェイ・振り分け層型](#gateway-layer) | クライアントと後段のサービスの間に層を置き、認証・レート制限・振り分けをまとめて行う。 | 9 |
 
@@ -62,6 +62,7 @@
 - [Palia 2023](../services/palia/snapshots/2023.md): 3リージョンの EKS でゲームサーバーとマイクロサービス、Karpenter でノードを選ぶ
 - [Predecessor 2024](../services/predecessor/snapshots/2024.md): Pragma のバックエンドと Amazon GameLift の4リージョン
 - [Roblox 2025](../services/roblox/snapshots/2025.md): エッジ24か所のゲームサーバーとコア2か所、週末はクラウドで仮想のエッジ
+- [RuneScape / Old School RuneScape 2025](../services/runescape/snapshots/2025.md): 商用データセンターの仮想マシンのワールドと、AWS の世界共通のサービス
 - [Shadowverse: Worlds Beyond 2025](../services/shadowverse-worlds-beyond/snapshots/2025.md): パークとバトルを MagicOnion のリアルタイムサーバーで、永続データは TiDB Cloud に
 - [Sky: Children of the Light 2023](../services/sky-children-of-the-light/snapshots/2023.md): 8人ずつの部屋を共有させて、1台のサーバーに1万人のコンサート
 - [Super Mega Baseball 3 2020](../services/super-mega-baseball-3/snapshots/2020.md): GameLift の専用サーバーとマッチング、DynamoDB のランキング、Kinesis からの分析
@@ -515,6 +516,7 @@ DB の障害を検知して、待機系に自動で切り替える。
 - [Figma 2016](../services/figma/snapshots/2016.md): TypeScript 製のマルチプレイヤーサーバー
 - [Figma 2018](../services/figma/snapshots/2018.md): 性能が必要な部分を Rust の子プロセスへ
 - [Halo 4 2012](../services/halo-4/snapshots/2012.md): Windows Azure と Orleans で作ったゲームのバックエンド
+- [RuneScape / Old School RuneScape 2025](../services/runescape/snapshots/2025.md): 商用データセンターの仮想マシンのワールドと、AWS の世界共通のサービス
 - [Slack 2023](../services/slack/snapshots/2023.md): Channel Server 群のリアルタイム層と AZ 単位のセル構成
 
 <a id="metadata-blob-split"></a>

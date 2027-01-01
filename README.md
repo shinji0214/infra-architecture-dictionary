@@ -132,3 +132,4 @@
 | [24/7 Games](services/247-games/service.yaml) | ゲーム(24/7 Games) | 2025 | AWS |
 | [Jackbox Games](services/jackbox-games/service.yaml) | ゲーム(Jackbox Games) | 2025 | AWS |
 | [Crossfar](services/crossfar/service.yaml) | ゲーム(個人開発) | 2023 | AWS |
+| [RuneScape / Old School RuneScape](services/runescape/service.yaml) | ゲーム(Jagex) | 2025 | 自社DC+AWS |
