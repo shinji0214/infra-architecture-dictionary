@@ -16,3 +16,6 @@ timeline:
   - year: 2023
     month: 8
     event: カプコンと Google Cloud が提携を発表
+  - year: 2025
+    event: プレイヤーをつなぐバックエンドは Azure PlayFab(2021年8月に採用)。P2P の接続の成功率 87.02%、P2P かリレーで 99.66%。Nintendo Switch 2 ともクロスプレイ
+    snapshot: "2025"
